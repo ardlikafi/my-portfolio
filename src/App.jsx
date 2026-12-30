@@ -44,7 +44,7 @@ const tools=[
  ['Google Cloud',SiGooglecloud,'#4285f4'],['AWS',FaAws,'#ff9900']
 ]
 const experience=[
- {n:'01',role:'Facilitator',org:'Google Skills Arcade',year:'2026',badge:'#1 Facilitator',period:'Jul–Sep 2026',place:'Remote · Indonesia',logo:'google',desc:'Coordinated and mentored learners across Indonesia in cloud computing fundamentals and hands-on labs.',did:'Guided participants through structured cloud learning paths, answered lab questions, and kept learners progressing through hands-on practice.',achievement:'Ranked #1 facilitator in the 2026 program.'},
+ {n:'01',role:'Facilitator',org:'Google Skills Arcade',year:'2026',badge:'#1 Facilitator',period:'Jul–Sep 2026',place:'Remote · Indonesia',logo:'google',desc:'Coordinated and mentored learners across Indonesia in mastering cloud computing fundamentals and hands-on labs through Google Cloud Skills Boost.',did:'Early onboarding for 5,400+ registrants (GEAR & Google Skills); daily technical assistance and lab troubleshooting in a 10,000+ member channel; guided 480 verified participants to core milestones (minimum 5 badges).',achievement:'#1 facilitator leaderboard — 20,776 total skill badge completions by participants. Top facilitator appreciation award: MacBook. Built web guide portal web-arcade-fasil-ardli.vercel.app. Skills: Community Management, Google Cloud Platform.'},
  {n:'02',role:'Software Engineering Intern',org:'MM Galleri',year:'2026',badge:'',period:'Feb–May 2026',place:'On-site · Sidoarjo, East Java',logo:'mm',desc:'Maintenance and internal operational system support.',did:'Supported the internal operational system used in daily work, helping maintain existing features and resolve operational issues.',achievement:'Completed a four-month on-site software engineering internship.'},
  {n:'03',role:'Facilitator',org:'Google Cloud Arcade',year:'2025',badge:'',period:'Jul–Sep 2025',place:'Remote · Indonesia',logo:'cloud',desc:'Remote facilitation for Google Cloud Arcade learners.',did:'Mentored learners through Google Cloud Arcade activities and hands-on labs in a remote facilitation role.',achievement:'Returned as a facilitator for the 2026 Google Skills Arcade program.'},
  {n:'04',role:'Digital Content & Web Support Volunteer',org:'UNESA',year:'2024',badge:'',period:'Feb–Oct 2024',place:'Hybrid · Surabaya',logo:'unesa',desc:'Digital content management and web platform customization for the study program and academic journal.',did:'Managed digital content and supported customization of the study program and academic journal web platforms.',achievement:'Supported university digital publishing across a nine-month volunteer period.'},
@@ -53,13 +53,13 @@ const experience=[
  {n:'07',role:'Machine Learning Participant',org:'Asah led by Dicoding',year:'2026',badge:'Completed',period:'Program completed',place:'Dicoding · Online',logo:'asah',desc:'Completed Asah led by Dicoding with machine learning and deep learning classes.',did:'Studied machine learning and deep learning fundamentals through Dicoding classes, building familiarity with model concepts and practical workflows.',achievement:'Completed the program and Dicoding ML/deep learning classes, with foundational familiarity rather than expert-level claims.'}
 ]
 const experienceLogos={
- google:<span className="orgLogo googleLogo" aria-label="Google logo"><FaGoogle aria-hidden="true"/></span>,
- cloud:<span className="orgLogo cloudLogo" aria-label="Google Cloud logo"><SiGooglecloud aria-hidden="true"/></span>,
- aws:<span className="orgLogo awsLogo" aria-label="AWS logo"><FaAws aria-hidden="true"/></span>,
- mm:<span className="orgLogo monogram mmLogo" aria-label="MM Galleri monogram">MM</span>,
- unesa:<span className="orgLogo monogram unesaLogo" aria-label="UNESA monogram">UNESA</span>,
- icasvi:<span className="orgLogo monogram icasviLogo" aria-label="ICASVI monogram">ICASVI</span>,
- asah:<span className="orgLogo monogram asahLogo" aria-label="Asah led by Dicoding monogram">Asah</span>
+ google:<span className="orgLogo logoImg" aria-label="Google Cloud Arcade Facilitator Program logo"><img src="https://svgk.it/library/google-cloud.svg" alt="Google Cloud logo" loading="lazy"/></span>,
+ cloud:<span className="orgLogo logoImg" aria-label="Google Cloud Arcade logo"><img src="https://svgk.it/library/google-cloud.svg" alt="Google Cloud logo" loading="lazy"/></span>,
+ aws:<span className="orgLogo logoImg" aria-label="Amazon Web Services logo"><img src="https://ai.sitebard.app/s3/2026/03/04/amazon-web-services/aws-color.svg" alt="AWS logo" loading="lazy"/></span>,
+ mm:<span className="orgLogo wordmark-mm" aria-label="MM Galleri logo">MM<i/></span>,
+ unesa:<span className="orgLogo logoImg" aria-label="UNESA logo"><img src="https://icvee.conference.unesa.ac.id/wp-content/uploads/2021/09/Unesa-LOGO.png" alt="UNESA logo" loading="lazy"/></span>,
+ icasvi:<span className="orgLogo wordmark-icasvi" aria-label="ICASVI logo">ICASVI</span>,
+ asah:<span className="orgLogo wordmark-asah" aria-label="Asah led by Dicoding logo"><b>✳</b>Asah<small>led by dicoding</small></span>
 }
 export default function App(){
  const [selected,setSelected]=useState(null)

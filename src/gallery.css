@@ -94,3 +94,10 @@ body:has(dialog[open]) {overflow:hidden}
 .hall button{transition:transform .4s cubic-bezier(.2,.8,.25,1)}
 .hall button:is(:hover,:focus-visible){transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.hall button:is(:hover,:focus-visible){transform:none}}
+
+.orgLogo.logoImg{background:#fff;padding:10px}.orgLogo.logoImg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.wordmark-mm{background:#fff;color:#111;font:900 30px Archivo,sans-serif;letter-spacing:-3px;position:relative}
+.wordmark-mm i{position:absolute;right:12px;top:12px;border-left:9px solid transparent;border-bottom:12px solid #f26722}
+.wordmark-icasvi{background:#fff;color:#075a9c;font:900 17px Archivo,sans-serif;letter-spacing:.5px}
+.wordmark-asah{background:#fff;color:#1469d8;font:900 24px Archivo,sans-serif;flex-direction:column;line-height:.85}
+.wordmark-asah b{font-size:22px}.wordmark-asah small{font-size:8px;letter-spacing:.4px;color:#333}
