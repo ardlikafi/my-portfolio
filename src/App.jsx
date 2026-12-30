@@ -194,8 +194,7 @@ export default function App(){
     <h2><span>How I</span> <span>Work</span></h2>
     <p>Four decisions behind the screens in this collection.</p>
   </header>
-  <div className="steps">{phases.map(([title,body,label],i)=>
-   {(()=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})()})}</div>
+  <div className="steps">{phases.map(([title,body,label],i)=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})}</div>
   <div className="practice"><small>Tools &amp; disciplines</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
  </section>
  <section id="about" className="roomWall">

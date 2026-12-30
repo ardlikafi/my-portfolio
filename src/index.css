@@ -227,3 +227,14 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 
 .asahLogo{color:#2d3e50;font-size:clamp(16px,1.5vw,24px)!important;letter-spacing:-.02em}
 @media(max-width:760px){.asahLogo{font-size:13px!important}}
+
+
+/* Process header compact so the four cards sit directly beneath it */
+#process{padding-top:clamp(44px,4.5vw,72px)}
+#process header{margin-bottom:clamp(28px,2.6vw,44px)}
+#process h2{font-size:clamp(58px,6.2vw,104px);margin-top:18px}
+#process .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:0}
+#process .steps article{display:flex;flex-direction:column;opacity:1;visibility:visible;transform:none;min-height:100%}
+@media(max-width:980px){#process .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#process{padding-top:44px}#process header{margin-bottom:28px}#process h2{font-size:15vw}}
+@media(max-width:570px){#process .steps{grid-template-columns:1fr}}
