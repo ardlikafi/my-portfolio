@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { FaReact } from 'react-icons/fa'
 import { SiFlutter } from 'react-icons/si'
-import { FiPenTool, FiPlay } from 'react-icons/fi'
+import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw } from 'react-icons/fi'
 import './gallery.css'
 
 const projects = [
@@ -34,6 +34,7 @@ const phases = [
  ['Build','I connect each view to its data. In King Ardli Room, Supabase keeps the workspace in sync as records change.','Frontend / integration'],
  ['Refine','I check narrow screens, keyboard navigation and missing data. A blank scan history needs a clear way to start.','Testing / accessibility']
 ]
+const phaseIcons=[FiSearch,FiPenTool,FiCode,FiRefreshCw]
 const tools=[['React',FaReact,'#149eca'],['Flutter',SiFlutter,'#02569b'],['UI Design',FiPenTool,'#cd2119'],['Motion',FiPlay,'#594e44']]
 const experience=[['01','Facilitator','Google Skills Arcade','2026','#1 Facilitator'],['02','Software Engineering Intern','MM Galleri','2026',''],['03','Facilitator','Google Cloud Arcade','2025',''],['04','Digital Content & Web Support','UNESA','2024',''],['05','Moderator Assistant','ICASVI','2024','']]
 export default function App(){
@@ -98,11 +99,13 @@ export default function App(){
      })
      gsap.from('.research',{y:26,autoAlpha:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.research',start:'top 92%'}})
      // Process rooms rise in sequence, numbers drift
-     gsap.from('.steps article',{y:64,rotate:.6,autoAlpha:0,duration:.95,stagger:.13,ease:'power3.out',scrollTrigger:{trigger:'.steps',start:'top 84%'}})
+     gsap.fromTo('.steps article',{y:44,autoAlpha:0},{y:0,autoAlpha:1,duration:.95,stagger:.13,ease:'power3.out',clearProps:'transform,opacity,visibility',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 88%',once:true}})
+     gsap.fromTo('.steps .phaseIcon',{scale:.6,rotate:-10,autoAlpha:0},{scale:1,rotate:0,autoAlpha:1,duration:.7,stagger:.13,ease:'back.out(1.8)',clearProps:'transform,opacity,visibility',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 88%',once:true}})
+     gsap.fromTo('.steps .phaseRule',{scaleX:0},{scaleX:1,duration:.9,stagger:.13,ease:'power3.out',transformOrigin:'left center',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 84%',once:true}})
      gsap.to('.steps em',{y:-16*depth,ease:'none',scrollTrigger:{trigger:'.steps',start:'top bottom',end:'bottom top',scrub:true}})
      // Tools strip: logos enter staggered, strip drifts gently on scroll
-     gsap.from('.practice .tool',{y:34,autoAlpha:0,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.practice',start:'top 90%'}})
-     gsap.fromTo('.practice .toolTrack',{x:mobile?0:18},{x:mobile?0:-18,ease:'none',scrollTrigger:{trigger:'.practice',start:'top bottom',end:'bottom top',scrub:true}})
+     gsap.fromTo('.practice .tool',{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.1,ease:'power3.out',clearProps:'transform,opacity,visibility',immediateRender:false,scrollTrigger:{trigger:'.practice',start:'top 96%',once:true}})
+     gsap.fromTo('.practice .tool svg',{x:mobile?0:6},{x:mobile?0:-6,ease:'none',scrollTrigger:{trigger:'.practice',start:'top bottom',end:'bottom top',scrub:true}})
      // About columns arrive from different sides, portrait develops
      gsap.from('.profile > div:first-child',{x:-44*depth,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
      gsap.from('.profile figure .mount',{clipPath:'inset(100% 0 0 0)',duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
@@ -110,13 +113,13 @@ export default function App(){
      // Experience prints settle like frames being hung
      document.querySelectorAll('.roles figure').forEach((fig,i)=>{
        gsap.timeline({scrollTrigger:{trigger:fig,start:'top 90%'}})
-         .from(fig.querySelector('.print'),{y:54,scale:.965,rotate:i%2?.5:-.5,autoAlpha:0,duration:.95,delay:(i%3)*.1,ease:'power3.out'})
-         .from(fig.querySelector('.print small'),{x:-18,autoAlpha:0,duration:.55,ease:'power2.out'},'-=.55')
-         .from(fig.querySelector('.print strong'),{y:18,autoAlpha:0,duration:.6,ease:'power2.out'},'-=.4')
-         .from(fig.querySelector('figcaption'),{y:16,autoAlpha:0,duration:.55,ease:'power2.out'},'-=.35')
-       gsap.to(fig.querySelector('.print svg'),{y:-14*depth,ease:'none',scrollTrigger:{trigger:fig,start:'top bottom',end:'bottom top',scrub:true}})
+         .from(fig.querySelector('.print'),{y:34,autoAlpha:0,duration:.95,delay:(i%3)*.1,ease:'power3.out',clearProps:'transform'})
+         .from(fig.querySelector('.print small'),{autoAlpha:0,duration:.55,ease:'power2.out'},'-=.55')
+         .from(fig.querySelector('.print strong'),{autoAlpha:0,duration:.6,ease:'power2.out'},'-=.4')
+         .from(fig.querySelector('figcaption'),{autoAlpha:0,duration:.55,ease:'power2.out',clearProps:'transform'},'-=.35')
+       gsap.to(fig.querySelector('.print svg'),{y:-6*depth,ease:'none',scrollTrigger:{trigger:fig,start:'top bottom',end:'bottom top',scrub:true}})
      })
-     gsap.from('.roleBadge',{scale:.7,rotate:-6,autoAlpha:0,duration:.65,ease:'back.out(2)',scrollTrigger:{trigger:'.roles',start:'top 78%'}})
+     gsap.from('.roleBadge',{scale:.85,autoAlpha:0,clearProps:'transform',duration:.65,ease:'back.out(2)',scrollTrigger:{trigger:'.roles',start:'top 78%'}})
      // Contact ticket is issued from the right with a soft rotation
      gsap.from('.closeout > div:first-child',{y:36,autoAlpha:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:'.closeout',start:'top 84%'}})
      gsap.from('.pass',{x:90*depth,rotate:4,autoAlpha:0,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.closeout',start:'top 84%'}})
@@ -192,7 +195,7 @@ export default function App(){
     <p>Four decisions behind the screens in this collection.</p>
   </header>
   <div className="steps">{phases.map(([title,body,label],i)=>
-   <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><small>{label}</small></article>)}</div>
+   {(()=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})()})}</div>
   <div className="practice"><small>Tools &amp; disciplines</small><div className="toolTrack">{tools.map(([t,Icon,color])=><strong className="tool" key={t} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div>
  </section>
  <section id="about" className="roomWall">
