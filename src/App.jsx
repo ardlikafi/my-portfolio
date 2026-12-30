@@ -49,20 +49,27 @@ export default function App() {
         <div className="red" />
         <p className="lead">Frontend &amp; UI Engineer. An exhibition of selected works, systems, and community leadership.</p>
         <a className="btn" href="#works" onMouseMove={magnetic} onMouseLeave={resetMagnetic}>Enter Exhibition</a>
-        <div className="frames">
-          {projects.map((p) => (
-            <article key={p.title} className="frame reveal" onClick={() => setSelected(p)}>
-              <h3>{p.title}</h3><p>{p.meta}</p>
-            </article>
-          ))}
+        <div className="gallery reveal" aria-label="Museum gallery of selected works">
+          <div className="spotlights"><span /><span /><span /></div>
+          <div className="wallFrames">
+            {projects.map((p, i) => (
+              <article key={p.title} className={`wallFrame art${i + 1}`} onClick={() => setSelected(p)}>
+                <div className="artwork"><strong>{p.title}</strong><small>{p.meta}</small></div>
+                <p className="museumLabel">{p.title}<br />{p.meta}</p>
+              </article>
+            ))}
+          </div>
+          <div className="bench" />
+          <div className="floor" />
         </div>
       </section>
       <section id="works">
         <h2 className="reveal">Selected Works</h2>
         <div className="frames">
           {projects.map((p, i) => (
-            <article key={p.title} className="frame reveal" onClick={() => setSelected(p)}>
-              <h3>0{i + 1}</h3><p>{p.title}</p><p>{p.meta}</p>
+            <article key={p.title} className={`frame reveal art${i + 1}`} onClick={() => setSelected(p)}>
+              <div className="artwork"><strong>{p.title}</strong><small>{p.meta}</small></div>
+              <h3>0{i + 1} {p.title}</h3><p>{p.meta}</p>
             </article>
           ))}
         </div>
