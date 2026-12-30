@@ -129,3 +129,22 @@ body:has(dialog[open]) {overflow:hidden}
 .roleCapsules{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .roleCapsule{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(239,233,221,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 2px rgba(60,50,35,.06);backdrop-filter:blur(6px);color:#5f574d;font-size:12.5px;font-weight:600;line-height:1.15;white-space:nowrap}
 @media(max-width:760px){.roles figcaption{gap:6px 8px}.roleYearCapsule{padding:4px 10px}.roleMeta{gap:6px 8px;margin-top:8px}.roleMonths{font-size:12px}.roleCapsules{gap:5px}.roleCapsule{padding:5px 10px;font-size:12px}}
+
+/* Authentic project photos in hero frames; bench grounded, no parallax */
+.entrance{padding-bottom:6.5vw}
+.entrance:after{height:9vw;background:url(/bench.webp) center bottom/min(1050px,84%) auto no-repeat;mask-image:linear-gradient(transparent,#000 34%)}
+.hall{gap:clamp(14px,1.6vw,28px);padding:0}
+.hall button{aspect-ratio:auto;display:flex;flex-direction:column}
+.hall .hallFrame{display:block;background:#fcfaf6;border:clamp(3px,.3vw,6px) solid #181715;padding:4%;box-shadow:1px 3px 4px #2819093d,7px 10px 14px #381f0f2e;overflow:hidden}
+.hall .hallFrame img{position:static;width:100%;aspect-ratio:4/5;object-fit:cover;display:block;mask-image:none;transition:scale .55s cubic-bezier(.2,.8,.25,1)}
+.hall button:nth-child(2) .hallFrame img{object-position:18% center}
+.hall button:nth-child(3) .hallFrame img{object-position:center top}
+.hall button:is(:hover,:focus-visible) .hallFrame img{scale:1.035}
+.hall .hallCaption{position:static;display:grid;gap:3px;margin-top:14px}
+.pieces .mount img,.detailArt img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:scale .55s cubic-bezier(.2,.8,.25,1)}
+.pieces button:nth-child(2) .mount img{object-position:18% center}
+.pieces button:nth-child(3) .mount img{object-position:center top}
+.pieces button:hover .mount img{scale:1.035}
+.detailArt img{aspect-ratio:16/10}
+@media(max-width:900px){.entrance{padding-bottom:19vw}.entrance:after{height:23vw;background-size:118% auto}.hall{gap:10px}.hall .hallCaption{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.hall .hallFrame img,.pieces .mount img{transition:none}.hall button:is(:hover,:focus-visible) .hallFrame img,.pieces button:hover .mount img{scale:1}}

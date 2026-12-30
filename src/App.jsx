@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { prints, signature } from './Prints'
+import { signature } from './Prints'
+import { projectPhotos } from './projectPhotos'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -110,8 +111,8 @@ export default function App(){
        .from('.bio,.place,.actions a',{y:18,duration:.7,stagger:.07,clearProps:'transform'},'-=.5')
        .from('.hall img',{y:28*depth,duration:1,clearProps:'transform'},'-=.75')
        .from('.hall button > span',{y:16,duration:.65,stagger:.1,clearProps:'transform'},'-=.55')
-     // Single gentle parallax layer: bench only. Text and captions stay put.
-     gsap.to('.entrance',{ '--bench-y': `${-18*depth}px`,ease:'none',overwrite:'auto',scrollTrigger:{trigger:'.entrance',start:'top top',end:'bottom top',scrub:.6}})
+     // Bench stays grounded: no parallax tween on it, so it cannot jump,
+     // drift or disappear while scrolling.
      // Section headers rise once, without hiding content before the trigger.
      document.querySelectorAll('.roomWall header').forEach(header=>{
        gsap.from(header,{y:28,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:header,start:'top 86%',once:true}})
@@ -178,9 +179,9 @@ export default function App(){
      <div className="actions"><a href="#works">View selected work <span>→</span></a><a href="#about">About me</a></div>
    </div>
    <div className="hall" role="group" aria-label="Selected projects">
-     <img src="/exhibition.webp" alt="" width="1536" height="1024" />
-     {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-       <span><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
+     {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
+       <span className="hallFrame"><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading={i===0?'eager':'lazy'} /></span>
+       <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
    </div>
  </section>
@@ -191,7 +192,7 @@ export default function App(){
   </header>
   <div className="pieces">
    {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-    <span className="mount">{prints[i]}</span>
+    <span className="mount"><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading="lazy" /></span>
     <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
   </div>
@@ -258,7 +259,7 @@ export default function App(){
       <button autoFocus onClick={dismiss}>Close ×</button>
       <small>{selected.n} / {selected.meta}</small>
       <h2 id="exhibit-name">{selected.title}</h2>
-      <div className="detailArt">{prints[projects.indexOf(selected)]}</div>
+      <div className="detailArt"><img src={projectPhotos[projects.indexOf(selected)].src} alt={projectPhotos[projects.indexOf(selected)].alt} /></div>
       <p>{selected.body}</p><p>{selected.detail}</p>
       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
     </div>
