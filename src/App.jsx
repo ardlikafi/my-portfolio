@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { prints, contributions, signature } from './Prints'
 import './gallery.css'
 
 const projects = [
   {
     n:'01', title:'Calm Trading', meta:'Client website',
     body:'A stock investing community website with live market updates, member stories and LCC Mentorship.',
-    detail:'The market view refreshes every 60 seconds. Visitors can browse 12 member testimonials without leaving the page.',
+    detail:'The market view refreshes every 60 seconds. The carousel holds 12 member testimonials. The community reports a 97.38% win rate for 2025–2026.',
     url:'https://web-masjo.vercel.app/'
   },
   {
@@ -21,11 +22,35 @@ const projects = [
   }
 ]
 
-const rooms=[['01','Discover','I listen, research and define the problem. Understanding users, context and goals before any pixels.','RESEARCH / STRATEGY'],['02','Design','Concepts become structure. Wireframes, systems and visual direction shaped for clarity and feel.','UX / UI / SYSTEM'],['03','Build','Bringing ideas to life with clean, scalable code. Performance, responsiveness and craft in every interaction.','CODE / MOTION'],['04','Refine','Testing, polishing and iterating. Refining typography, motion and detail until it feels effortless.','TEST / POLISH / DELIVER']]
+const phases = [
+ ['Discover','What should someone be able to do on their first visit? For Calm Trading, that means finding the market view and understanding the mentorship offer.','Research / scope'],
+ ['Design','I sketch the first screen and the next action together. For a camera scan, positioning the face comes before reading the results.','Layout / interaction'],
+ ['Build','I connect each view to its data. In King Ardli Room, Supabase keeps the workspace in sync as records change.','Frontend / integration'],
+ ['Refine','I check narrow screens, keyboard navigation and missing data. A blank scan history needs a clear way to start.','Testing / accessibility']
+]
 const experience=[['01','Facilitator','Google Skills Arcade','2026','#1 Facilitator'],['02','Software Engineering Intern','MM Galleri','2026',''],['03','Facilitator','Google Cloud Arcade','2025',''],['04','Digital Content & Web Support','UNESA','2024',''],['05','Moderator Assistant','ICASVI','2024','']]
 export default function App(){
  const [selected,setSelected]=useState(null)
- useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));return()=>io.disconnect()},[])
+ useEffect(()=>{
+   const screens = [...document.querySelectorAll('main > section')]
+   const watch = new IntersectionObserver(entries=>{
+     for(const entry of entries) if(entry.isIntersecting){
+       entry.target.classList.add('seen')
+       watch.unobserve(entry.target)
+     }
+   })
+   document.querySelectorAll('[data-enter]').forEach(node=>watch.observe(node))
+   const current = () => {
+     const active = screens.filter(s=>s.getBoundingClientRect().top <= innerHeight*.38).pop()
+     document.querySelectorAll('#links a').forEach(link=>{
+       if(link.hash === '#'+active?.id) link.setAttribute('aria-current','location')
+       else link.removeAttribute('aria-current')
+     })
+   }
+   current()
+   window.addEventListener('scroll',current,{passive:true})
+   return ()=>{watch.disconnect();window.removeEventListener('scroll',current)}
+ },[])
  const ref = useRef(null)
  const dismiss = () => setSelected(null)
  useEffect(() => {
@@ -43,50 +68,88 @@ export default function App(){
   <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
   <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?'Close ×':'Menu ☰'}</button>
   <div id="links" className={menu?'visible':''}>
-   <a href="#works">Work <sup>03</sup></a><a href="#about">About</a>
-   <a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+   <a href="#works">Work <sup>03</sup></a>
+   <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
   <p><i className="dot"/> Available for freelance <span>Surabaya, ID</span></p>
  </nav>
  <section id="top" className="entrance">
    <div className="intro">
      <p className="eyebrow"><span/>FRONTEND &amp; UI ENGINEER</p>
-     <h1>Ardli<br/>Kafi<br/>Murobby</h1>
+     <h1><span>Ardli</span> <span>Kafi</span> <span>Murobby</span></h1>
      <p className="bio">I build interfaces for the web and mobile, from a stock investing community to a camera-based research app.</p>
      <p className="place">Based in Surabaya, Indonesia.</p>
      <div className="actions"><a href="#works">View selected work <span>→</span></a><a href="#about">About me</a></div>
    </div>
    <div className="hall" role="group" aria-label="Selected projects">
      <img src="/exhibition.webp" alt="" width="1536" height="1024" />
-     {projects.map(p=><button key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
+     {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
        <span><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
    </div>
  </section>
- <section id="works" className="wallSection">
-  <div className="sectionHead"><h2>Selected<br/>Works</h2></div>
-  <div className="catalog">{projects.map(p=><button key={p.n} onClick={()=>setSelected(p)}>
-    <small>{p.n}</small><strong>{p.title}</strong><span>{p.body}</span><b aria-hidden="true">↗</b>
-  </button>)}</div>
+ <section id="works" className="roomWall">
+  <header data-enter><small>01&ensp;/&ensp;Project gallery</small>
+   <h2><span>Selected</span> <span>Works</span></h2>
+   <p>Three interfaces, from a stock investing community to my final-year research.</p>
+  </header>
+  <div className="pieces">
+   {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
+    <span className="mount">{prints[i]}</span>
+    <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong>{p.title} <i aria-hidden="true">↗</i></strong>{p.body}</span>
+   </button>)}
+  </div>
+  <div className="research"><small>Additional study</small><strong>Predictive Lead Scoring</strong><span>ROC AUC&ensp;0.7817</span></div>
  </section>
- <section id="process" className="wallSection"><div className="track four"><i/><i/><i/><i/></div><p className="smallCaps">PORTFOLIO — 2026</p><div className="sectionHead"><h2 className="reveal">How I<br/>Work</h2><p>A considered process, treated like an exhibition — each stage room by room, from first question to final detail.</p></div>
-  <div className="roomGrid">{rooms.map(([n,t,b,f])=><article key={t} className="room reveal"><header><span>EXHIBITION ROOM</span><span>{n}</span></header><strong>{n}</strong><h3>{t}</h3><div className="miniLine"/><p>{b}</p><footer>{f}</footer></article>)}</div>
-  <div className="skills"><div><h3>SELECTED<br/>CAPABILITIES</h3><p>Tools and disciplines I work with across products, interfaces and experiences.</p></div>{[['01','React','Component-driven interfaces, state and product logic.'],['02','Flutter','Cross-platform apps with native feel and performance.'],['03','UI Design','Visual systems, typography and accessible layouts.'],['04','Motion','Interaction, transitions and micro-detail that guide attention.']].map(([n,t,b])=><div key={t}><span>{n}</span><h3>{t}</h3><p>{b}</p></div>)}<p className="italic">Always learning,<br/>always building.</p></div><div className="floor"/></section>
- <section id="about" className="wallSection"><p className="smallCaps">ARDLI KAFI MUROBBY · PORTFOLIO — 2026</p><h2 className="aboutTitle reveal">About<br/><em>the</em> Artist</h2><div className="redLine short"/>
-  <div className="aboutGrid"><div><h3>Ardli Kafi<br/>Murobby</h3><p><strong>Frontend & UI Engineer</strong><br/><span className="smallCaps">SURABAYA, INDONESIA</span></p><p>I design and build frontend experiences that feel calm, precise and human. Focused on clean architecture, thoughtful interaction and interfaces that serve people first.</p><dl><div><dt>FOCUS</dt><dd>Frontend / UI Engineering<br/>Design Systems<br/>Web Experience</dd></div><div><dt>CURRENTLY</dt><dd>Open to collaborations ↗</dd></div><div><dt>LOCATION</dt><dd>Surabaya, Indonesia</dd></div></dl></div>
-  <figure className="portrait reveal"><div className="silhouette"/><figcaption><span>Fig. 01</span><span>Ardli Kafi Murobby<br/>Frontend & UI Engineer</span><span>120 × 150 cm</span></figcaption></figure>
-  <div className="timeline"><header><span>TIMELINE</span><span>SELECTED EXPERIENCE</span></header>{[['01','Calm Trading','Client website','Frontend and UI for an investment community.','2026'],['02','Pijak','Facilitator','Facilitating learning sessions and community workshops.','2026'],['03','Google Skills Arcade','Facilitator #1','Mentoring learners across Indonesia in cloud fundamentals.','2026'],['04','AWS AI Practitioner','Certification','Foundational AI and cloud knowledge.','2026']].map(([n,t,r,b,y])=><article key={t}><span>{n}</span><div><h3>{t}</h3><strong>{r}</strong><p>{b}</p></div><em>{y}</em></article>)}</div></div></section>
- <section id="experience" className="wallSection"><div className="track four"><i/><i/><i/><i/></div><p className="eyebrow"><span/>02 — PORTFOLIO</p><h2 className="reveal">Experience</h2><div className="redLine short"/><p className="expIntro">Selected roles, community and contributions — exhibited as a collection.<br/><br/>2024 — 2026 / 05 EXHIBITS</p>
-  <div className="expGrid">{experience.map(([n,t,o,y,badge],i)=><article key={t+o} className={`expCard reveal ${i===0?'featured':''}`}><div className="expArt"><header><span>N° {n}</span><span>{y}</span></header>{i===0?<><p className="google">Google<br/><strong>Skills Arcade</strong></p><h3>Facilitator</h3><div className="trophy">🏆<span>#1<br/>FACILITATOR</span></div><footer>PEER LEARNING · COMMUNITY FACILITATION · MENTORING</footer></>:<><div className="expSymbol">{i===1?'</>':i===2?'☁':i===3?'▶':'◉'}</div><h3>{t}</h3><p>{o}</p></>}</div><p className="expLabel"><strong>{badge} {t}</strong><br/>{o}<span>EXHIBIT {n} / 05</span></p></article>)}</div><div className="floor"/></section>
- <section id="contact" className="contact"><p className="smallCaps">— VISIT THE EXHIBITION · CONTACT · HALL 03 · OPEN FOR COLLABORATION</p><div className="contactGrid"><div><h2 className="reveal">Let’s Work<br/><em>Together</em></h2><div className="redLine short"/><h3>ARDLI KAFI MUROBBY</h3><p>Frontend & UI Engineer</p><p className="available"><i className="dot"/> AVAILABLE FOR FREELANCE & FULL-TIME<br/><small>Based in Indonesia — Working Worldwide</small></p></div>
-  <div className="ticket reveal"><div className="ticketMain"><header><span>MUSEUM OF<br/>DIGITAL CRAFT</span><strong>ADMIT<br/>ONE</strong></header><a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b"><span>in</span><div><small>LINKEDIN</small>Ardli Kafi Murobby</div><b>↗</b></a><a href="https://github.com/ardlikafi"><span>◉</span><div><small>GITHUB</small>github.com/ardlikafi</div><b>↗</b></a><footer>FRONTEND & UI ENGINEER · INDONESIA — REMOTE</footer></div><aside><small>CONTACT</small><h3>TICKET</h3><p>No.<br/>AKM—2026</p><p>HALL 03<br/>ROW A / SEAT 01</p><div className="barcode"/><p>PLEASE KEEP<br/>THIS TICKET</p></aside></div></div>
-  <footer className="siteFooter"><span>© 2026 Ardli Kafi Murobby</span><span>Portfolio · Projects · Experience · Contact</span><span>Surabaya, ID</span><a href="#top">BACK TO TOP ↑</a></footer></section>
+ <section id="process" className="roomWall">
+  <header data-enter><small>02&ensp;/&ensp;Process</small>
+    <h2><span>How I</span> <span>Work</span></h2>
+    <p>Four decisions behind the screens in this collection.</p>
+  </header>
+  <div className="steps">{phases.map(([title,body,label],i)=>
+   <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><small>{label}</small></article>)}</div>
+  <div className="practice"><small>Tools &amp; disciplines</small>{['React','Flutter','UI Design','Motion'].map(t=><strong key={t}>{t}</strong>)}</div>
+ </section>
+ <section id="about" className="roomWall">
+  <header data-enter><small>03&ensp;/&ensp;About</small><h2><span>Behind</span> <span><em>the</em> Work</span></h2></header>
+  <div className="profile" data-enter>
+   <div><h3>Ardli Kafi<br/>Murobby</h3><p>Frontend &amp; UI Engineer<br/>Surabaya, Indonesia</p><a href="#contact">Get in touch&ensp;↗</a></div>
+   <figure><div className="mount">{signature()}</div><figcaption>AKM&ensp;/&ensp;Personal monogram</figcaption></figure>
+   <div><p>I move between client work, tools I use every day and mobile research. Each one changes how I think about the next screen.</p>
+   <p>On Calm Trading, market information changes every minute. In StressSight, the user needs to hold still while the camera collects a signal. In both cases, I want people to know what’s happening and when to act.</p>
+   <a href="#experience">Explore my experience&ensp;↓</a></div>
+  </div>
+ </section>
+ <section id="experience" className="roomWall">
+  <header data-enter><small>04&ensp;/&ensp;Roles &amp; contributions</small><h2><span>Experience</span></h2></header>
+  <div className="roles">
+   {experience.map(([n,t,o,y],i)=><figure data-enter key={o}>
+    <div className="print"><small>Nº {n} <time>{y}</time></small><svg aria-hidden="true" viewBox="0 0 240 240">{contributions[i]}</svg><strong>{o}</strong></div>
+    <figcaption>{t}</figcaption>
+   </figure>)}
+  </div>
+ </section>
+ <section id="contact" className="roomWall">
+  <header data-enter><small>05&ensp;/&ensp;Contact</small><h2><span>Let’s Work</span> <span><em>Together</em></span></h2></header>
+  <div className="closeout" data-enter>
+   <div><h3>Ardli Kafi Murobby</h3><p>Have a web or mobile project in mind? Send me a message on LinkedIn with your scope and timeline.</p></div>
+   <div className="pass">
+    <div><small>Exhibition ticket&ensp;/&ensp;Admit one</small>
+    <a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
+    <a href="https://github.com/ardlikafi" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <small>Frontend &amp; UI Engineer</small></div>
+    <aside aria-hidden="true">AKM<div/>01</aside>
+   </div>
+  </div>
+  <footer><span>© 2026 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">Back to top&ensp;↑</a></footer>
+ </section>
  {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name"
     onCancel={dismiss} onClick={e => {if(e.target === ref.current) dismiss()}}>
     <div>
       <button autoFocus onClick={dismiss}>Close ×</button>
       <small>{selected.n} / {selected.meta}</small>
       <h2 id="exhibit-name">{selected.title}</h2>
+      <div className="detailArt">{prints[projects.indexOf(selected)]}</div>
       <p>{selected.body}</p><p>{selected.detail}</p>
       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
     </div>
