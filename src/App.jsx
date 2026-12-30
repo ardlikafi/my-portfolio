@@ -53,13 +53,13 @@ const experience=[
  {n:'07',role:'Machine Learning Participant',org:'Asah led by Dicoding',year:'2026',badge:'Completed',period:'Program completed',place:'Dicoding · Online',logo:'asah',desc:'Completed Asah led by Dicoding with machine learning and deep learning classes.',did:'Studied machine learning and deep learning fundamentals through Dicoding classes, building familiarity with model concepts and practical workflows.',achievement:'Completed the program and Dicoding ML/deep learning classes, with foundational familiarity rather than expert-level claims.'}
 ]
 const experienceLogos={
- google:<span className="orgLogo logoImg" aria-label="Google Cloud Arcade Facilitator Program logo"><img src="https://svgk.it/library/google-cloud.svg" alt="Google Cloud logo" loading="lazy"/></span>,
- cloud:<span className="orgLogo logoImg" aria-label="Google Cloud Arcade logo"><img src="https://svgk.it/library/google-cloud.svg" alt="Google Cloud logo" loading="lazy"/></span>,
- aws:<span className="orgLogo logoImg" aria-label="Amazon Web Services logo"><img src="https://ai.sitebard.app/s3/2026/03/04/amazon-web-services/aws-color.svg" alt="AWS logo" loading="lazy"/></span>,
- mm:<span className="orgLogo wordmark-mm" aria-label="MM Galleri logo">MM<i/></span>,
- unesa:<span className="orgLogo logoImg" aria-label="UNESA logo"><img src="https://icvee.conference.unesa.ac.id/wp-content/uploads/2021/09/Unesa-LOGO.png" alt="UNESA logo" loading="lazy"/></span>,
- icasvi:<span className="orgLogo wordmark-icasvi" aria-label="ICASVI logo">ICASVI</span>,
- asah:<span className="orgLogo wordmark-asah" aria-label="Asah led by Dicoding logo"><b>✳</b>Asah<small>led by dicoding</small></span>
+ google:<span className="orgLogo logoImg logo-arcade" aria-label="THE ARCADE Facilitator Program logo"><img src="https://cdn.qwiklabs.com/gOE6tYpISO10qhRcXzNEB9NoUlvIWvJgPrYhLj%2BtlBU%3D" alt="Google Cloud THE ARCADE Facilitator Program badge" loading="lazy"/></span>,
+ cloud:<span className="orgLogo logoImg logo-arcade" aria-label="THE ARCADE Facilitator Program logo"><img src="https://cdn.qwiklabs.com/gOE6tYpISO10qhRcXzNEB9NoUlvIWvJgPrYhLj%2BtlBU%3D" alt="Google Cloud THE ARCADE Facilitator Program badge" loading="lazy"/></span>,
+ aws:<span className="orgLogo logoImg logo-aws" aria-label="Amazon Web Services logo"><img src="https://images.ctfassets.net/ct0aopd36mqt/wp-thumbnail-cd6bca3e0ea12bce10d34b5c73117202/e7dcb00f209227795370c8effc01051d/aws-eyecatch.png?w=640&fm=webp" alt="AWS logo, black lowercase letters with orange arrow" loading="lazy"/></span>,
+ mm:<span className="orgLogo logoImg logo-mm" aria-label="MM Galleri logo"><img src="https://glints-dashboard.oss-ap-southeast-1.aliyuncs.com/profile-picture/7f13fea160d3ddd5835264291344130d.png" alt="MM Galleri logo, black MM with orange triangles" loading="lazy"/></span>,
+ unesa:<span className="orgLogo logoImg logo-unesa" aria-label="UNESA logo"><img src="https://ap2tpi.id/wp-content/uploads/2025/02/member-unesa.png" alt="UNESA Universitas Negeri Surabaya gold emblem" loading="lazy"/></span>,
+ icasvi:<span className="orgLogo wordmark-icasvi" aria-label="iCASVi logo">iCAS<span>V</span>i</span>,
+ asah:<span className="orgLogo logoImg logo-asah" aria-label="Asah led by Dicoding logo"><img src="https://assets.cdn.dicoding.com/original/commons/logo-asah.png" alt="Asah led by Dicoding logo" loading="lazy"/></span>
 }
 export default function App(){
  const [selected,setSelected]=useState(null)
