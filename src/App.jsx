@@ -36,7 +36,13 @@ const phases = [
 ]
 const phaseIcons=[FiSearch,FiPenTool,FiCode,FiRefreshCw]
 const tools=[['React',FaReact,'#149eca'],['Flutter',SiFlutter,'#02569b'],['UI Design',FiPenTool,'#cd2119'],['Motion',FiPlay,'#594e44']]
-const experience=[['01','Facilitator','Google Skills Arcade','2026','#1 Facilitator'],['02','Software Engineering Intern','MM Galleri','2026',''],['03','Facilitator','Google Cloud Arcade','2025',''],['04','Digital Content & Web Support','UNESA','2024',''],['05','Moderator Assistant','ICASVI','2024','']]
+const experience=[
+ ['01','Facilitator','Google Skills Arcade','2026','#1 Facilitator','Coordinated and mentored learners across Indonesia in cloud computing fundamentals and hands-on labs.'],
+ ['02','Software Engineering Intern','MM Galleri','2026','','Feb–May 2026, Sidoarjo. Maintenance and internal operational system support.'],
+ ['03','Facilitator','Google Cloud Arcade','2025','','Remote facilitation for Google Cloud Arcade learners.'],
+ ['04','Digital Content & Web Support Volunteer','UNESA','2024','','Feb–Oct 2024. Digital content and web platform support for the study program and academic journal.'],
+ ['05','Moderator Assistant','ICASVI','2024','','Aug 2024. Assisted hybrid parallel sessions at the 1st ICASVI.']
+]
 export default function App(){
  const [selected,setSelected]=useState(null)
  useEffect(()=>{
@@ -208,9 +214,9 @@ export default function App(){
  <section id="experience" className="roomWall">
   <header data-enter><small>04&ensp;/&ensp;Roles &amp; contributions</small><h2><span>Experience</span></h2></header>
   <div className="roles">
-   {experience.map(([n,t,o,y,badge],i)=><figure data-enter key={o}>
+   {experience.map(([n,t,o,y,badge,desc],i)=><figure data-enter key={o}>
     <div className="print"><small>Nº {n} <time>{y}</time></small><svg aria-hidden="true" viewBox="0 0 240 240">{contributions[i]}</svg><strong>{o}</strong></div>
-    <figcaption>{t}{badge && <span className="roleBadge">{badge}</span>}</figcaption>
+    <figcaption>{t}{badge && <span className="roleBadge">{badge}</span>}</figcaption><p className="roleDesc">{desc}</p>
    </figure>)}
   </div>
  </section>

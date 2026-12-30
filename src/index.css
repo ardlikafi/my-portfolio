@@ -194,3 +194,7 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 .steps article{opacity:1;visibility:visible}
 .steps .phaseIcon{opacity:1;visibility:visible}
 .steps .phaseRule{transform:scaleX(1)}
+
+.roleDesc{margin:8px 0 0;color:#55524c;font-size:clamp(13px,1vw,17px);line-height:1.55;max-width:46ch}
+.roles figure:first-child .roleDesc{max-width:58ch}
+@media(max-width:760px){.roleDesc{font-size:13px}}

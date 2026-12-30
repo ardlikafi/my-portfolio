@@ -39,11 +39,38 @@ export function signature(){
 }
 
 export const contributions = [
- <g key="peer">{['#2467e9','#ee3928','#ffba10','#088958'].map((color,i)=>
- <path key={color} transform={`rotate(${90*i} 120 120)`} d="M120 16A104 104 0 0 1 224 120H160A40 40 0 0 0 120 80Z" fill={color}/>)}
- <circle cx="120" cy="120" r="24" fill="#ffba10"/></g>,
- <g key="code">{series(12,i=><path key={i} transform={`translate(${i*5} 0)`} d="M95 40L13 119 95 198M145 40L63 119 145 198" fill="none" stroke="#ab2d12" strokeWidth="2"/>)}</g>,
- <g key="cloud">{['#ffb900','#ee4026','#118967','#226eee'].map((c,i)=><rect key={c} x={20+i*48} y={45+22*(i%2)} width="48" height="130" rx="24" fill={c}/>)}</g>,
- <g key="media">{series(10,i=><path key={i} d="M50 40L180 120 50 200Z" fill="none" stroke="#2353b7" strokeWidth="3" transform={`translate(${i*5} 0)`}/>)}</g>,
- <g key="audio">{series(24,i=><path key={i} d={`M${14+i*9} 120v${Math.sin(i*.42)*84}m0 0v${-168*Math.sin(i*.42)}`} stroke="#151414" strokeWidth="4"/>)}</g>
+ // Mentoring learners through cloud hands-on labs: people connected to a cloud
+ <g key="mentoring">
+  <path d="M72 92a34 34 0 0 1 66-18 40 40 0 0 1 42 30 30 30 0 0 1-16 56H76a32 32 0 0 1-4-68Z" fill="none" stroke="#2467e9" strokeWidth="10"/>
+  <circle cx="120" cy="112" r="13" fill="#ffba10"/>
+  {[[52,196],[120,208],[188,196]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y-18} r="13" fill={['#ee3928','#088958','#2467e9'][i]}/><path d={`M${x-22} ${y+22}a22 18 0 0 1 44 0Z`} fill={['#ee3928','#088958','#2467e9'][i]}/><path d={`M120 132 L${x} ${y-34}`} stroke="#594e44" strokeWidth="3" strokeDasharray="5 6"/></g>)}
+ </g>,
+ // Internal operational system maintenance: code brackets and gear
+ <g key="maintenance">
+  <path d="M82 52 28 120l54 68M158 52l54 68-54 68" fill="none" stroke="#ab2d12" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>
+  <circle cx="120" cy="120" r="27" fill="none" stroke="#181715" strokeWidth="9"/>
+  {series(8,i=><path key={i} d="M120 78v16" transform={`rotate(${i*45} 120 120)`} stroke="#181715" strokeWidth="9" strokeLinecap="round"/>)}
+ </g>,
+ // Cloud learning program
+ <g key="cloud">
+  <path d="M58 168a38 38 0 0 1 4-76 52 52 0 0 1 96-14 42 42 0 0 1 34 44 36 36 0 0 1-24 46Z" fill="#226eee"/>
+  <path d="M58 168a38 38 0 0 1 4-76 52 52 0 0 1 96-14l-8 90Z" fill="#118967" opacity=".85"/>
+  <circle cx="120" cy="128" r="17" fill="#ffba10"/>
+  <path d="M84 196h72" stroke="#ee4026" strokeWidth="10" strokeLinecap="round"/>
+ </g>,
+ // Digital content and web platform: browser window with play
+ <g key="webcontent">
+  <rect x="34" y="48" width="172" height="144" rx="10" fill="none" stroke="#2353b7" strokeWidth="10"/>
+  <path d="M34 86h172" stroke="#2353b7" strokeWidth="8"/>
+  <circle cx="56" cy="67" r="6" fill="#ee4026"/><circle cx="78" cy="67" r="6" fill="#ffba10"/><circle cx="100" cy="67" r="6" fill="#118967"/>
+  <path d="M104 108l52 32-52 32Z" fill="#2353b7"/>
+ </g>,
+ // Hybrid parallel sessions: two screens and microphone
+ <g key="hybrid">
+  <rect x="24" y="58" width="82" height="104" rx="8" fill="none" stroke="#181715" strokeWidth="8"/>
+  <rect x="134" y="58" width="82" height="104" rx="8" fill="none" stroke="#181715" strokeWidth="8"/>
+  <circle cx="65" cy="96" r="15" fill="#cd2119"/><path d="M42 142a23 18 0 0 1 46 0Z" fill="#cd2119"/>
+  <circle cx="175" cy="96" r="15" fill="#2467e9"/><path d="M152 142a23 18 0 0 1 46 0Z" fill="#2467e9"/>
+  <rect x="112" y="150" width="16" height="42" rx="8" fill="#181715"/><path d="M96 176a24 24 0 0 0 48 0M120 200v18" fill="none" stroke="#181715" strokeWidth="7" strokeLinecap="round"/>
+ </g>
 ]
