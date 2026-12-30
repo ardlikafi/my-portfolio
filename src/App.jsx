@@ -63,9 +63,10 @@ const experienceLogos={
 }
 function RoleMeta({period,place,year}){
  const months=period.replace(new RegExp('\\s*'+year+'$'),'')
+ const details=place.split('·').map(part=>part.trim()).filter(Boolean)
  return <p className="roleMeta" aria-label={period+', '+place}>
-  <span className="roleYear">{year}</span>
-  <span className="roleMetaSide"><strong>{months}</strong><small>{place}</small></span>
+  <strong className="roleMonths">{months}</strong>
+  <span className="roleCapsules">{details.map(detail=><span className="roleCapsule" key={detail}>{detail}</span>)}</span>
  </p>
 }
 export default function App(){
@@ -166,7 +167,7 @@ export default function App(){
    <a href="#works">Work <sup>03</sup></a>
    <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
-  <p><i className="dot"/> Available for freelance <span>Surabaya, ID</span></p>
+  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open for job</span><span className="availabilityPlace">Surabaya, ID</span></p>
  </nav>
  <section id="top" className="entrance">
    <div className="intro">
@@ -219,7 +220,7 @@ export default function App(){
   <div className="roles">
    {experience.map(item=><figure data-enter key={item.org}>
     <div className="print"><small>Nº {item.n} <time>{item.year}</time></small><div className="orgMark">{experienceLogos[item.logo]}</div><strong>{item.org}</strong></div>
-    <figcaption>{item.role}{item.badge && <span className="roleBadge">{item.badge}</span>}</figcaption>
+    <figcaption><span className="roleTitle">{item.role}</span><span className="roleYearCapsule">{item.year}</span>{item.badge && <span className="roleBadge">{item.badge}</span>}</figcaption>
     <RoleMeta period={item.period} place={item.place} year={item.year}/>
     <p className="roleDesc">{item.desc}</p>
     <p className="roleDetail"><b>What I did</b>{item.did}</p>

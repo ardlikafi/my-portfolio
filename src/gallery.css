@@ -5,7 +5,16 @@
 .mast a:hover,.actions a:hover {color:#ac1818}
 .mast button {display:none}
 .mast p {font-size:13px;justify-self:end}
-.mast .dot {margin-right:6px}
+.mast .availability{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.mast .availabilityCapsule{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(24,23,21,.16);border-radius:999px;background:rgba(255,253,248,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(60,50,35,.07);backdrop-filter:blur(8px);font-weight:650;letter-spacing:.01em}
+.mast .availabilityPlace{margin:0;color:#6f675c}
+.mast .dot{position:relative;flex:0 0 auto;width:8px;height:8px;margin:0;border-radius:50%;background:#d92323}
+.mast .dot:after{content:"";position:absolute;inset:-4px;border:1px solid rgba(217,35,35,.45);border-radius:50%;animation:availabilityPulse 2.2s ease-out infinite}
+@keyframes availabilityPulse{0%{transform:scale(.55);opacity:.75}70%,100%{transform:scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mast .dot:after{animation:none;opacity:0}}
+@media(max-width:1170px){.mast .availabilityPlace{display:none}}
+@media(max-width:900px){.mast .availability{order:2;margin-left:auto;margin-right:16px}.mast button{order:3}}
+@media(max-width:760px){.mast .availability{gap:8px;margin-right:12px}.mast .availabilityCapsule{padding:6px 10px;font-size:12px}}
 .entrance {--bench-y:0px;
  display:grid;grid-template-columns:42% 58%;gap:0;align-items:center;
  padding:calc(62px + 2.5vw) 3.5vw 14vw 5vw;
@@ -111,10 +120,12 @@ body:has(dialog[open]) {overflow:hidden}
 .wordmark-asah{background:#fff;color:#1469d8;font:900 24px Archivo,sans-serif;flex-direction:column;line-height:.85}
 .wordmark-asah b{font-size:22px}.wordmark-asah small{font-size:8px;letter-spacing:.4px;color:#333}
 
-/* Experience meta plaques */
-.roleMeta{display:flex;align-items:baseline;gap:10px;margin:8px 0 0;line-height:1;color:#6f675c}
-.roleYear{font-size:clamp(26px,2vw,32px);line-height:1;font-weight:650;letter-spacing:-.03em;color:#6f675c}
-.roleMetaSide{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
-.roleMetaSide strong{font-size:13px;line-height:1.2;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:#6f675c;white-space:nowrap}
-.roleMetaSide small{font-size:11.5px;line-height:1.25;font-weight:550;letter-spacing:.03em;color:#8a8176}
-@media(max-width:760px){.roleMeta{gap:8px;margin-top:7px}.roleYear{font-size:26px}.roleMetaSide{gap:6px}.roleMetaSide strong{font-size:12px}.roleMetaSide small{font-size:11px}}
+/* Experience title and meta capsules: Z year marker with AA paper-glass details */
+.roles figcaption{gap:7px 9px}
+.roleTitle{min-width:0}
+.roleYearCapsule{display:inline-flex;align-items:center;flex:0 0 auto;padding:4px 11px;border-radius:999px;background:#d92323;color:#fff;font-size:.72em;font-weight:800;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.roleMeta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 9px;margin:9px 0 0;line-height:1.2;color:#6f675c}
+.roleMonths{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f574d;white-space:nowrap}
+.roleCapsules{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.roleCapsule{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(239,233,221,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 2px rgba(60,50,35,.06);backdrop-filter:blur(6px);color:#5f574d;font-size:12.5px;font-weight:600;line-height:1.15;white-space:nowrap}
+@media(max-width:760px){.roles figcaption{gap:6px 8px}.roleYearCapsule{padding:4px 10px}.roleMeta{gap:6px 8px;margin-top:8px}.roleMonths{font-size:12px}.roleCapsules{gap:5px}.roleCapsule{padding:5px 10px;font-size:12px}}
