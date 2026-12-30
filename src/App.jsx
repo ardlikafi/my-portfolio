@@ -93,9 +93,9 @@ export default function App(){
      // Works: frames develop with clip + inner scale, captions follow
      document.querySelectorAll('.pieces button').forEach((piece,i)=>{
        gsap.timeline({scrollTrigger:{trigger:piece,start:'top 86%'}})
-         .from(piece.querySelector('.mount'),{clipPath:'inset(0 0 100% 0)',y:36,duration:1,delay:i*.1,ease:'power3.out'})
-         .from(piece.querySelector('.mount svg'),{scale:1.08,duration:1.1,ease:'power2.out'},'<')
-         .from(piece.querySelector('.caption'),{y:24,autoAlpha:0,duration:.7,ease:'power2.out'},'-=.55')
+         .from(piece.querySelector('.mount'),{clipPath:'inset(0 0 100% 0)',y:24,duration:1,delay:i*.1,ease:'power3.out',clearProps:'clipPath,transform'})
+         .from(piece.querySelector('.mount svg'),{scale:1.05,duration:1.1,ease:'power2.out',clearProps:'transform'},'<')
+         .from(piece.querySelector('.caption'),{autoAlpha:0,duration:.7,ease:'power2.out',clearProps:'transform'},'-=.55')
      })
      gsap.from('.research',{y:26,autoAlpha:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.research',start:'top 92%'}})
      // Process rooms rise in sequence, numbers drift
@@ -184,7 +184,7 @@ export default function App(){
   <div className="pieces">
    {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
     <span className="mount">{prints[i]}</span>
-    <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong>{p.title} <i aria-hidden="true">↗</i></strong>{p.body}</span>
+    <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
   </div>
   <div className="research"><small>Additional study</small><strong>Predictive Lead Scoring</strong><span>ROC AUC&ensp;0.7817</span></div>
