@@ -42,7 +42,8 @@ const experience=[
  {n:'03',role:'Facilitator',org:'Google Cloud Arcade',year:'2025',badge:'',period:'Jul–Sep 2025',place:'Remote · Indonesia',logo:'cloud',desc:'Remote facilitation for Google Cloud Arcade learners.',did:'Mentored learners through Google Cloud Arcade activities and hands-on labs in a remote facilitation role.',achievement:'Returned as a facilitator for the 2026 Google Skills Arcade program.'},
  {n:'04',role:'Digital Content & Web Support Volunteer',org:'UNESA',year:'2024',badge:'',period:'Feb–Oct 2024',place:'Hybrid · Surabaya',logo:'unesa',desc:'Digital content management and web platform customization for the study program and academic journal.',did:'Managed digital content and supported customization of the study program and academic journal web platforms.',achievement:'Supported university digital publishing across a nine-month volunteer period.'},
  {n:'05',role:'Moderator Assistant',org:'ICASVI',year:'2024',badge:'',period:'Aug 2024',place:'On-site · Surabaya',logo:'icasvi',desc:'Assisted hybrid parallel sessions at the 1st ICASVI.',did:'Helped run hybrid parallel conference sessions, supporting moderators and session flow for on-site and remote participants.',achievement:'Contributed to delivery of the 1st ICASVI hybrid program.'},
- {n:'06',role:'AWS Certified AI Practitioner',org:'Amazon Web Services',year:'2026',badge:'Score 703',period:'Nov 2026',place:'Certification',logo:'aws',desc:'Industry certification covering AI, machine learning, and generative AI concepts and responsible use on AWS.',did:'Studied AI and ML fundamentals, generative AI use cases, AWS AI services, and responsible AI practices for the certification exam.',achievement:'Passed AWS Certified AI Practitioner in November 2026 with a score of 703.'}
+ {n:'06',role:'AWS Certified AI Practitioner',org:'Amazon Web Services',year:'2026',badge:'Score 703',period:'Nov 2026',place:'Certification',logo:'aws',desc:'Industry certification covering AI, machine learning, and generative AI concepts and responsible use on AWS.',did:'Studied AI and ML fundamentals, generative AI use cases, AWS AI services, and responsible AI practices for the certification exam.',achievement:'Passed AWS Certified AI Practitioner in November 2026 with a score of 703.'},
+ {n:'07',role:'Machine Learning Participant',org:'Asah led by Dicoding',year:'2026',badge:'Completed',period:'Program completed',place:'Dicoding · Online',logo:'asah',desc:'Completed Asah led by Dicoding with machine learning and deep learning classes.',did:'Studied machine learning and deep learning fundamentals through Dicoding classes, building familiarity with model concepts and practical workflows.',achievement:'Completed the program and Dicoding ML/deep learning classes, with foundational familiarity rather than expert-level claims.'}
 ]
 const experienceLogos={
  google:<span className="orgLogo googleLogo" aria-label="Google logo"><FaGoogle aria-hidden="true"/></span>,
@@ -50,7 +51,8 @@ const experienceLogos={
  aws:<span className="orgLogo awsLogo" aria-label="AWS logo"><FaAws aria-hidden="true"/></span>,
  mm:<span className="orgLogo monogram mmLogo" aria-label="MM Galleri monogram">MM</span>,
  unesa:<span className="orgLogo monogram unesaLogo" aria-label="UNESA monogram">UNESA</span>,
- icasvi:<span className="orgLogo monogram icasviLogo" aria-label="ICASVI monogram">ICASVI</span>
+ icasvi:<span className="orgLogo monogram icasviLogo" aria-label="ICASVI monogram">ICASVI</span>,
+ asah:<span className="orgLogo monogram asahLogo" aria-label="Asah led by Dicoding monogram">Asah</span>
 }
 export default function App(){
  const [selected,setSelected]=useState(null)
