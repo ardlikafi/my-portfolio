@@ -6,14 +6,14 @@
 .mast button {display:none}
 .mast p {font-size:13px;justify-self:end}
 .mast .dot {margin-right:6px}
-.entrance {
+.entrance {--bench-y:0px;
  display:grid;grid-template-columns:42% 58%;gap:0;align-items:center;
  padding:calc(62px + 2.5vw) 3.5vw 14vw 5vw;
  min-height:100svh;background:linear-gradient(105deg,#faf8f4,#f0e8dd 54%,#efe5d8);
  isolation:isolate
 }
 .entrance:after {content:"";position:absolute;bottom:0;left:0;width:100%;height:17vw;
- background:url(/bench.webp) center 75%/86% 46vw repeat-x;mask-image:linear-gradient(transparent,#000 26%),linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask-composite:intersect;z-index:-1}
+ background:url(/bench.webp) center calc(75% + var(--bench-y))/86% 46vw repeat-x;mask-image:linear-gradient(transparent,#000 26%),linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask-composite:intersect;z-index:-1}
 .intro {position:relative;z-index:1}
 .intro .eyebrow{font-size:clamp(11px,1vw,16px);margin:0}
 .intro h1 {font:700 8.22vw/.91 Inter,Arial,sans-serif;letter-spacing:-.046em;margin:2vw 0 1.75vw -.045em}
@@ -90,3 +90,8 @@ body:has(dialog[open]) {overflow:hidden}
  .hall {margin-top:22px}
  .hall button span {left:3%;right:0}
 }
+
+.hall img,.intro,.hall button > span{will-change:transform}
+.hall button{transition:transform .4s cubic-bezier(.2,.8,.25,1)}
+.hall button:is(:hover,:focus-visible){transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.hall button:is(:hover,:focus-visible){transform:none}}

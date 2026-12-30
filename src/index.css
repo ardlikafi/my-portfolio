@@ -10,7 +10,7 @@ h1 span,h2 span{display:block}
 #works,#process,#experience{background:radial-gradient(ellipse 48% 40% at 50% 24%,#fffcf6,transparent) 0 0/33.333% 100%,linear-gradient(#ded5ca,#f6f2ec 48%,#eee7df)}
 .roomWall header{position:relative;margin-bottom:4vw}
 .roomWall small,.profile figcaption{font-size:clamp(11px,.85vw,16px);letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
-.roomWall header small:before{content:"";display:inline-block;width:32px;height:2px;background:#cd2119;vertical-align:middle;margin-right:16px}
+.roomWall header{--rule:1}.roomWall header small:before{content:"";display:inline-block;width:calc(32px * var(--rule));height:2px;background:#cd2119;vertical-align:middle;margin-right:16px}
 .roomWall h2{font:700 9vw/.9 Inter,Arial,sans-serif;letter-spacing:-.065em;margin:2vw 0 0 -.045em}
 .roomWall h2 em,.steps em{font:italic 1.1em/.9 Georgia,serif;letter-spacing:-.065em}
 .roomWall header p{position:absolute;bottom:0;right:5%;width:24%;margin:0;max-width:29ch}
@@ -93,19 +93,24 @@ figcaption{margin-top:16px}
  .profile div:last-child{margin-top:20px}
  .print strong{font-size:14px}
 }
-@keyframes unfold{from{clip-path:inset(0 0 100% 0);transform:translateY(.15em)}to{clip-path:inset(-20%);transform:none}}
-@keyframes develop{from{clip-path:inset(0 100% 0 0);filter:grayscale(1)}to{clip-path:inset(-12%);filter:none}}
-@keyframes issue{from{transform:translateX(40%) rotate(6deg);opacity:0}}
-@keyframes openPrint{from{transform:scale(.96);opacity:0}}
-@media(prefers-reduced-motion:no-preference){
- h1 span,.seen h2 span{animation:unfold .68s cubic-bezier(.2,.75,.25,1) backwards}
- h1 span:nth-child(2),.seen h2 span:nth-child(2){animation-delay:.09s}
- h1 span:nth-child(3){animation-delay:.18s}
- .seen .mount,.steps article.seen,.roles figure.seen{animation:develop .78s cubic-bezier(.25,.8,.3,1) backwards}
- .pieces button:nth-child(2) .mount,.steps article:nth-child(2),.roles figure:nth-child(2){animation-delay:.1s}
- .pieces button:nth-child(3) .mount,.steps article:nth-child(3),.roles figure:nth-child(3){animation-delay:.2s}
- .steps article:nth-child(4),.roles figure:nth-child(n+4){animation-delay:.3s}
- .seen .pass{animation:issue .74s cubic-bezier(.2,.8,.3,1) backwards}
- dialog[open]{animation:openPrint .22s ease-out}
-}
+h1,.roomWall h2{overflow:hidden}
+.pieces .mount,.roles .print,.profile .mount{transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s}
+.pieces button:is(:hover,:focus-visible) .mount{transform:translateY(-8px);box-shadow:2px 6px 8px #28190933,14px 22px 28px #381f0f30,inset 1px 2px 4px #26170a44}
+.roles figure:hover .print{transform:translateY(-6px) rotate(-.35deg)}
+.practice{align-items:center;overflow:hidden}
+.toolTrack{display:contents}
+.practice .tool{display:inline-flex;align-items:center;gap:.42em;cursor:default;transition:transform .35s cubic-bezier(.2,.8,.25,1),color .35s}
+.practice .tool svg{width:1.05em;height:1.05em;color:var(--tool);transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+.practice .tool:hover{transform:translateY(-5px)}
+.practice .tool:hover svg{transform:rotate(-8deg) scale(1.14)}
+dialog.exhibit{transition:opacity .28s ease,transform .28s cubic-bezier(.2,.8,.25,1)}
+dialog.exhibit::backdrop{transition:opacity .28s ease}
+@starting-style{dialog.exhibit[open]{opacity:0;transform:translateY(22px) scale(.975)}dialog.exhibit[open]::backdrop{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pieces button:hover svg{scale:1}}
+
+@media(max-width:760px){.practice{gap:14px 22px}.practice .tool{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.practice .tool:hover,.pieces button:hover .mount,.roles figure:hover .print{transform:none}}
+
+.roleBadge{display:inline-block;margin-left:12px;padding:5px 10px;border:1px solid #cd2119;color:#b01810;border-radius:999px;font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.roles figure .print svg{will-change:transform}
+@media(max-width:760px){.roleBadge{margin:6px 0 0}}
