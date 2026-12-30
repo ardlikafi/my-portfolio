@@ -189,3 +189,8 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
  .toolTrack{gap:36px;padding-right:36px;animation-duration:18s}
 }
 @media(prefers-reduced-motion:reduce){.toolTrack{animation:none;transform:none}}
+
+/* Process cards must never depend on animation to be visible */
+.steps article{opacity:1;visibility:visible}
+.steps .phaseIcon{opacity:1;visibility:visible}
+.steps .phaseRule{transform:scaleX(1)}

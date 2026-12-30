@@ -99,9 +99,7 @@ export default function App(){
      })
      gsap.from('.research',{y:26,autoAlpha:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.research',start:'top 92%'}})
      // Process rooms rise in sequence, numbers drift
-     gsap.fromTo('.steps article',{y:44,autoAlpha:0},{y:0,autoAlpha:1,duration:.95,stagger:.13,ease:'power3.out',clearProps:'transform,opacity,visibility',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 88%',once:true}})
-     gsap.fromTo('.steps .phaseIcon',{scale:.6,rotate:-10,autoAlpha:0},{scale:1,rotate:0,autoAlpha:1,duration:.7,stagger:.13,ease:'back.out(1.8)',clearProps:'transform,opacity,visibility',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 88%',once:true}})
-     gsap.fromTo('.steps .phaseRule',{scaleX:0},{scaleX:1,duration:.9,stagger:.13,ease:'power3.out',transformOrigin:'left center',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 84%',once:true}})
+     // Process cards stay visible by default; life comes from icons, hover, rule and number drift
      gsap.to('.steps em',{y:-16*depth,ease:'none',scrollTrigger:{trigger:'.steps',start:'top bottom',end:'bottom top',scrub:true}})
      // Tools strip: logos enter staggered, strip drifts gently on scroll
      // Tools marquee runs in CSS so logos never depend on ScrollTrigger visibility
