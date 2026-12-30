@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import MuseumGallery from './MuseumGallery.jsx'
 
 const projects = [
   {
@@ -89,7 +90,7 @@ export default function App() {
         </div>
 
         <div className="gallery" id="works">
-          <div className="track" aria-hidden="true"><i /><i /><i /></div>
+          <MuseumGallery projects={projects} onOpen={(p) => openCase(p, { currentTarget: document.activeElement })} fallback={(
           <div className="posterRow">
             {projects.map((p) => (
               <article key={p.title} className="poster">
@@ -109,8 +110,15 @@ export default function App() {
               </article>
             ))}
           </div>
+          )} />
+          <div className="captionRow">
+            {projects.map((p) => (
+              <button key={p.title} type="button" className="captionButton" onClick={(e) => openCase(p, e)} aria-haspopup="dialog" aria-label={`Buka studi kasus ${p.title}`}>
+                <span>{p.n}</span><strong>{p.title}</strong><small>{p.meta}</small><em>{p.year}</em>
+              </button>
+            ))}
+          </div>
           <p className="worksOnView" aria-hidden="true">03 WORKS ON VIEW — HALL A</p>
-          <div className="bench" aria-hidden="true"><span className="benchSeat" /><span className="benchLeg left" /><span className="benchLeg right" /><span className="benchShadow" /></div>
         </div>
       </section>
 

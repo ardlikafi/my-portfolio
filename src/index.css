@@ -155,3 +155,22 @@ h1 span:nth-child(3){animation-delay:.18s}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- 3D museum room (R3F canvas) ---------- */
+.gallery{padding-top:0}
+.museumCanvas{position:relative;height:min(72svh,680px);min-height:480px;border:1px solid var(--line);
+  box-shadow:0 34px 70px rgba(52,42,28,.20);overflow:hidden;background:#efe8d8}
+.museumCanvas canvas{display:block}
+.captionRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-top:16px}
+.captionButton{display:grid;grid-template-columns:26px 1fr auto;column-gap:6px;text-align:left;padding:10px 2px;
+  border-top:1px solid var(--line);font-size:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.captionButton:hover,.captionButton:focus-visible{transform:translateY(-3px)}
+.captionButton span{color:var(--ink-3)}
+.captionButton small{grid-column:2;color:var(--ink-2);margin-top:3px}
+.captionButton em{grid-column:3;grid-row:2;font-style:normal;color:var(--ink-2)}
+@media(max-width:860px){
+  .gallery{margin-top:20px}
+  .museumCanvas{height:300px;min-height:300px}
+  .captionRow{grid-template-columns:1fr;gap:0}
+  .captionButton{padding:12px 2px}
+}
