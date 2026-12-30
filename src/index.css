@@ -177,3 +177,15 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 .pieces .caption strong i{flex:0 0 auto;line-height:1}
 .captionBody{display:block;line-height:1.55}
 @media(max-width:760px){.pieces .caption{margin-top:15px}.pieces .caption strong{margin:6px 0 7px}}
+
+/* Tools marquee */
+.practice{overflow:hidden}
+.toolViewport{overflow:hidden;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.toolTrack{display:flex;align-items:center;gap:clamp(44px,5vw,84px);width:max-content;padding-right:clamp(44px,5vw,84px);animation:toolsMarquee 22s linear infinite;will-change:transform}
+.practice:hover .toolTrack{animation-play-state:paused}
+@keyframes toolsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .toolViewport{width:100%}
+ .toolTrack{gap:36px;padding-right:36px;animation-duration:18s}
+}
+@media(prefers-reduced-motion:reduce){.toolTrack{animation:none;transform:none}}

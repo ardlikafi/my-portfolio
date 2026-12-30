@@ -104,8 +104,7 @@ export default function App(){
      gsap.fromTo('.steps .phaseRule',{scaleX:0},{scaleX:1,duration:.9,stagger:.13,ease:'power3.out',transformOrigin:'left center',immediateRender:false,scrollTrigger:{trigger:'.steps',start:'top 84%',once:true}})
      gsap.to('.steps em',{y:-16*depth,ease:'none',scrollTrigger:{trigger:'.steps',start:'top bottom',end:'bottom top',scrub:true}})
      // Tools strip: logos enter staggered, strip drifts gently on scroll
-     gsap.fromTo('.practice .tool',{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.1,ease:'power3.out',clearProps:'transform,opacity,visibility',immediateRender:false,scrollTrigger:{trigger:'.practice',start:'top 96%',once:true}})
-     gsap.fromTo('.practice .tool svg',{x:mobile?0:6},{x:mobile?0:-6,ease:'none',scrollTrigger:{trigger:'.practice',start:'top bottom',end:'bottom top',scrub:true}})
+     // Tools marquee runs in CSS so logos never depend on ScrollTrigger visibility
      // About columns arrive from different sides, portrait develops
      gsap.from('.profile > div:first-child',{x:-44*depth,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
      gsap.from('.profile figure .mount',{clipPath:'inset(100% 0 0 0)',duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
@@ -196,7 +195,7 @@ export default function App(){
   </header>
   <div className="steps">{phases.map(([title,body,label],i)=>
    {(()=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})()})}</div>
-  <div className="practice"><small>Tools &amp; disciplines</small><div className="toolTrack">{tools.map(([t,Icon,color])=><strong className="tool" key={t} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div>
+  <div className="practice"><small>Tools &amp; disciplines</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
  </section>
  <section id="about" className="roomWall">
   <header data-enter><small>03&ensp;/&ensp;About</small><h2><span>Behind</span> <span><em>the</em> Work</span></h2></header>
