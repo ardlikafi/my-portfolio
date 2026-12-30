@@ -180,12 +180,12 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 /* Tools marquee */
 .practice{overflow:hidden}
 .toolViewport{overflow:hidden;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.toolTrack{display:flex;align-items:center;gap:clamp(44px,5vw,84px);width:max-content;padding-right:clamp(44px,5vw,84px);animation:toolsMarquee 22s linear infinite;will-change:transform}
+.toolTrack{display:flex;align-items:center;gap:clamp(44px,5vw,84px);width:max-content;padding-right:clamp(44px,5vw,84px);animation:toolsMarquee 52s linear infinite;will-change:transform}
 .practice:hover .toolTrack{animation-play-state:paused}
 @keyframes toolsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){
  .toolViewport{width:100%}
- .toolTrack{gap:36px;padding-right:36px;animation-duration:18s}
+ .toolTrack{gap:36px;padding-right:36px;animation-duration:44s}
 }
 @media(prefers-reduced-motion:reduce){.toolTrack{animation:none;transform:none}}
 

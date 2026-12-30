@@ -4,8 +4,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { FaReact, FaAws, FaGoogle } from 'react-icons/fa'
-import { SiGooglecloud, SiFlutter } from 'react-icons/si'
-import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw } from 'react-icons/fi'
+import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiThreedotjs, SiLaravel, SiPhp, SiMysql, SiGit } from 'react-icons/si'
+import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
 
 const projects = [
@@ -35,7 +35,14 @@ const phases = [
  ['Refine','I check narrow screens, keyboard navigation and missing data. A blank scan history needs a clear way to start.','Testing / accessibility']
 ]
 const phaseIcons=[FiSearch,FiPenTool,FiCode,FiRefreshCw]
-const tools=[['React',FaReact,'#149eca'],['Flutter',SiFlutter,'#02569b'],['UI Design',FiPenTool,'#cd2119'],['Motion',FiPlay,'#594e44']]
+const tools=[
+ ['React',FaReact,'#149eca'],['Flutter',SiFlutter,'#02569b'],['UI Design',FiPenTool,'#cd2119'],['Motion',FiPlay,'#594e44'],
+ ['JavaScript',SiJavascript,'#b7a600'],['TypeScript',SiTypescript,'#3178c6'],['Python',SiPython,'#3776ab'],['Machine Learning',FiCpu,'#7c3aed'],
+ ['scikit-learn',SiScikitlearn,'#f7931e'],['pandas',SiPandas,'#150458'],['Dart',SiDart,'#0175c2'],['Supabase',SiSupabase,'#3ecf8e'],
+ ['Tailwind CSS',SiTailwindcss,'#06b6d4'],['Vite',SiVite,'#646cff'],['GSAP',SiGreensock,'#88ce02'],['Three.js',SiThreedotjs,'#111111'],
+ ['Laravel',SiLaravel,'#ff2d20'],['PHP',SiPhp,'#777bb4'],['MySQL',SiMysql,'#4479a1'],['Git',SiGit,'#f05032'],
+ ['Google Cloud',SiGooglecloud,'#4285f4'],['AWS',FaAws,'#ff9900']
+]
 const experience=[
  {n:'01',role:'Facilitator',org:'Google Skills Arcade',year:'2026',badge:'#1 Facilitator',period:'Jul–Sep 2026',place:'Remote · Indonesia',logo:'google',desc:'Coordinated and mentored learners across Indonesia in cloud computing fundamentals and hands-on labs.',did:'Guided participants through structured cloud learning paths, answered lab questions, and kept learners progressing through hands-on practice.',achievement:'Ranked #1 facilitator in the 2026 program.'},
  {n:'02',role:'Software Engineering Intern',org:'MM Galleri',year:'2026',badge:'',period:'Feb–May 2026',place:'On-site · Sidoarjo, East Java',logo:'mm',desc:'Maintenance and internal operational system support.',did:'Supported the internal operational system used in daily work, helping maintain existing features and resolve operational issues.',achievement:'Completed a four-month on-site software engineering internship.'},
