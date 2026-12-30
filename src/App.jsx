@@ -1,113 +1,35 @@
-import { useEffect, useRef, useState } from 'react'
-
-const projects = [
-  { title: 'Calm Trading', meta: 'Web Experience · Founding Tech Lead', body: 'Client website for Mas Jo and Mas Kalingga, live on Vercel. Web, UI, and UX direction.' },
-  { title: 'King Ardli Room', meta: 'Creative Opportunity OS · Product Design & Build', body: 'Opportunities catalogue, resources, daily system, and career map in one living workspace.' },
-  { title: 'StressSight', meta: 'Mobile Health Interface · Flutter & Computer Vision', body: 'Contactless stress estimation using rPPG CHROM and Eye Aspect Ratio on mobile.' },
-]
-const experience = [
-  ['2026', 'Facilitator — Google Skills Arcade 2026', '#1 Google Skills Arcade Facilitator 2026. Coordinated and mentored learners across Indonesia in cloud computing fundamentals and hands-on labs.'],
-  ['2026', 'Software Engineering Intern — MM Galleri', 'Sidoarjo, on-site. Maintenance and internal operational system support.'],
-  ['2025', 'Facilitator — Google Cloud Arcade 2025', 'Remote facilitator for Google Cloud learning.'],
-  ['2024', 'Digital Content & Web Support Volunteer — UNESA', 'Digital content management and web platform customization for the study program and academic journal.'],
-  ['2024', 'Moderator Assistant — 1st ICASVI', 'Hybrid parallel sessions in Surabaya.'],
-]
-
-export default function App() {
-  const [selected, setSelected] = useState(null)
-  const heroRef = useRef(null)
-  useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('in'), i * 90)
-          io.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.15 })
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
-    const onScroll = () => {
-      if (heroRef.current) heroRef.current.style.transform = `translateY(${window.scrollY * 0.08}px)`
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll) }
-  }, [])
-  const magnetic = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.18}px)`
-  }
-  const resetMagnetic = (e) => { e.currentTarget.style.transform = '' }
-  return (
-    <main>
-      <nav>
-        <strong>ARDLI KAFI MUROBBY</strong>
-        <div><a href="#works">Works</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
-      </nav>
-      <section className="hero">
-        <div className="available"><i /><div>AVAILABLE FOR FREELANCE &amp; FULL-TIME<small>Based in Indonesia — Working Worldwide</small></div></div>
-        <h1 ref={heroRef} className="reveal">Ardli Kafi<br />Murobby</h1>
-        <div className="red" />
-        <p className="lead">Frontend &amp; UI Engineer. An exhibition of selected works, systems, and community leadership.</p>
-        <a className="btn" href="#works" onMouseMove={magnetic} onMouseLeave={resetMagnetic}>Enter Exhibition</a>
-        <div className="gallery reveal" aria-label="Museum gallery of selected works">
-          <div className="spotlights"><span /><span /><span /></div>
-          <div className="wallFrames">
-            {projects.map((p, i) => (
-              <article key={p.title} className={`wallFrame art${i + 1}`} onClick={() => setSelected(p)}>
-                <div className="artwork"><strong>{p.title}</strong><small>{p.meta}</small></div>
-                <p className="museumLabel">{p.title}<br />{p.meta}</p>
-              </article>
-            ))}
-          </div>
-          <div className="bench" />
-          <div className="floor" />
-        </div>
-      </section>
-      <section id="works">
-        <h2 className="reveal">Selected Works</h2>
-        <div className="frames">
-          {projects.map((p, i) => (
-            <article key={p.title} className={`frame reveal art${i + 1}`} onClick={() => setSelected(p)}>
-              <div className="artwork"><strong>{p.title}</strong><small>{p.meta}</small></div>
-              <h3>0{i + 1} {p.title}</h3><p>{p.meta}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="process">
-        <h2 className="reveal">How I Work</h2>
-        <div className="rooms">
-          {[['Discover', 'Understand people, goals, constraints.'], ['Design', 'Art direction, hierarchy, interaction.'], ['Build', 'React, Flutter, motion, responsive systems.'], ['Refine', 'Test, critique, remove what does not work.']].map(([t, b]) => (
-            <div key={t} className="room reveal"><h3>{t}</h3><p>{b}</p></div>
-          ))}
-        </div>
-        <p className="skills">React · Flutter · UI Design · Motion · Google Cloud</p>
-      </section>
-      <section id="experience">
-        <h2 className="reveal">Experience</h2>
-        <div className="exp">
-          {experience.map(([year, title, body]) => (
-            <article key={title} className="reveal"><strong>{year}</strong><div><h3>{title}</h3><p>{body}</p></div></article>
-          ))}
-        </div>
-      </section>
-      <section id="contact">
-        <h2 className="reveal">Let&apos;s Work Together</h2>
-        <div className="ticket reveal">
-          <p>EXHIBITION TICKET</p><h3>Ardli Kafi Murobby</h3>
-          <p>Frontend &amp; UI Engineer · Indonesia</p>
-          <p><a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b">LinkedIn</a> · <a href="https://github.com/ardlikafi">GitHub</a></p>
-          <a className="btn" href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" onMouseMove={magnetic} onMouseLeave={resetMagnetic}>Contact Ardli</a>
-        </div>
-      </section>
-      {selected && (
-        <div className="modalBackdrop" onClick={() => setSelected(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h3>{selected.title}</h3><p>{selected.meta}</p><p>{selected.body}</p>
-            <button onClick={() => setSelected(null)}>Close</button>
-          </div>
-        </div>
-      )}
-    </main>
-  )
+import { useEffect, useState } from 'react'
+const projects=[
+ {n:'01',title:'Calm Trading',meta:'Trading Dashboard UI',year:'2026',body:'Founding Tech Lead for web and UI/UX.',cls:'calm'},
+ {n:'02',title:'King Ardli Room',meta:'Creative Opportunity OS',year:'2026',body:'Opportunities, resources, daily system, and career map.',cls:'king'},
+ {n:'03',title:'StressSight',meta:'Wellness Monitoring App',year:'2026',body:'Contactless stress estimation using rPPG CHROM and Eye Aspect Ratio.',cls:'stress'}]
+const rooms=[['01','Discover','I listen, research and define the problem. Understanding users, context and goals before any pixels.','RESEARCH / STRATEGY'],['02','Design','Concepts become structure. Wireframes, systems and visual direction shaped for clarity and feel.','UX / UI / SYSTEM'],['03','Build','Bringing ideas to life with clean, scalable code. Performance, responsiveness and craft in every interaction.','CODE / MOTION'],['04','Refine','Testing, polishing and iterating. Refining typography, motion and detail until it feels effortless.','TEST / POLISH / DELIVER']]
+const experience=[['01','Facilitator','Google Skills Arcade','2026','#1 Facilitator'],['02','Software Engineering Intern','MM Galleri','2026',''],['03','Facilitator','Google Cloud Arcade','2025',''],['04','Digital Content & Web Support','UNESA','2024',''],['05','Moderator Assistant','ICASVI','2024','']]
+export default function App(){
+ const [selected,setSelected]=useState(null)
+ useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));return()=>io.disconnect()},[])
+ const magnetic=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.15}px)`}
+ const reset=e=>e.currentTarget.style.transform=''
+ return <main>
+ <nav><a className="logo" href="#top">AKM<span>.</span></a><div><a href="#works">Work <sup>03</sup></a><a href="#about">About</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><p><i className="dot"/> Available for freelance <span>Surabaya, ID</span></p></nav>
+ <section id="top" className="hero">
+  <div className="heroText reveal"><p className="eyebrow"><span/>FRONTEND & UI ENGINEER</p><p className="smallCaps">PORTFOLIO — 2026<br/>SELECTED WORKS</p><h1>Ardli<br/>Kafi<br/>Murobby</h1><p className="lead">I build precise, calm and human-centred interfaces — where clean code meets thoughtful design.</p><p>Based in Indonesia, working worldwide.</p><div className="heroLinks"><a href="#works">View Selected Work →</a><a href="#about">About Me</a></div><div className="heroFoot"><span>EXHIBITION — NO.01</span><span>UI / FRONTEND / INTERACTION</span><span>SCROLL ↓</span></div></div>
+  <div className="galleryWall reveal"><div className="track"><i/><i/><i/></div><div className="posterRow">{projects.map(p=><article key={p.title} className="poster" onClick={()=>setSelected(p)}><div className={`posterArt ${p.cls}`}><strong>{p.title}</strong><small>{p.meta}</small><div className="chart"/></div><p><span>{p.n}</span><strong>{p.title}</strong><small>{p.meta}</small><em>{p.year}</em></p></article>)}</div><p className="worksOnView">03 WORKS ON VIEW — HALL A</p><div className="bench"/><div className="floor"/></div>
+ </section>
+ <section id="works" className="wallSection"><div className="track"><i/><i/><i/></div><p className="eyebrow"><span/>PROJECTS</p><div className="sectionHead"><h2 className="reveal">Selected<br/>Works</h2><p>A selection of product, brand and spatial work — designed with clarity, restraint and intent.</p><p className="count">( 03 )<br/>PROJECTS</p></div><div className="redLine"/>
+  <div className="workGrid">{projects.map(p=><article key={p.title} className="work reveal" onClick={()=>setSelected(p)}><div className={`workArt ${p.cls}`}><strong>{p.title}</strong><small>{p.body}</small><div className="chart"/></div><aside><h3>{p.title} <sup>{p.n}</sup></h3><p>ROLE<br/>{p.meta}</p><p>YEAR<br/>{p.year}</p><p>{p.body}</p><span>→</span></aside></article>)}</div><div className="bench center"/><div className="floor"/></section>
+ <section id="process" className="wallSection"><div className="track four"><i/><i/><i/><i/></div><p className="smallCaps">PORTFOLIO — 2026</p><div className="sectionHead"><h2 className="reveal">How I<br/>Work</h2><p>A considered process, treated like an exhibition — each stage room by room, from first question to final detail.</p></div>
+  <div className="roomGrid">{rooms.map(([n,t,b,f])=><article key={t} className="room reveal"><header><span>EXHIBITION ROOM</span><span>{n}</span></header><strong>{n}</strong><h3>{t}</h3><div className="miniLine"/><p>{b}</p><footer>{f}</footer></article>)}</div>
+  <div className="skills"><div><h3>SELECTED<br/>CAPABILITIES</h3><p>Tools and disciplines I work with across products, interfaces and experiences.</p></div>{[['01','React','Component-driven interfaces, state and product logic.'],['02','Flutter','Cross-platform apps with native feel and performance.'],['03','UI Design','Visual systems, typography and accessible layouts.'],['04','Motion','Interaction, transitions and micro-detail that guide attention.']].map(([n,t,b])=><div key={t}><span>{n}</span><h3>{t}</h3><p>{b}</p></div>)}<p className="italic">Always learning,<br/>always building.</p></div><div className="floor"/></section>
+ <section id="about" className="wallSection"><p className="smallCaps">ARDLI KAFI MUROBBY · PORTFOLIO — 2026</p><h2 className="aboutTitle reveal">About<br/><em>the</em> Artist</h2><div className="redLine short"/>
+  <div className="aboutGrid"><div><h3>Ardli Kafi<br/>Murobby</h3><p><strong>Frontend & UI Engineer</strong><br/><span className="smallCaps">SURABAYA, INDONESIA</span></p><p>I design and build frontend experiences that feel calm, precise and human. Focused on clean architecture, thoughtful interaction and interfaces that serve people first.</p><dl><div><dt>FOCUS</dt><dd>Frontend / UI Engineering<br/>Design Systems<br/>Web Experience</dd></div><div><dt>CURRENTLY</dt><dd>Open to collaborations ↗</dd></div><div><dt>LOCATION</dt><dd>Surabaya, Indonesia</dd></div></dl></div>
+  <figure className="portrait reveal"><div className="silhouette"/><figcaption><span>Fig. 01</span><span>Ardli Kafi Murobby<br/>Frontend & UI Engineer</span><span>120 × 150 cm</span></figcaption></figure>
+  <div className="timeline"><header><span>TIMELINE</span><span>SELECTED EXPERIENCE</span></header>{[['01','Calm Trading','Founding Tech Lead','Leading frontend architecture and product direction.','2026'],['02','Pijak','Facilitator','Facilitating learning sessions and community workshops.','2026'],['03','Google Skills Arcade','Facilitator #1','Mentoring learners across Indonesia in cloud fundamentals.','2026'],['04','AWS AI Practitioner','Certification','Foundational AI and cloud knowledge.','2026']].map(([n,t,r,b,y])=><article key={t}><span>{n}</span><div><h3>{t}</h3><strong>{r}</strong><p>{b}</p></div><em>{y}</em></article>)}</div></div></section>
+ <section id="experience" className="wallSection"><div className="track four"><i/><i/><i/><i/></div><p className="eyebrow"><span/>02 — PORTFOLIO</p><h2 className="reveal">Experience</h2><div className="redLine short"/><p className="expIntro">Selected roles, community and contributions — exhibited as a collection.<br/><br/>2024 — 2026 / 05 EXHIBITS</p>
+  <div className="expGrid">{experience.map(([n,t,o,y,badge],i)=><article key={t+o} className={`expCard reveal ${i===0?'featured':''}`}><div className="expArt"><header><span>N° {n}</span><span>{y}</span></header>{i===0?<><p className="google">Google<br/><strong>Skills Arcade</strong></p><h3>Facilitator</h3><div className="trophy">🏆<span>#1<br/>FACILITATOR</span></div><footer>PEER LEARNING · COMMUNITY FACILITATION · MENTORING</footer></>:<><div className="expSymbol">{i===1?'</>':i===2?'☁':i===3?'▶':'◉'}</div><h3>{t}</h3><p>{o}</p></>}</div><p className="expLabel"><strong>{badge} {t}</strong><br/>{o}<span>EXHIBIT {n} / 05</span></p></article>)}</div><div className="floor"/></section>
+ <section id="contact" className="contact"><p className="smallCaps">— VISIT THE EXHIBITION · CONTACT · HALL 03 · OPEN FOR COLLABORATION</p><div className="contactGrid"><div><h2 className="reveal">Let’s Work<br/><em>Together</em></h2><div className="redLine short"/><h3>ARDLI KAFI MUROBBY</h3><p>Frontend & UI Engineer</p><p className="available"><i className="dot"/> AVAILABLE FOR FREELANCE & FULL-TIME<br/><small>Based in Indonesia — Working Worldwide</small></p></div>
+  <div className="ticket reveal"><div className="ticketMain"><header><span>MUSEUM OF<br/>DIGITAL CRAFT</span><strong>ADMIT<br/>ONE</strong></header><a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b"><span>in</span><div><small>LINKEDIN</small>Ardli Kafi Murobby</div><b>↗</b></a><a href="https://github.com/ardlikafi"><span>◉</span><div><small>GITHUB</small>github.com/ardlikafi</div><b>↗</b></a><footer>FRONTEND & UI ENGINEER · INDONESIA — REMOTE</footer></div><aside><small>CONTACT</small><h3>TICKET</h3><p>No.<br/>AKM—2026</p><p>HALL 03<br/>ROW A / SEAT 01</p><div className="barcode"/><p>PLEASE KEEP<br/>THIS TICKET</p></aside></div></div>
+  <footer className="siteFooter"><span>© 2026 Ardli Kafi Murobby</span><span>Portfolio · Projects · Experience · Contact</span><span>Surabaya, ID</span><a href="#top">BACK TO TOP ↑</a></footer></section>
+ {selected&&<div className="modalBackdrop" onClick={()=>setSelected(null)}><div className="modal" onClick={e=>e.stopPropagation()}><p className="smallCaps">EXHIBIT {selected.n}</p><h3>{selected.title}</h3><p>{selected.meta}</p><p>{selected.body}</p><button onClick={()=>setSelected(null)}>Close</button></div></div>}
+ </main>
 }
