@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { FaReact, FaAws, FaGoogle } from 'react-icons/fa'
 import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiThreedotjs, SiLaravel, SiPhp, SiMysql, SiGit } from 'react-icons/si'
-import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
+import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu, FiCalendar, FiMapPin, FiGlobe, FiHome, FiLayers, FiWifi, FiAward } from 'react-icons/fi'
 import './gallery.css'
 
 const projects = [
@@ -60,6 +60,19 @@ const experienceLogos={
  unesa:<span className="orgLogo logoImg logo-unesa" aria-label="UNESA logo"><img src="https://ap2tpi.id/wp-content/uploads/2025/02/member-unesa.png" alt="UNESA Universitas Negeri Surabaya gold emblem" loading="lazy"/></span>,
  icasvi:<span className="orgLogo wordmark-icasvi" aria-label="iCASVi logo">iCAS<span>V</span>i</span>,
  asah:<span className="orgLogo logoImg logo-asah" aria-label="Asah led by Dicoding logo"><img src="https://assets.cdn.dicoding.com/original/commons/logo-asah.png" alt="Asah led by Dicoding logo" loading="lazy"/></span>
+}
+const modeIcons={Remote:FiGlobe,'On-site':FiHome,Hybrid:FiLayers,Online:FiWifi,Certification:FiAward}
+function RoleMeta({period,place}){
+ const raw=place.split(' · ')
+ const parts=raw.length>1 && modeIcons[raw[1]] && !modeIcons[raw[0]]?[raw[1],raw[0]]:raw
+ const mode=parts.length>1?parts[0]:(modeIcons[parts[0]]?parts[0]:null)
+ const location=parts.length>1?parts.slice(1).join(' · '):(mode?null:parts[0])
+ const ModeIcon=mode?modeIcons[mode]:null
+ return <p className="roleMeta">
+  <span className="metaChip metaDate"><FiCalendar aria-hidden="true"/>{period}</span>
+  {mode && <span className="metaChip">{ModeIcon && <ModeIcon aria-hidden="true"/>}{mode}</span>}
+  {location && <span className="metaChip"><FiMapPin aria-hidden="true"/>{location}</span>}
+ </p>
 }
 export default function App(){
  const [selected,setSelected]=useState(null)
@@ -213,7 +226,7 @@ export default function App(){
    {experience.map(item=><figure data-enter key={item.org}>
     <div className="print"><small>Nº {item.n} <time>{item.year}</time></small><div className="orgMark">{experienceLogos[item.logo]}</div><strong>{item.org}</strong></div>
     <figcaption>{item.role}{item.badge && <span className="roleBadge">{item.badge}</span>}</figcaption>
-    <p className="roleMeta">{item.period} · {item.place}</p>
+    <RoleMeta period={item.period} place={item.place}/>
     <p className="roleDesc">{item.desc}</p>
     <p className="roleDetail"><b>What I did</b>{item.did}</p>
     <p className="roleDetail achievement"><b>Achievement</b>{item.achievement}</p>
