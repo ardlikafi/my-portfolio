@@ -171,3 +171,15 @@ body:has(dialog[open]) {overflow:hidden}
  .hall b{font-size:clamp(12px,3.4vw,17px);line-height:1.15}
 }
 .hall button:nth-child(1) .hallFrame img,.pieces button:nth-child(1) .mount img{object-fit:contain;background:#fff;padding:12%}
+
+/* Premium project presentation: full splash, dark-gold logo stage, 3D crown; bench visible */
+.entrance{padding-bottom:8.5vw}
+.entrance:after{height:11vw;min-height:112px;background:url(/bench.webp) center 84%/min(920px,74%) auto no-repeat;mask-image:linear-gradient(transparent,#000 16%);z-index:0}
+.hall,.intro{position:relative;z-index:1}
+.hall button:nth-child(1) .hallFrame,.pieces button:nth-child(1) .mount,.detailArt{background:radial-gradient(120% 90% at 50% 18%,#3a2f16 0%,#17130a 42%,#07090f 100%)}
+.hall button:nth-child(1) .hallFrame img,.pieces button:nth-child(1) .mount img{object-fit:contain;background:transparent;padding:16%;border-radius:18%;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(212,175,55,.28))}
+.hall button:nth-child(2) .hallFrame img,.pieces button:nth-child(2) .mount img{object-fit:cover;object-position:center}
+.hall button:nth-child(3) .hallFrame,.pieces button:nth-child(3) .mount{background:#050505}
+.hall button:nth-child(3) .hallFrame img,.pieces button:nth-child(3) .mount img{object-fit:contain;object-position:center;background:#050505;padding:3% 0}
+.detailArt img{object-fit:contain;background:#07090f}
+@media(max-width:900px){.entrance{padding-bottom:24vw}.entrance:after{height:26vw;min-height:150px;background-size:min(620px,112%) auto;background-position:center 84%}}
