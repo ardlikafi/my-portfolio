@@ -202,3 +202,25 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 .steps article,.steps article *{opacity:1;visibility:visible}
 .steps article{color:#111;background:#fcfaf6}
 .intro,.hall button > span,.caption,.roomWall header{opacity:1;visibility:visible}
+
+
+/* Experience logos and detailed role notes */
+.orgMark{flex:1;display:grid;place-items:center;min-height:0;padding:18px 0}
+.orgLogo{display:grid;place-items:center;line-height:1}
+.orgLogo svg{width:clamp(64px,7vw,118px);height:clamp(64px,7vw,118px)}
+.roles figure:first-child .orgLogo svg{width:clamp(110px,12vw,190px);height:clamp(110px,12vw,190px)}
+.googleLogo{color:#2467e9}.cloudLogo{color:#226eee}.awsLogo{color:#ff9900}
+.orgLogo.monogram{font-weight:900;letter-spacing:-.05em;border:3px solid currentColor;border-radius:50%;width:clamp(92px,8vw,132px);height:clamp(92px,8vw,132px);font-size:clamp(20px,2vw,34px)}
+.mmLogo{color:#ab2d12}.unesaLogo{color:#2353b7;font-size:clamp(15px,1.35vw,22px)!important;letter-spacing:.02em}.icasviLogo{color:#181715;font-size:clamp(14px,1.25vw,20px)!important;letter-spacing:.02em}
+.roleMeta{margin:8px 0 0;color:#8a8176;font-size:clamp(11px,.82vw,14px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.45}
+.roleDetail{margin:12px 0 0;color:#55524c;font-size:clamp(13px,.95vw,16px);line-height:1.55;max-width:48ch}
+.roleDetail b{display:block;margin-bottom:3px;color:#181715;font-size:.78em;letter-spacing:.12em;text-transform:uppercase}
+.roleDetail.achievement{border-left:3px solid #cd2119;padding-left:12px}
+.roles{row-gap:clamp(36px,3.4vw,60px)}
+@media(max-width:760px){
+ .orgLogo svg{width:58px;height:58px}
+ .roles figure:first-child .orgLogo svg{width:104px;height:104px}
+ .orgLogo.monogram{width:76px;height:76px;font-size:17px}
+ .unesaLogo,.icasviLogo{font-size:11px!important}
+ .roleDetail{font-size:13px}
+}

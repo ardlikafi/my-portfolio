@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { prints, contributions, signature } from './Prints'
+import { prints, signature } from './Prints'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { FaReact } from 'react-icons/fa'
-import { SiFlutter } from 'react-icons/si'
+import { FaReact, FaAws, FaGoogle } from 'react-icons/fa'
+import { SiGooglecloud, SiFlutter } from 'react-icons/si'
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw } from 'react-icons/fi'
 import './gallery.css'
 
@@ -37,12 +37,21 @@ const phases = [
 const phaseIcons=[FiSearch,FiPenTool,FiCode,FiRefreshCw]
 const tools=[['React',FaReact,'#149eca'],['Flutter',SiFlutter,'#02569b'],['UI Design',FiPenTool,'#cd2119'],['Motion',FiPlay,'#594e44']]
 const experience=[
- ['01','Facilitator','Google Skills Arcade','2026','#1 Facilitator','Coordinated and mentored learners across Indonesia in cloud computing fundamentals and hands-on labs.'],
- ['02','Software Engineering Intern','MM Galleri','2026','','Feb–May 2026, Sidoarjo. Maintenance and internal operational system support.'],
- ['03','Facilitator','Google Cloud Arcade','2025','','Remote facilitation for Google Cloud Arcade learners.'],
- ['04','Digital Content & Web Support Volunteer','UNESA','2024','','Feb–Oct 2024. Digital content and web platform support for the study program and academic journal.'],
- ['05','Moderator Assistant','ICASVI','2024','','Aug 2024. Assisted hybrid parallel sessions at the 1st ICASVI.']
+ {n:'01',role:'Facilitator',org:'Google Skills Arcade',year:'2026',badge:'#1 Facilitator',period:'Jul–Sep 2026',place:'Remote · Indonesia',logo:'google',desc:'Coordinated and mentored learners across Indonesia in cloud computing fundamentals and hands-on labs.',did:'Guided participants through structured cloud learning paths, answered lab questions, and kept learners progressing through hands-on practice.',achievement:'Ranked #1 facilitator in the 2026 program.'},
+ {n:'02',role:'Software Engineering Intern',org:'MM Galleri',year:'2026',badge:'',period:'Feb–May 2026',place:'On-site · Sidoarjo, East Java',logo:'mm',desc:'Maintenance and internal operational system support.',did:'Supported the internal operational system used in daily work, helping maintain existing features and resolve operational issues.',achievement:'Completed a four-month on-site software engineering internship.'},
+ {n:'03',role:'Facilitator',org:'Google Cloud Arcade',year:'2025',badge:'',period:'Jul–Sep 2025',place:'Remote · Indonesia',logo:'cloud',desc:'Remote facilitation for Google Cloud Arcade learners.',did:'Mentored learners through Google Cloud Arcade activities and hands-on labs in a remote facilitation role.',achievement:'Returned as a facilitator for the 2026 Google Skills Arcade program.'},
+ {n:'04',role:'Digital Content & Web Support Volunteer',org:'UNESA',year:'2024',badge:'',period:'Feb–Oct 2024',place:'Hybrid · Surabaya',logo:'unesa',desc:'Digital content management and web platform customization for the study program and academic journal.',did:'Managed digital content and supported customization of the study program and academic journal web platforms.',achievement:'Supported university digital publishing across a nine-month volunteer period.'},
+ {n:'05',role:'Moderator Assistant',org:'ICASVI',year:'2024',badge:'',period:'Aug 2024',place:'On-site · Surabaya',logo:'icasvi',desc:'Assisted hybrid parallel sessions at the 1st ICASVI.',did:'Helped run hybrid parallel conference sessions, supporting moderators and session flow for on-site and remote participants.',achievement:'Contributed to delivery of the 1st ICASVI hybrid program.'},
+ {n:'06',role:'AWS Certified AI Practitioner',org:'Amazon Web Services',year:'2026',badge:'Score 703',period:'Nov 2026',place:'Certification',logo:'aws',desc:'Industry certification covering AI, machine learning, and generative AI concepts and responsible use on AWS.',did:'Studied AI and ML fundamentals, generative AI use cases, AWS AI services, and responsible AI practices for the certification exam.',achievement:'Passed AWS Certified AI Practitioner in November 2026 with a score of 703.'}
 ]
+const experienceLogos={
+ google:<span className="orgLogo googleLogo" aria-label="Google logo"><FaGoogle aria-hidden="true"/></span>,
+ cloud:<span className="orgLogo cloudLogo" aria-label="Google Cloud logo"><SiGooglecloud aria-hidden="true"/></span>,
+ aws:<span className="orgLogo awsLogo" aria-label="AWS logo"><FaAws aria-hidden="true"/></span>,
+ mm:<span className="orgLogo monogram mmLogo" aria-label="MM Galleri monogram">MM</span>,
+ unesa:<span className="orgLogo monogram unesaLogo" aria-label="UNESA monogram">UNESA</span>,
+ icasvi:<span className="orgLogo monogram icasviLogo" aria-label="ICASVI monogram">ICASVI</span>
+}
 export default function App(){
  const [selected,setSelected]=useState(null)
  useEffect(()=>{
@@ -193,9 +202,13 @@ export default function App(){
  <section id="experience" className="roomWall">
   <header data-enter><small>04&ensp;/&ensp;Roles &amp; contributions</small><h2><span>Experience</span></h2></header>
   <div className="roles">
-   {experience.map(([n,t,o,y,badge,desc],i)=><figure data-enter key={o}>
-    <div className="print"><small>Nº {n} <time>{y}</time></small><svg aria-hidden="true" viewBox="0 0 240 240">{contributions[i]}</svg><strong>{o}</strong></div>
-    <figcaption>{t}{badge && <span className="roleBadge">{badge}</span>}</figcaption><p className="roleDesc">{desc}</p>
+   {experience.map(item=><figure data-enter key={item.org}>
+    <div className="print"><small>Nº {item.n} <time>{item.year}</time></small><div className="orgMark">{experienceLogos[item.logo]}</div><strong>{item.org}</strong></div>
+    <figcaption>{item.role}{item.badge && <span className="roleBadge">{item.badge}</span>}</figcaption>
+    <p className="roleMeta">{item.period} · {item.place}</p>
+    <p className="roleDesc">{item.desc}</p>
+    <p className="roleDetail"><b>What I did</b>{item.did}</p>
+    <p className="roleDetail achievement"><b>Achievement</b>{item.achievement}</p>
    </figure>)}
   </div>
  </section>
