@@ -148,3 +148,26 @@ body:has(dialog[open]) {overflow:hidden}
 .detailArt img{aspect-ratio:16/10}
 @media(max-width:900px){.entrance{padding-bottom:19vw}.entrance:after{height:23vw;background-size:118% auto}.hall{gap:10px}.hall .hallCaption{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.hall .hallFrame img,.pieces .mount img{transition:none}.hall button:is(:hover,:focus-visible) .hallFrame img,.pieces button:hover .mount img{scale:1}}
+
+/* Hero layout repair: frames on the wall, captions below, track above */
+.entrance{grid-template-columns:minmax(0,40%) minmax(0,60%);column-gap:2vw;align-items:center;padding:calc(62px + 2vw) 4vw 5vw 5vw;min-height:0}
+.entrance:after{height:5.2vw;min-height:64px;background:url(/bench.webp) center bottom/min(720px,58%) auto no-repeat;mask-image:linear-gradient(transparent,#000 42%)}
+.intro{min-width:0}
+.intro h1{font-size:clamp(64px,7.4vw,124px)}
+.hall{position:relative;align-self:center;padding:38px 0 0;gap:clamp(14px,1.5vw,26px)}
+.hall:before{top:8px;left:1%;right:1%;height:7px;border-radius:3px;z-index:2}
+.hall button{position:relative;display:flex;flex-direction:column;aspect-ratio:auto;min-width:0}
+.hall button>span{position:static;inset:auto}
+.hall button:before{top:-30px;left:50%;transform:translateX(-50%);width:26px;height:20px;z-index:3}
+.hall .hallFrame{position:relative;display:block;width:100%}
+.hall .hallCaption{position:static;display:grid;gap:2px;margin-top:12px;padding:0 2px}
+.hall button:after{top:12px;right:12px;z-index:4}
+@media(max-width:900px){
+ .entrance{display:block;padding:94px 0 15vw}
+ .entrance:after{height:17vw;min-height:96px;background-size:min(560px,104%) auto}
+ .hall{margin:30px 5vw 0;padding-top:34px;gap:10px}
+ .hall button:before{top:-27px;width:20px;height:16px}
+ .hall .hallCaption{margin-top:9px}
+ .hall b{font-size:clamp(12px,3.4vw,17px);line-height:1.15}
+}
+.hall button:nth-child(1) .hallFrame img,.pieces button:nth-child(1) .mount img{object-fit:contain;background:#fff;padding:12%}
