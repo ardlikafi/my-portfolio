@@ -4,7 +4,7 @@ const projects = [
   {
     n: '01', title: 'Calm Trading', meta: 'Client Website · Web / UI / UX', year: '2026',
     img: 'https://web-masjo.vercel.app/images/perk-class.jpg',
-    alt: 'Kelas edukasi saham offline komunitas Calm Trading di Surabaya',
+    alt: 'Meja analisis pasar saham komunitas Calm Trading dengan beberapa layar grafik',
     context: 'Website klien untuk komunitas investasi saham Mas Jo dan Mas Kalingga di Surabaya.',
     role: 'Founding Tech Lead untuk web, UI, dan UX.',
     decisions: 'Live market dengan label kejujuran data, carousel testimoni, dan section LCC Mentorship dalam satu halaman yang tetap ringan dibuka.',
@@ -17,7 +17,7 @@ const projects = [
     context: 'Workspace produktivitas dan self-management pribadi yang hidup dan diperbarui berkala.',
     role: 'Perancangan dan pembangunan produk secara end-to-end.',
     decisions: 'Data penting persisten di Supabase, bukan lokal saja, dengan update berkala dan notifikasi web.',
-    features: 'Supabase Realtime, katalog Opportunities, Catatan K-Conk, dan Daily System.',
+    features: 'Supabase Realtime, katalog Opportunities, Catatan K-Conk, dan Daily System.', panelText: 'Opportunities · Daily System',
     link: 'https://self-management-website.vercel.app/',
     assetNote: 'Screenshot autentik di balik login belum tersedia, diminta dari Ardli. Panel ini bukan screenshot pengganti.',
   },
@@ -27,7 +27,7 @@ const projects = [
     context: 'Aplikasi mobile estimasi tingkat stres nirsentuh untuk tugas akhir D4 Manajemen Informatika UNESA.',
     role: 'Perancangan UI dan implementasi aplikasi mobile.',
     decisions: 'rPPG metode CHROM dari ROI dahi dan Eye Aspect Ratio diproses on-device, digabung matriks keputusan berbasis aturan.',
-    features: 'Pemindaian 30 detik, protokol pre-test, Stroop, post-test, dan ekspor CSV pengujian.',
+    features: 'Pemindaian 30 detik, protokol pre-test, Stroop, post-test, dan ekspor CSV pengujian.', panelText: 'rPPG CHROM · Eye Aspect Ratio',
     link: null,
     assetNote: 'Screenshot autentik aplikasi Flutter belum tersedia, diminta dari Ardli. Panel ini bukan screenshot pengganti.',
   },
@@ -72,6 +72,7 @@ export default function App() {
       </header>
 
       <section id="top" className="hero" aria-label="Perkenalan Ardli Kafi Murobby">
+        <div className="roomFloor" aria-hidden="true" />
         <div className="heroText">
           <p className="eyebrow"><span aria-hidden="true" />FRONTEND &amp; UI ENGINEER</p>
           <p className="smallCaps">PORTFOLIO — 2026<br />SELECTED WORKS</p>
@@ -93,19 +94,23 @@ export default function App() {
             {projects.map((p) => (
               <article key={p.title} className="poster">
                 <button type="button" className="posterButton" onClick={(e) => openCase(p, e)} aria-haspopup="dialog" aria-label={`Buka studi kasus ${p.title}`}>
-                  <span className={`posterArt ${p.img ? 'hasImg' : 'noImg'}`}>
+                  <span className="frame"><span className="mat">
                     {p.img
-                      ? <img src={p.img} alt={p.alt} loading="eager" fetchPriority="high" />
-                      : <span className="posterType"><strong>{p.title}</strong><small>{p.meta}</small></span>}
-                  </span>
+                      ? <span className="posterArt hasImg"><img src={p.img} alt={p.alt} loading="eager" fetchPriority="high" /></span>
+                      : <span className={`posterArt exhibitPanel panel-${p.n}`}>
+                          <small className="panelKicker">EXHIBIT {p.n} · PRESENTATION PANEL</small>
+                          <strong>{p.title}</strong>
+                          <small className="panelMeta">{p.meta}</small>
+                          <span className="panelFeatures">{p.panelText}</span>
+                        </span>}
+                  </span></span>
                 </button>
                 <p className="caption"><span>{p.n}</span><strong>{p.title}</strong><small>{p.meta}</small><em>{p.year}</em></p>
               </article>
             ))}
           </div>
           <p className="worksOnView" aria-hidden="true">03 WORKS ON VIEW — HALL A</p>
-          <div className="bench" aria-hidden="true" />
-          <div className="floor" aria-hidden="true" />
+          <div className="bench" aria-hidden="true"><span className="benchSeat" /><span className="benchLeg left" /><span className="benchLeg right" /><span className="benchShadow" /></div>
         </div>
       </section>
 

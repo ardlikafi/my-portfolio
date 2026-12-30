@@ -19,3 +19,11 @@
 
 ## Tokens
 Wall #f4f1ec, wall light #fbf9f5, paper #fffdf8, ink #111110, secondary #55524c, red #d92323, frame #171716 5px, nav 64px, margin clamp 20-72px.
+
+## Iterasi kesatuan ruang (penilaian Ardli 49/100)
+
+Perbaikan: dinding tekstur plaster grain, spotlight wash lebar lembut satu arah cahaya, frame fisik dengan matboard dan bayangan dinding, bangku berkaki dengan contact shadow di bidang lantai, lantai perspektif rotateX dengan papan kayu, artwork Calm Trading foto autentik (URL terverifikasi HTTP 200, render lokal memakai salinan file yang sama karena headless tanpa proxy), panel presentasi editorial jujur untuk King Ardli Room dan StressSight (bukan screenshot, diberi label), tipografi Archivo grotesk, galeri desktop lebih pendek, mobile karya pertama terlihat lebih cepat.
+
+## Keputusan teknologi
+
+package.json branch terverifikasi memuat three ^0.184.0, @react-three/fiber ^8.18.0, @react-three/drei ^9.122.0, framer-motion ^12.40.0, gsap ^3.15.0, lenis ^1.3.23. Kombinasi paling efektif untuk kesatuan ruang hero tahap ini: CSS 2.5D satu perspektif (dinding, cahaya, frame, bangku, lantai) karena bukti rendernya bisa diverifikasi sekarang tanpa risiko bundle WebGL dan fallback. R3F/Drei adalah langkah berikutnya bila Ardli menyetujui arah hero dan menginginkan ruang 3D sungguhan dengan kamera dan pencahayaan fisik; GSAP ScrollTrigger, Motion, dan Lenis untuk section berikutnya; Remotion untuk product showcase di studi kasus. Teknologi yang belum diimplementasikan tidak diklaim. Build dan lint belum dijalankan karena persetujuan eksplisit Ardli untuk menjalankan clone belum ada di konteks.
