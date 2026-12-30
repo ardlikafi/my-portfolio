@@ -112,7 +112,6 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 @media(prefers-reduced-motion:reduce){.practice .tool:hover,.pieces button:hover .mount,.roles figure:hover .print{transform:none}}
 
 .roleBadge{display:inline-block;margin-left:12px;padding:5px 10px;border:1px solid #cd2119;color:#b01810;border-radius:999px;font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
-.roles figure .print svg{will-change:transform}
 @media(max-width:760px){.roleBadge{margin:6px 0 0}}
 
 /* Precision pass: Experience captions and Contact descender */
@@ -198,3 +197,8 @@ dialog.exhibit::backdrop{transition:opacity .28s ease}
 .roleDesc{margin:8px 0 0;color:#55524c;font-size:clamp(13px,1vw,17px);line-height:1.55;max-width:46ch}
 .roles figure:first-child .roleDesc{max-width:58ch}
 @media(max-width:760px){.roleDesc{font-size:13px}}
+
+/* Flicker fix: content visible by default, no duplicated animated layers */
+.steps article,.steps article *{opacity:1;visibility:visible}
+.steps article{color:#111;background:#fcfaf6}
+.intro,.hall button > span,.caption,.roomWall header{opacity:1;visibility:visible}

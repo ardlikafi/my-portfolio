@@ -59,7 +59,8 @@ export default function App(){
    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
    if(reduced) return ()=>window.removeEventListener('scroll',current)
    gsap.registerPlugin(ScrollTrigger)
-   const lenis = new Lenis({ duration:1.15, smoothWheel:true })
+   ScrollTrigger.config({ ignoreMobileResize:true })
+   const lenis = new Lenis({ duration:1.05, smoothWheel:true })
    lenis.on('scroll', ScrollTrigger.update)
    const tick = time => lenis.raf(time*1000)
    gsap.ticker.add(tick)
@@ -74,59 +75,34 @@ export default function App(){
    const mm = gsap.matchMedia()
    const ctx = gsap.context(()=>{
      const mobile = matchMedia('(max-width: 760px)').matches
-     const depth = mobile ? .35 : 1
-     // Hero entrance: headline by line, gallery settles like a room
+     const depth = mobile ? .3 : 1
+     // One entrance only. Content is visible by default; no opacity tween,
+     // no competing parallax on the same text or captions.
      gsap.timeline({defaults:{ease:'power3.out'}})
-       .from('.intro .eyebrow',{y:18,autoAlpha:0,duration:.7})
-       .from('.intro .eyebrow span',{scaleX:0,transformOrigin:'left center',duration:.7},'<')
-       .from('h1 span',{yPercent:115,duration:1,stagger:.12},'-=.35')
-       .from('.bio,.place,.actions a',{y:24,autoAlpha:0,duration:.8,stagger:.09},'-=.55')
-       .from('.hall img',{y:46*depth,scale:1.035,autoAlpha:0,duration:1.25},'-=.9')
-       .from('.hall button > span',{y:26,autoAlpha:0,duration:.8,stagger:.12},'-=.65')
-     // Hero parallax: artwork, captions and intro at different depths
-     gsap.to('.hall img',{yPercent:7*depth,ease:'none',scrollTrigger:{trigger:'.entrance',start:'top top',end:'bottom top',scrub:true}})
-     gsap.to('.hall button > span',{y:-34*depth,ease:'none',scrollTrigger:{trigger:'.entrance',start:'top top',end:'bottom top',scrub:true}})
-     gsap.to('.intro',{y:-52*depth,ease:'none',scrollTrigger:{trigger:'.entrance',start:'top top',end:'bottom top',scrub:true}})
-     gsap.to('.entrance',{ '--bench-y': `${-26*depth}px`,ease:'none',scrollTrigger:{trigger:'.entrance',start:'top top',end:'bottom top',scrub:true}})
-     // Section headers: red rule draws, title lines rise
+       .from('.intro .eyebrow',{y:14,duration:.6,clearProps:'transform'})
+       .from('h1 span',{yPercent:112,duration:.9,stagger:.1,clearProps:'transform'},'-=.3')
+       .from('.bio,.place,.actions a',{y:18,duration:.7,stagger:.07,clearProps:'transform'},'-=.5')
+       .from('.hall img',{y:28*depth,duration:1,clearProps:'transform'},'-=.75')
+       .from('.hall button > span',{y:16,duration:.65,stagger:.1,clearProps:'transform'},'-=.55')
+     // Single gentle parallax layer: bench only. Text and captions stay put.
+     gsap.to('.entrance',{ '--bench-y': `${-18*depth}px`,ease:'none',overwrite:'auto',scrollTrigger:{trigger:'.entrance',start:'top top',end:'bottom top',scrub:.6}})
+     // Section headers rise once, without hiding content before the trigger.
      document.querySelectorAll('.roomWall header').forEach(header=>{
-       gsap.timeline({scrollTrigger:{trigger:header,start:'top 82%'}})
-         .from(header.querySelector('small'),{x:-24,autoAlpha:0,duration:.6,ease:'power2.out'})
-         .fromTo(header,{'--rule':0},{'--rule':1,duration:.8,ease:'power2.out'},'<')
-         .from(header.querySelectorAll('h2 span'),{yPercent:112,duration:.95,stagger:.1,ease:'power3.out'},'-=.45')
-         .from(header.querySelector('p'),{y:22,autoAlpha:0,duration:.7,ease:'power2.out'},'-=.5')
+       gsap.from(header,{y:28,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:header,start:'top 86%',once:true}})
      })
-     // Works: frames develop with clip + inner scale, captions follow
+     // Works frames rise once; captions are never animated separately.
      document.querySelectorAll('.pieces button').forEach((piece,i)=>{
-       gsap.timeline({scrollTrigger:{trigger:piece,start:'top 86%'}})
-         .from(piece.querySelector('.mount'),{clipPath:'inset(0 0 100% 0)',y:24,duration:1,delay:i*.1,ease:'power3.out',clearProps:'clipPath,transform'})
-         .from(piece.querySelector('.mount svg'),{scale:1.05,duration:1.1,ease:'power2.out',clearProps:'transform'},'<')
-         .from(piece.querySelector('.caption'),{autoAlpha:0,duration:.7,ease:'power2.out',clearProps:'transform'},'-=.55')
+       gsap.from(piece,{y:30,duration:.85,delay:i*.08,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:piece,start:'top 90%',once:true}})
      })
-     gsap.from('.research',{y:26,autoAlpha:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.research',start:'top 92%'}})
-     // Process rooms rise in sequence, numbers drift
-     // Process cards stay visible by default; life comes from icons, hover, rule and number drift
-     gsap.to('.steps em',{y:-16*depth,ease:'none',scrollTrigger:{trigger:'.steps',start:'top bottom',end:'bottom top',scrub:true}})
-     // Tools strip: logos enter staggered, strip drifts gently on scroll
-     // Tools marquee runs in CSS so logos never depend on ScrollTrigger visibility
-     // About columns arrive from different sides, portrait develops
-     gsap.from('.profile > div:first-child',{x:-44*depth,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
-     gsap.from('.profile figure .mount',{clipPath:'inset(100% 0 0 0)',duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
-     gsap.from('.profile > div:last-child',{x:44*depth,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.profile',start:'top 82%'}})
-     // Experience prints settle like frames being hung
+     gsap.from('.research',{y:20,duration:.7,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:'.research',start:'top 94%',once:true}})
+     // Process cards are deliberately not tweened: Discover, Design, Build and
+     // Refine must render by default and survive scrolling up and down.
+     // About and Experience rise once as whole blocks, no clipped or faded layers.
+     gsap.from('.profile',{y:30,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.profile',start:'top 86%',once:true}})
      document.querySelectorAll('.roles figure').forEach((fig,i)=>{
-       gsap.timeline({scrollTrigger:{trigger:fig,start:'top 90%'}})
-         .from(fig.querySelector('.print'),{y:34,autoAlpha:0,duration:.95,delay:(i%3)*.1,ease:'power3.out',clearProps:'transform'})
-         .from(fig.querySelector('.print small'),{autoAlpha:0,duration:.55,ease:'power2.out'},'-=.55')
-         .from(fig.querySelector('.print strong'),{autoAlpha:0,duration:.6,ease:'power2.out'},'-=.4')
-         .from(fig.querySelector('figcaption'),{autoAlpha:0,duration:.55,ease:'power2.out',clearProps:'transform'},'-=.35')
-       gsap.to(fig.querySelector('.print svg'),{y:-6*depth,ease:'none',scrollTrigger:{trigger:fig,start:'top bottom',end:'bottom top',scrub:true}})
+       gsap.from(fig,{y:28,duration:.8,delay:(i%3)*.07,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:fig,start:'top 92%',once:true}})
      })
-     gsap.from('.roleBadge',{scale:.85,autoAlpha:0,clearProps:'transform',duration:.65,ease:'back.out(2)',scrollTrigger:{trigger:'.roles',start:'top 78%'}})
-     // Contact ticket is issued from the right with a soft rotation
-     gsap.from('.closeout > div:first-child',{y:36,autoAlpha:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:'.closeout',start:'top 84%'}})
-     gsap.from('.pass',{x:90*depth,rotate:4,autoAlpha:0,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:'.closeout',start:'top 84%'}})
-     // Magnetic primary links on precise pointers only
+     gsap.from('.closeout',{y:30,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.closeout',start:'top 88%',once:true}})
      if(matchMedia('(pointer:fine)').matches){
        document.querySelectorAll('.actions a,.pass a').forEach(link=>{
          const xTo=gsap.quickTo(link,'x',{duration:.35,ease:'power3'}), yTo=gsap.quickTo(link,'y',{duration:.35,ease:'power3'})
@@ -135,6 +111,9 @@ export default function App(){
        })
      }
    })
+   const refreshOnce = () => ScrollTrigger.refresh()
+   if(document.fonts?.ready) document.fonts.ready.then(refreshOnce)
+   else refreshOnce()
    return ()=>{
      anchors.forEach(a=>a.removeEventListener('click',onAnchor))
      ctx.revert(); mm.revert()

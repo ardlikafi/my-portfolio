@@ -91,7 +91,6 @@ body:has(dialog[open]) {overflow:hidden}
  .hall button span {left:3%;right:0}
 }
 
-.hall img,.intro,.hall button > span{will-change:transform}
 .hall button{transition:transform .4s cubic-bezier(.2,.8,.25,1)}
 .hall button:is(:hover,:focus-visible){transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.hall button:is(:hover,:focus-visible){transform:none}}
