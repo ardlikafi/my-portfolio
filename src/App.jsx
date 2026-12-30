@@ -217,6 +217,16 @@ export default function App(){
     <p className="roleDesc">{item.desc}</p>
     <p className="roleDetail"><b>What I did</b>{item.did}</p>
     <p className="roleDetail achievement"><b>Achievement</b>{item.achievement}</p>
+    {item.n==='01' && <aside className="facilitatorStats" aria-label="Facilitator programme statistics">
+     <small>Programme record&ensp;/&ensp;2026</small>
+     <div>
+      <p><strong>20,776</strong><span>Skill badge completions</span></p>
+      <p><strong>5,400+</strong><span>Registrants onboarded</span></p>
+      <p><strong>10,000+</strong><span>Channel members supported</span></p>
+      <p><strong>480</strong><span>Verified participants to milestone</span></p>
+     </div>
+     <a href="https://web-arcade-fasil-ardli.vercel.app" target="_blank" rel="noreferrer">Facilitator guide portal&ensp;↗</a>
+    </aside>}
    </figure>)}
   </div>
  </section>

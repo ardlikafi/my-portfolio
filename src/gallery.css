@@ -95,9 +95,18 @@ body:has(dialog[open]) {overflow:hidden}
 .hall button:is(:hover,:focus-visible){transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.hall button:is(:hover,:focus-visible){transform:none}}
 
-.orgLogo.logoImg{background:transparent;padding:0}.orgLogo.logoImg img{width:100%;height:auto;object-fit:contain;display:block}.logo-arcade{width:clamp(150px,15vw,230px)}.roles figure:first-child .logo-arcade{width:clamp(210px,20vw,300px)}.logo-mm{width:clamp(150px,14vw,210px)}.logo-unesa{width:clamp(130px,12vw,180px)}.logo-aws{width:clamp(170px,16vw,240px)}.logo-asah{width:clamp(180px,17vw,260px)}
+.orgLogo.logoImg{background:transparent;padding:0}.orgLogo.logoImg img{width:100%;height:auto;object-fit:contain;display:block;mix-blend-mode:multiply}.logo-arcade{width:clamp(150px,15vw,230px)}.roles figure:first-child .logo-arcade{width:clamp(210px,20vw,300px)}.logo-mm{width:clamp(150px,14vw,210px)}.logo-unesa{width:clamp(130px,12vw,180px)}.logo-aws{width:clamp(170px,16vw,240px)}.logo-asah{width:clamp(180px,17vw,260px)}
 .wordmark-mm{background:#fff;color:#111;font:900 30px Archivo,sans-serif;letter-spacing:-3px;position:relative}
 .wordmark-mm i{position:absolute;right:12px;top:12px;border-left:9px solid transparent;border-bottom:12px solid #f26722}
-.wordmark-icasvi{background:transparent;color:#111;font:900 clamp(44px,4.6vw,68px) Archivo,sans-serif;letter-spacing:-.04em}.wordmark-icasvi span{color:#f26722}
+.wordmark-icasvi{background:transparent;color:#111;font:900 clamp(34px,3.3vw,52px)/1 Archivo,sans-serif;letter-spacing:-.045em;white-space:nowrap}.wordmark-icasvi span{color:#f26722}
+.facilitatorStats{margin-top:clamp(22px,2.4vw,36px);border-top:3px solid #181715;padding-top:16px}
+.facilitatorStats>small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8176}
+.facilitatorStats>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.8vw,28px) clamp(20px,2.4vw,40px);margin-top:16px}
+.facilitatorStats p{margin:0;border-left:3px solid #cd2119;padding-left:12px}
+.facilitatorStats strong{display:block;font:900 clamp(30px,3vw,48px)/1 Archivo,sans-serif;letter-spacing:-.03em;color:#181715}
+.facilitatorStats span{display:block;margin-top:6px;font-size:clamp(11px,.85vw,14px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#55524c;line-height:1.4}
+.facilitatorStats a{display:inline-block;margin-top:20px;font-weight:700;color:#181715;text-decoration:none;border-bottom:2px solid #cd2119;padding-bottom:2px}
+.facilitatorStats a:is(:hover,:focus-visible){color:#cd2119}
+@media(max-width:760px){.wordmark-icasvi{font-size:clamp(26px,7.4vw,40px)}.facilitatorStats strong{font-size:30px}}
 .wordmark-asah{background:#fff;color:#1469d8;font:900 24px Archivo,sans-serif;flex-direction:column;line-height:.85}
 .wordmark-asah b{font-size:22px}.wordmark-asah small{font-size:8px;letter-spacing:.4px;color:#333}
