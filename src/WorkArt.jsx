@@ -17,7 +17,7 @@ const stories = {
  '03': {
   steps:[
    ['Frame your face','Use the front camera'],
-   ['Read two signals','Pulse via rPPG  /  Blinks via EAR'],
+   ['Read two signals','Blinks and changes in skin color'],
    ['Estimate stress','Combine pulse and blink patterns']
   ]
  }
@@ -65,31 +65,75 @@ function files(step,u){
  </g>
 }
 
-function sight(step,u){
- const open=step===1?1-.97*Math.sin(Math.PI*u)**8:1
- return <g transform={`translate(240 180) scale(1 ${open})`}>
-  <path fill="#171921" d="M-210 0Q0 -250 210 0Q0 250 -210 0"/>
-  <circle r="104" fill="#faffef"/>
-  <g transform={`rotate(${(1-u)*55})`}>
-   {Array.from({length:56},(_,i)=><path key={i} transform={`rotate(${i*360/56})`} d="M-4 -94L4 -94L18 -51L13 -51Z" fill="#171921"/>)}
+// A single moving portrait keeps the two signals tied to their source.
+// The traces are schematic, with no simulated readings or diagnostic score.
+function stressPrint(frame){
+ const poster=frame==null
+ const f=poster?0:frame
+ const slide=ease((f-49)/28)
+ const merge=ease((f-126)/26)
+ const blink=Math.max(0,1-Math.abs(f-97)/6)
+ const lock=poster?1:ease(f/28)
+ const ink='#18152c',paper='#b8a7ff',lime='#d3ff5d'
+ const chapter=Math.min(2,Math.floor(f/66)),t=f%66
+ const [title,detail]=stories['03'].steps[chapter]
+ const show=ease(t/12)*(chapter===2?1:ease((66-t)/10))
+ const trace=(d,start,color)=> <path d={d} fill="none" stroke={color} strokeWidth="4"
+  strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-Math.min(1,Math.max(0,(f-start)/42))}/>
+ return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif" fill={ink}>
+  <rect width="480" height="360" fill={paper}/>
+  <g className="printSubject">
+   <g transform={poster?'translate(-10 0)':`translate(${104-slide*116} 4) scale(.56)`}>
+    <path fill="#fff9eb" d="M125 360L173 284L163 159Q172 54 282 61Q338 77 337 146L365 197Q368 204 345 207L345 220L337 225L343 232L337 243Q343 274 319 274L273 271L291 360Z"/>
+    <path d="M273 271Q241 266 216 245L281 310Z"/>
+    <path d="M40 360Q65 307 157 291Q79 262 88 146C93 55 159 16 234 22Q310 23 338 95Q291 112 227 96Q251 133 213 182C182 136 143 184 180 215Q206 231 214 210Q210 288 148 327L281 310L298 360Z"/>
+    <path fill="none" stroke={ink} strokeWidth="5" d="M177 189q13-18 24 9M345 220l-26 4 18 2"/>
+    <path d="M261 136Q300 112 326 135L324 141Q292 132 261 145Z"/>
+    <g transform={`translate(0 158) scale(1 ${1-blink})`}>
+     <path d="M275 0Q297-21 321 0Q296 21 275 0"/>
+     <circle cx="303" r="6" fill="#fff9eb"/>
+    </g>
+    <path d={`M275 158Q297 ${137+34*blink} 321 158`} fill="none" stroke={ink} strokeWidth="4"/>
+    <path stroke={ink} strokeWidth="5" fill="none" opacity={lock} transform={`translate(240 170) scale(${1.15-.15*lock}) translate(-240 -170)`}
+     d="M62 103V52H113M366 52H417V103M417 237V288H366M113 288H62V237"/>
+    <path d="M-10 191H96Q105 191 111 163T124 191T137 191Q144 175 151 191H161" fill="none" stroke={lime} strokeWidth="6" opacity={poster?1:slide}/>
+    {!poster && f<50 && <path stroke={lime} strokeWidth="5" opacity={Math.sin(f*Math.PI/50)} d={`M65 ${52+f*4.7}H414`}/>}
+   </g>
+   {!poster && <g opacity={slide}>
+    <g transform={`translate(0 ${merge*12})`}>
+     <text x="252" y="41" fontSize="17" fontWeight="650">Blink · EAR</text>
+     {trace('M252 61H307C317 61 315 83 326 83S335 61 347 61H400',76,ink)}
+    </g>
+    <g transform={`translate(0 ${-merge*12})`}>
+     <text x="252" y="143" fontSize="17" fontWeight="650">Pulse · rPPG</text>
+     {trace('M252 174q8 0 12-18t14 6q3 7 8 4t15 8q8 0 12-18t14 6q3 7 8 4t15 8q8 0 12-18t14 6q3 7 8 4t16 8',72,ink)}
+    </g>
+    {trace('M400 73C428 73 414 117 440 117M400 162C428 162 414 117 440 117',148,ink)}
+    <circle cx="442" cy="117" r={10*ease((f-176)/13)} fill={lime}/>
+   </g>}
   </g>
-  <circle r="56" fill="#171921"/><circle cx="24" cy="-24" r="14" fill="#faffef"/>
-  {step===2 && <path stroke="#c5fa66" strokeWidth="6" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset={1-u} d="M-160 0H-80Q-64 -32 -46 0T-12 0T24 0T60 0T96 0H160"/>}
-  {step===0 && <path stroke="#171921" fill="none" strokeWidth="5" d="M-194 -77V-125H-146M146 -125H194V-77M194 77V125H146M-146 125H-194V77"/>}
- </g>
+  {!poster && <>
+   <g opacity={show} transform={`translate(0 ${(1-show)*10})`}>
+    <text x="24" y="262" fontSize="36" fontWeight="700" letterSpacing="-1.6">{title}</text>
+    <text x="26" y="300" fontSize="21">{detail}</text>
+   </g>
+   <path d="M26 334H454" opacity=".25" stroke={ink} strokeWidth="3"/>
+   <path d={`M26 334h${428*f/197}`} stroke={ink} strokeWidth="3"/>
+  </>}
+ </svg>
 }
 
 export function workArt(id,frame){
+ if(id==='03') return stressPrint(frame)
  const animated=frame!=null
  const story=stories[id],step=animated?Math.min(2,Math.floor(frame/66)):0,t=animated?frame%66:65
  const [title,detail]=story.steps[step]
  const [paper,ink,draw]={
   '01':['#005443','#fff9e8',market],
   '02':['#2649eb','#ffffff',files],
-  '03':['#c4f75e','#171921',sight]
  }[id]
  const enter=ease(t/15),exit=animated&&step<2?ease((t-57)/9):0
- const u=animated?(id==='03'&&step===1?t/60:ease(t/52)):1
+ const u=animated?ease(t/52):1
  return <svg viewBox="0 0 480 360" aria-hidden="true" fill={ink} fontFamily="Inter,Arial,sans-serif">
   <rect width="480" height="360" fill={paper}/>
   <g className="printSubject" opacity={1-exit}>
