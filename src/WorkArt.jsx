@@ -3,6 +3,8 @@ export const calmFrames=420
 export const kingFrames=420
 export const salesFrames=420
 export const jcashFrames=420
+export const sentientFrames=420
+export const pasaFrames=420
 const stories = {
  '01': {
   steps:[
@@ -34,6 +36,18 @@ const stories = {
    ['See the pattern','Trend, pie chart and custom filters'],
    ['Notes and reminders','Every transaction keeps its story'],
    ['J-Cash','Flutter finance with Firestore realtime']]},
+ '06': {steps:[
+   ['Sentient Chess','A modern chess community in one app'],
+   ['Learn between games','Courses, video lessons and articles'],
+   ['Event, course, article, shop','Everything around the board, organised'],
+   ['Your chess profile','Firebase login, Google Sign-In and subscriptions'],
+   ['Sentient Chess','Flutter chess, built for community']]},
+ '07': {steps:[
+   ['Platform Skill dan Jasa','Find skills, services and work in one place'],
+   ['Lowongan, terkurasi','Companies and roles with salary ranges'],
+   ['Layanan terbaik','Professional services for every project'],
+   ['Masuk dan mulai','Login, register and explore companies'],
+   ['PASA','Skill dan jasa, satu platform']]},
  '03': {
   steps:[
    ['Frame your face','Use the front camera'],
@@ -551,6 +565,116 @@ function jcashPrint(frame){
  return stage({f,poster,chapter,t,cuts,total:jcashFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/J-cash',children:<g><rect x="-164" y="-86" width="328" height="198" fill={sc.bg}/>{web()}</g>,closing:{mark:'J',name:'J-Cash',tag:'Flutter finance, Firestore realtime',cta:'View repository ↗'}})
 }
 
+function sentientPrint(frame){
+ const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
+ const [title,detail]=stories['06'].steps[chapter]
+ const scenes=[{bg:'#000a26',glow:'#1d4ed8',accent:'#93c5fd',word:'SENT1'},{bg:'#1a1207',glow:'#b45309',accent:'#fbbf24',word:'SENT2'},{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'SENT3'},{bg:'#2e1065',glow:'#7c3aed',accent:'#c4b5fd',word:'SENT4'},{bg:'#000a26',glow:'#1d4ed8',accent:'#93c5fd',word:'SENTEND'}]
+ const sc=scenes[chapter]
+ const board=(x,y,cell)=>{const sq=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)sq.push(<rect key={r+'-'+c} x={x+c*cell} y={y+r*cell} width={cell} height={cell} fill={(r+c)%2?'#7c4a21':'#ecd7b0'}/>)
+  const mv=ease(t/52)
+  return <g>{sq}<rect x={x-4} y={y-4} width={cell*8+8} height={cell*8+8} rx="8" fill="none" stroke="#3b2410" strokeWidth="5"/>
+   <text x={x+cell*4.5} y={y+cell*7.78} textAnchor="middle" fontSize={cell*.92} fill="#111827">♟</text>
+   <text x={x+cell*3.5} y={y+cell*.82} textAnchor="middle" fontSize={cell*.92} fill="#f8fafc">♞</text>
+   <text x={x+cell*(1.5+mv)} y={y+cell*(6.82-mv*2)} textAnchor="middle" fontSize={cell*1.05} fill="#ffffff" stroke="#111827" strokeWidth=".6">♞</text>
+   <circle cx={x+cell*2.5} cy={y+cell*4.5} r={cell*.16} fill="#2563eb" opacity={.35+.65*mv}/>
+   <text x={x+cell*.5} y={y+cell*7.82} textAnchor="middle" fontSize={cell*.95} fill="#f8fafc">♜</text>
+   <text x={x+cell*7.5} y={y+cell*.82} textAnchor="middle" fontSize={cell*.95} fill="#111827">♜</text></g>}
+ const side=(e,h,sub,items)=><g>
+  <text x="-150" y="-58" fontSize="8" fontWeight="950" letterSpacing="2" fill={sc.accent}>{e}</text>
+  <text x="-150" y="-30" fontSize="20" fontWeight="950" letterSpacing="-.6" fill="#ffffff">{h}</text>
+  <text x="-150" y="-12" fontSize="8.5" fill="#ffffff" opacity=".75">{sub}</text>
+  {items.map((w,i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}><circle cx="-142" cy={18+i*28} r="4" fill={sc.accent}/><text x="-130" y={22+i*28} fontSize="9.5" fontWeight="800" fill="#ffffff">{w}</text></g>)}
+ </g>
+ const web=()=>{
+  if(chapter===0) return <g>{side('FLUTTER · CHESS COMMUNITY','Sentient Chess','Aplikasi catur modern & komunitas',['Event dan course','Article dan shop','Login modern'])}
+   <g transform={`translate(28 -78) rotate(${-3+3*ease(t/40)})`}>{board(0,0,17)}</g></g>
+  if(chapter===1) return <g><rect x="-164" y="-86" width="328" height="198" fill="#fffaf0"/>
+   <text x="-148" y="-58" fontSize="8" fontWeight="950" letterSpacing="2" fill="#b45309">COURSE · ARTICLE</text>
+   <text x="-148" y="-32" fontSize="21" fontWeight="950" fill="#1c1207">Belajar di sela bermain</text>
+   {[['Course','Video lesson, YouTube player','♞'],['Article','Strategi dan berita catur','♟'],['Puzzle','Latihan taktik harian','♜']].map(([w,sub,g],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+    <rect x={-148+i*102} y="-14" width="92" height="104" rx="14" fill="#ffffff" stroke="#ead9bd"/>
+    <text x={-102+i*102} y="34" textAnchor="middle" fontSize="34" fill="#7c4a21">{g}</text>
+    <text x={-102+i*102} y="60" textAnchor="middle" fontSize="11" fontWeight="950" fill="#1c1207">{w}</text>
+    <text x={-102+i*102} y="76" textAnchor="middle" fontSize="6.8" fill="#78716c">{sub}</text></g>)}
+  </g>
+  if(chapter===2) return <g><rect x="-164" y="-86" width="328" height="198" fill="#f0fdf4"/>
+   <text x="-148" y="-58" fontSize="8" fontWeight="950" letterSpacing="2" fill="#059669">HOME · SENTIENT</text>
+   <text x="-148" y="-32" fontSize="21" fontWeight="950" fill="#052e22">Semua di sekitar papan</text>
+   {[['Event','Turnamen komunitas'],['Course','Belajar dari master'],['Article','Tips dan strategi'],['Shop','Perlengkapan catur']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-6-i*9)/12)}>
+    <rect x={-148+(i%2)*152} y={-14+Math.floor(i/2)*56} width="142" height="46" rx="13" fill="#ffffff" stroke="#bbf7d0"/>
+    <text x={-132+(i%2)*152} y={8+Math.floor(i/2)*56} fontSize="15" fill="#047857">{['♔','♞','♟','♜'][i]}</text>
+    <text x={-108+(i%2)*152} y={8+Math.floor(i/2)*56} fontSize="11" fontWeight="950" fill="#052e22">{w}</text>
+    <text x={-108+(i%2)*152} y={24+Math.floor(i/2)*56} fontSize="7.5" fill="#64748b">{sub}</text></g>)}
+  </g>
+  return <g>{side('FIREBASE · PROFILE','Profil pemainmu','Akun aman, pengalaman personal',['Email dan Google Sign-In','Foto profil, image picker','Subscription dan liked items'])}
+   <g transform="translate(88 8)"><rect x="-62" y="-92" width="124" height="196" rx="24" fill="#0b1220"/>
+    <rect x="-54" y="-84" width="108" height="180" rx="18" fill="#000a26"/>
+    <circle cx="0" cy="-44" r="24" fill="#d6e5f2"/><text x="0" y="-34" textAnchor="middle" fontSize="28" fill="#000a26">♞</text>
+    <text x="0" y="-2" textAnchor="middle" fontSize="11" fontWeight="950" fill="#ffffff">Sentient Player</text>
+    <text x="0" y="13" textAnchor="middle" fontSize="7" fill="#a6c6d8">Firebase Auth · Firestore</text>
+    <rect x="-38" y="28" width="76" height="24" rx="12" fill="#ffffff"/><text x="0" y="44" textAnchor="middle" fontSize="8" fontWeight="950" fill="#000a26">Google Sign-In</text>
+    <rect x="-38" y="60" width="76" height="24" rx="12" fill="#1d4ed8"/><text x="0" y="76" textAnchor="middle" fontSize="8" fontWeight="950" fill="#ffffff">Subscription</text>
+   </g></g>
+ }
+ return stage({f,poster,chapter,t,cuts,total:sentientFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/Sentient-Apps-New',children:<g><rect x="-164" y="-86" width="328" height="198" fill={sc.bg}/>{web()}</g>,closing:{mark:'♞',name:'Sentient Chess',tag:'Flutter chess, built for community',cta:'View repository ↗'}})
+}
+
+function pasaPrint(frame){
+ const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
+ const [title,detail]=stories['07'].steps[chapter]
+ const scenes=[{bg:'#162938',glow:'#59a5d6',accent:'#7cc4ea',word:'PASA1'},{bg:'#0b2e2a',glow:'#0d9488',accent:'#2dd4bf',word:'PASA2'},{bg:'#2a1602',glow:'#d97706',accent:'#fbbf24',word:'PASA3'},{bg:'#1e1b4b',glow:'#6366f1',accent:'#a5b4fc',word:'PASA4'},{bg:'#162938',glow:'#59a5d6',accent:'#7cc4ea',word:'PASAEND'}]
+ const sc=scenes[chapter]
+ const nav=<g><rect x="-164" y="-86" width="328" height="26" fill="#162938"/>
+  <rect x="-152" y="-80" width="15" height="15" rx="4" fill="#59a5d6"/><text x="-144" y="-68" textAnchor="middle" fontSize="9" fontWeight="950" fill="#ffffff">P</text>
+  <text x="-132" y="-68" fontSize="9" fontWeight="950" letterSpacing="1.5" fill="#ffffff">PASA</text>
+  {['Beranda','Lowongan','Perusahaan','Tentang'].map((w,i)=><text key={w} x={-38+i*52} y="-68" fontSize="7.5" fontWeight={i===chapter%4?'950':'650'} fill={i===chapter%4?'#7cc4ea':'#ffffff'} opacity={i===chapter%4?1:.75}>{w}</text>)}
+ </g>
+ const head=(e,h,sub)=><g><text x="-148" y="-38" fontSize="8" fontWeight="950" letterSpacing="2" fill="#2f7fb3">{e}</text>
+  <text x="-148" y="-14" fontSize="21" fontWeight="950" letterSpacing="-.6" fill="#162938">{h}</text>
+  <text x="-148" y="2" fontSize="8.5" fill="#64748b">{sub}</text></g>
+ const web=()=>{
+  if(chapter===0) return <g>{nav}<rect x="-164" y="-60" width="328" height="172" fill="#eef6fc"/>
+   <text x="-148" y="-22" fontSize="8" fontWeight="950" letterSpacing="2" fill="#2f7fb3">PLATFORM SKILL DAN JASA</text>
+   <text x="-148" y="8" fontSize="24" fontWeight="950" letterSpacing="-.7" fill="#162938">Skill ketemu</text>
+   <text x="-148" y="34" fontSize="24" fontWeight="950" letterSpacing="-.7" fill="#59a5d6">kebutuhan.</text>
+   <text x="-148" y="54" fontSize="8.5" fill="#475569">Fitur gratis untuk pengguna baru.</text>
+   <rect x="-148" y="68" width="72" height="26" rx="13" fill="#162938"/><text x="-112" y="85" textAnchor="middle" fontSize="8.5" fontWeight="950" fill="#ffffff">DAFTAR</text>
+   <rect x="-66" y="68" width="72" height="26" rx="13" fill="#ffffff" stroke="#bee2f9"/><text x="-30" y="85" textAnchor="middle" fontSize="8.5" fontWeight="950" fill="#162938">MASUK</text>
+   <g opacity={poster?1:ease(t/30)}><circle cx="104" cy="18" r="46" fill="#bee2f9"/><circle cx="104" cy="18" r="32" fill="#59a5d6"/>
+   <text x="104" y="30" textAnchor="middle" fontSize="30" fontWeight="950" fill="#ffffff">P</text>
+   {[['Skill',52,-34],['Jasa',142,-30],['Kerja',150,62]].map(([w,x,y],i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}><rect x={x-24} y={y} width="48" height="20" rx="10" fill="#ffffff" stroke="#bee2f9"/><text x={x} y={y+14} textAnchor="middle" fontSize="8" fontWeight="950" fill="#162938">{w}</text></g>)}</g>
+  </g>
+  if(chapter===1) return <g>{nav}{head('LOWONGAN','Kerja yang jelas gajinya','Filter lokasi, perusahaan dan peran')}
+   {[['PixelCraft Studios','Game Programmer','Rp 10–15 jt'],['ByteBridge Solutions','Cloud Engineer','Rp 12–18 jt'],['TrendLoom Inc','Web Developer','Rp 10–15 jt']].map(([w,role,pay],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+    <rect x="-148" y={14+i*32} width="296" height="26" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="-132" cy={27+i*32} r="7" fill={['#59a5d6','#0d9488','#d97706'][i]}/>
+    <text x="-118" y={24+i*32} fontSize="9" fontWeight="950" fill="#162938">{w}</text>
+    <text x="-118" y={35+i*32} fontSize="7.5" fill="#64748b">{role}</text>
+    <text x="136" y={31+i*32} textAnchor="end" fontSize="9" fontWeight="950" fill="#047857">{pay}</text></g>)}
+  </g>
+  if(chapter===2) return <g>{nav}{head('LAYANAN PASA TERBAIK','Tiga cara PASA membantu','Inovatif, gratis di awal, profesional')}
+   {[['Platform Inovatif','Naikkan skill efektif','01'],['Fitur Skill Gratis','Akses saat pertama daftar','02'],['Jasa Profesional','Bantuan untuk kebutuhanmu','03']].map(([w,sub,n],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+    <rect x={-148+i*102} y="16" width="92" height="84" rx="14" fill={i===1?'#162938':'#eef6fc'} stroke="#bee2f9"/>
+    <text x={-132+i*102} y="40" fontSize="13" fontWeight="950" fill="#59a5d6">{n}</text>
+    <text x={-132+i*102} y="62" fontSize="9.5" fontWeight="950" fill={i===1?'#ffffff':'#162938'}>{w.split(' ')[0]}</text>
+    <text x={-132+i*102} y="75" fontSize="9.5" fontWeight="950" fill={i===1?'#ffffff':'#162938'}>{w.split(' ').slice(1).join(' ')}</text>
+    <text x={-132+i*102} y="91" fontSize="6.6" fill={i===1?'#bee2f9':'#64748b'}>{sub}</text></g>)}
+  </g>
+  return <g>{nav}{head('TENTANG KAMI','Masuk, lalu mulai','Login, register, lihat perusahaan')}
+   <g opacity={poster?1:ease(t/26)}><rect x="-148" y="16" width="140" height="84" rx="14" fill="#162938"/>
+    <text x="-132" y="40" fontSize="10" fontWeight="950" fill="#ffffff">Login</text>
+    <rect x="-132" y="50" width="108" height="16" rx="8" fill="#ffffff" opacity=".16"/><text x="-124" y="61" fontSize="7.5" fill="#bee2f9">Email</text>
+    <rect x="-132" y="72" width="108" height="16" rx="8" fill="#59a5d6"/><text x="-78" y="83" textAnchor="middle" fontSize="8" fontWeight="950" fill="#ffffff">Masuk</text></g>
+   {[['Lihat Perusahaan','Kenali tempat kerja'],['Tentang PASA','Platform skill dan jasa'],['Fitur Unggulan','Gratis untuk pengguna baru']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-10-i*9)/12)}>
+    <rect x="8" y={16+i*30} width="140" height="24" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="20" y={27+i*30} fontSize="8.5" fontWeight="950" fill="#162938">{w}</text>
+    <text x="20" y={37+i*30} fontSize="6.8" fill="#64748b">{sub}</text></g>)}
+  </g>
+ }
+ return stage({f,poster,chapter,t,cuts,total:pasaFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/PASA',children:web(),closing:{mark:'P',name:'PASA',tag:'Skill dan jasa, satu platform',cta:'View repository ↗'}})
+}
+
+
 export function predictiveArt(){
  const leads=[['Lead #1','1.00',100],['Lead #2','0.98',98],['Lead #3','priority',82]]
  return <svg viewBox="0 0 640 420" role="img" aria-label="Predictive Lead Scoring visual: bank marketing data ranked by a Random Forest model with ROC AUC 0.7817" fontFamily="Inter,Arial,sans-serif">
@@ -597,6 +721,8 @@ export function workArt(id,frame){
  if(id==='02') return kingPrint(frame)
  if(id==='04') return salesPrint(frame)
  if(id==='05') return jcashPrint(frame)
+ if(id==='06') return sentientPrint(frame)
+ if(id==='07') return pasaPrint(frame)
  const animated=frame!=null
  const story=stories[id],step=animated?Math.min(2,Math.floor(frame/66)):0,t=animated?frame%66:65
  const [title,detail]=story.steps[step]

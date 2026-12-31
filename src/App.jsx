@@ -61,6 +61,18 @@ const projects = [
     body:'A personal finance app with realtime Firestore sync, automatic balance, dynamic categories and statistics.',
     detail:'Flutter 3.x dengan Firebase Auth, Google Sign-In, Firestore realtime, Provider, fl_chart, notifikasi, catatan transaksi, tabungan, filter statistik, dan pull-to-refresh.',
     url:'https://github.com/ardlikafi/J-cash', linkLabel:'View J-Cash repository ↗'
+  },
+  {
+    n:'06', title:'Sentient Chess', meta:'Flutter community app',
+    body:'A modern chess community app with events, courses, articles, shop and a personal player profile.',
+    detail:'Flutter 3.x dan Dart dengan Firebase Auth, Firestore, Google Sign-In, Provider, image picker, YouTube player untuk course, serta layar event, course, article, shop, subscription dan profil. Dibangun sebagai aplikasi komunitas catur, bukan sekadar papan permainan.',
+    url:'https://github.com/ardlikafi/Sentient-Apps-New', linkLabel:'View Sentient repository ↗'
+  },
+  {
+    n:'07', title:'PASA', meta:'Skill & services platform',
+    body:'A web platform connecting skills, professional services, companies and job vacancies in one place.',
+    detail:'Website Platform Skill dan Jasa dengan halaman beranda, lowongan berfilter lokasi dan kisaran gaji, lihat perusahaan, tentang kami, login dan register. Dibangun dengan HTML, CSS dan JavaScript.',
+    url:'https://github.com/ardlikafi/PASA', linkLabel:'View PASA repository ↗'
   }
 ]
 
@@ -203,7 +215,7 @@ export default function App(){
   <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
   <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?'Close ×':'Menu ☰'}</button>
   <div id="links" className={menu?'visible':''}>
-   <a href="#works">Work <sup>05</sup></a>
+   <a href="#works">Work <sup>07</sup></a>
    <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
   <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open for job</span><span className="availabilityPlace">Surabaya, ID</span></p>
@@ -230,7 +242,7 @@ export default function App(){
  <section id="works" className="roomWall">
   <header data-enter><small>01&ensp;/&ensp;Project gallery</small>
    <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Client web, personal workspace, camera research, full-stack ML and mobile finance. Select a project to replay its overview.</p>
+   <p>Client web, personal workspace, camera research, full-stack ML, mobile finance, chess community and a skill platform. Select a project to replay its overview.</p>
   </header>
   <div className="pieces">
    {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog"
@@ -246,7 +258,6 @@ export default function App(){
    <small>More builds from GitHub</small>
    <div>
     <a href="https://web-arcade-fasil-ardli.vercel.app/" target="_blank" rel="noreferrer"><strong>Web Arcade Fasil</strong><span>Portal fasilitator Google Cloud Arcade: alur program, chatbot, galeri swag.</span><em>Live website ↗</em></a>
-    <a href="https://github.com/ardlikafi/Sentient-Apps-New" target="_blank" rel="noreferrer"><strong>Sentient Chess</strong><span>Flutter chess community app: event, course, article, shop, login modern.</span><em>Repository ↗</em></a>
     <a href="https://github.com/ardlikafi/web-automation-puskesmas" target="_blank" rel="noreferrer"><strong>Puskesmas Reminder</strong><span>WhatsApp medicine reminder: Node.js, Baileys, SQLite, cron, humanized queue.</span><em>Repository ↗</em></a>
    </div>
   </div>
