@@ -36,7 +36,7 @@ const projects = [
   {
     n:'01', title:'Calm Trading', meta:'Client website',
     body:'A stock investing community website with live market updates, member stories and LCC Mentorship.',
-    detail:'The market view refreshes every 60 seconds. The carousel holds 12 member testimonials. The community reports a 97.38% win rate for 2025–2026.',
+    detail:'Giant floor typography opens the story, live IDX prices refresh every minute, member stories swipe through a carousel, and LCC Mentorship turns interest into five guided sessions.',
     url:'https://web-masjo.vercel.app/'
   },
   {

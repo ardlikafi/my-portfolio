@@ -1,4 +1,4 @@
-import {workArt,stressFrames} from './WorkArt'
+import {workArt,stressFrames,calmFrames} from './WorkArt'
 import {Player} from '@remotion/player'
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion'
 import {createContext, useContext} from 'react'
@@ -25,7 +25,7 @@ export default function GalleryMotion({project=null}){
  return <div className="reel" aria-hidden="true" inert="">
   <Project.Provider value={project}>
    <Player component={Sequence} compositionWidth={project?480:1200} compositionHeight={project?360:700}
-    fps={30} durationInFrames={project==='03'?stressFrames:project?198:72} autoPlay controls={false} loop={false}
+    fps={30} durationInFrames={project==='03'?stressFrames:project==='01'?calmFrames:project?198:72} autoPlay controls={false} loop={false}
     clickToPlay={false} doubleClickToFullscreen={false} moveToBeginningWhenEnded={false}
     errorFallback={Empty} style={{width:'100%',height:'100%'}}/>
   </Project.Provider>
