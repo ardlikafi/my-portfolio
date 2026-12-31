@@ -37,7 +37,7 @@
  background:linear-gradient(90deg,#0d0c0a,#353330 32%,#141311 77%,#080706);
  border-radius:8% 8% 45% 45% / 6%;border-bottom:2px solid #fffcf3;box-shadow:0 4px 7px #ffedd4,0 1.8vw 1.5vw .4vw #fff8ed}
 .hall button {position:relative;aspect-ratio:0.485;border:0;background:none;cursor:pointer;font:inherit;text-align:left;color:#151412;padding:0}
-.hall button span {display:grid;position:absolute;top:87%;left:5%;right:3%;gap:4px}
+.hall button>span {display:grid;position:absolute;top:87%;left:5%;right:3%;gap:4px}
 .hall small {color:#625e58;font-size:12px;font-variant-numeric:tabular-nums}
 .hall b {font-size:clamp(14px,1.12vw,22px);letter-spacing:-.04em}
 .hall em {font-style:normal;font-size:clamp(12px,.92vw,18px);color:#514e49}
@@ -87,11 +87,11 @@ body:has(dialog[open]) {overflow:hidden}
 @media(prefers-reduced-motion:reduce){html:root {scroll-behavior:auto}}
 .mast .logo {font-size:26px}
 .hall button {width:100%}
-.hall button span {top:86%}
+.hall button>span {top:86%}
 @media(max-width:480px){
  .intro h1 {font-size:18vw;margin:20px 0}
  .hall {margin-top:22px}
- .hall button span {left:3%;right:0}
+ .hall button>span {left:3%;right:0}
 }
 
 .hall button{transition:transform .4s cubic-bezier(.2,.8,.25,1)}
@@ -181,7 +181,7 @@ body:has(dialog[open]) {overflow:hidden}
 
 /* Matched 4:3 stages for the static and Remotion versions. */
 .workPrint {display:block;position:relative;aspect-ratio:4/3;overflow:hidden;isolation:isolate}
-.workPrint svg,.pieces button:hover .workPrint svg {display:block;width:100%;height:100%;scale:1}
+
 .pieces .workPrint {box-sizing:content-box;width:calc(100% - 2 * clamp(3px,.3vw,6px))}
 dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:contain}
 .exhibit>div {padding:0 clamp(20px,3vw,44px) clamp(24px,3vw,44px)}
@@ -238,9 +238,7 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
 .featuredWork {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--gap)}
 #works .mount {width:100%;aspect-ratio:4/3;padding:0;border:clamp(2px,.19vw,4px) solid #1b1918;
  box-shadow:0 2px 3px #30221530,4px 8px 12px -4px #30221542;background:#fffdf7}
-#works .mount svg {position:absolute;inset:2.6%;width:94.8%;height:94.8%;overflow:hidden}
-#works .mount:after {content:"";position:absolute;inset:2.6%;pointer-events:none;opacity:.115;mix-blend-mode:multiply;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h156v156H0z'/%3E%3C/svg%3E")}
+#works .mount .studio {inset:2.6%}
 .featuredCaption {display:block;padding:clamp(13px,1.2vw,22px) 0 0}
 #works .featuredCaption small {display:block;color:#554f46;font-size:clamp(11px,.82vw,15px);letter-spacing:.095em}
 .featuredCaption strong {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px;font-size:clamp(20px,2vw,40px);line-height:1.12;letter-spacing:-.05em}
@@ -276,8 +274,8 @@ html:has(.exhibit[open]) {overflow:hidden}
 .exhibitBar small {letter-spacing:.04em}
 .exhibitBar button,.filmNav button {min-height:44px}
 .cinema {position:relative;aspect-ratio:4/3;margin-bottom:50px;isolation:isolate}
-.cinema svg {display:block;width:100%;height:100%}
-.cinema .reel svg svg {width:480px;height:360px;overflow:hidden}
+
+
 .transport,.exhibit .playOnce {position:absolute;top:100%;left:0;height:48px;width:100%;z-index:2;font-size:14px}
 .transport input {flex:1;width:0;min-width:0;accent-color:#ae2118;cursor:pointer;height:36px}
 .transport button {min-width:52px;height:44px}
@@ -316,18 +314,6 @@ html:has(.exhibit[open]) {overflow:hidden}
 }
 @media(max-width:375px){.railCounter {display:none}.filmNav span {display:none}}
 #works h2 {letter-spacing:-.055em}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- #works .mount svg>g>circle,#works .print-02>g>path,#works .print-03 .eye,#works .railCard svg>g>g {transition:translate .65s cubic-bezier(.16,.7,.3,1),rotate .7s,scale .6s}
- #works .print-02>g>path,#works .print-03 .eye {transform-origin:center;transform-box:fill-box}
- #works button:hover .print-01>g>circle {translate:0 -16px}
- #works button:hover .print-02>g>path {scale:1.055 1}
- #works button:hover .print-03 .eye {animation:blink .45s .18s}
- #works .railCard:hover svg>g>g {translate:0 -7px}
- #works .railCard:hover .print-09>g {rotate:45deg}
- #works .print-09>g {transform-origin:center;transition:rotate .7s}
- #works .railCard:hover .print-09>g>g {translate:none}
- @keyframes blink {0%,100%{scale:1 1}50%{scale:1 .08}}
-}
 #works button[data-peek]:not(:focus-visible) .featuredCaption {opacity:0}
 .cinema:has(.reel svg)>svg {visibility:hidden}
 @media(prefers-reduced-motion:no-preference){

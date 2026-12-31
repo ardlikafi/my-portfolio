@@ -10,6 +10,7 @@ import { FaReact, FaAws } from 'react-icons/fa'
 import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiThreedotjs, SiLaravel, SiPhp, SiMysql, SiGit } from 'react-icons/si'
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
+import './studio.css'
 
 // Keep the static gallery intact if the optional player cannot load.
 function useMotionLayer(){
@@ -118,15 +119,15 @@ export default function App(){
        .from('.intro .eyebrow',{y:14,duration:.6,clearProps:'transform'})
        .from('h1 span',{yPercent:112,duration:.9,stagger:.1,clearProps:'transform'},'-=.3')
        .from('.bio,.place,.actions a',{y:18,duration:.7,stagger:.07,clearProps:'transform'},'-=.5')
-       .from('.hall img',{y:28*depth,duration:1,clearProps:'transform'},'-=.75')
-       .from('.hall button > span',{y:16,duration:.65,stagger:.1,clearProps:'transform'},'-=.55')
+       .from('.hall .hallFrame',{y:28*depth,duration:1,clearProps:'transform'},'-=.75')
+       .from('.hall .hallCaption',{y:16,duration:.65,stagger:.1,clearProps:'transform'},'-=.55')
      // Bench stays grounded: no parallax tween on it, so it cannot jump,
      // drift or disappear while scrolling.
      // Section headers rise once, without hiding content before the trigger.
      document.querySelectorAll('.roomWall header').forEach(header=>{
        gsap.from(header,{y:28,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:header,start:'top 86%',once:true}})
      })
-     const covers=gsap.utils.toArray('.featuredWork .mount svg')
+     const covers=gsap.utils.toArray('.featuredWork .mount .studio')
      gsap.from(covers,{scale:1.14,transformOrigin:'50% 50%',duration:1.15,stagger:.11,ease:'power3.out',
        clearProps:'transform',scrollTrigger:{trigger:'.featuredWork',start:'top 88%',once:true}})
      gsap.from('.railCard .mount',{x:28,duration:.8,stagger:.045,ease:'power3.out',clearProps:'transform',
@@ -251,7 +252,7 @@ export default function App(){
     aria-haspopup="dialog" draggable={false} onClick={()=>setSelected(p)}>
    <span className="mount workPrint">{workArt(p.n)}</span>
    <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
-    <strong>{p.title}<i aria-hidden="true">↗</i></strong></span>
+    <strong>{p.title}<i aria-hidden="true">↗</i></strong><span className="benefit">{p.value}</span></span>
  </button>
  const menuButton = useRef(null)
  return <main>
@@ -264,23 +265,26 @@ export default function App(){
    <a href="#works">Work <sup>{projects.length}</sup></a>
    <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
-  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open for job</span><span className="availabilityPlace">Surabaya, ID</span></p>
+  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open to work</span><span className="availabilityPlace">Surabaya, ID</span></p>
  </nav>
  <section id="top" className="entrance">
    <div className="intro">
      <p className="eyebrow"><span/>FRONTEND &amp; UI ENGINEER</p>
+     <div className="edition">Portfolio — 2026<br/>Selected works</div>
      <h1><span>Ardli</span> <span>Kafi</span> <span>Murobby</span></h1>
-     <p className="bio">I build interfaces for the web and mobile, from a stock investing community to a camera-based research app.</p>
+     <p className="bio">I build web and mobile interfaces for tracking markets, managing work and measuring signals.</p>
      <p className="place">Based in Surabaya, Indonesia.</p>
      <div className="actions"><a href="#works">View selected work <span>→</span></a><a href="#about">About me</a></div>
    </div>
    <div className="hall" role="group" aria-label="Selected projects">
      {projects.slice(0,3).map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-       <span className="hallFrame" style={{backgroundColor:projectPhotos[i].paper}}><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading={i===0?'eager':'lazy'} /></span>
+       <span className="hallFrame">{i===0?<img src={projectPhotos[i].src} alt={projectPhotos[i].alt}/>:workArt(p.n,null,true)}</span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
      {Motion && <Motion/>}
    </div>
+   <div className="hallIndex" aria-hidden="true"><span>Exhibition — No. 01</span><span>UI / Frontend / Interaction</span><span>Scroll ↓</span></div>
+   <div className="hallNote" aria-hidden="true">03 works on view — Hall A</div>
    <div className="galleryFloor" aria-hidden="true">
      {['left','seat','right'].map(part=><div key={part}><img src="/bench.webp" alt="" width="1536" height="1024" /></div>)}
    </div>
@@ -288,7 +292,7 @@ export default function App(){
  <section id="works" className="roomWall">
   <header className="worksHeader" data-enter><small>01&ensp;/&ensp;Project gallery</small>
    <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Open a print to watch a short walkthrough of the project.</p>
+   <p>Explore the decisions behind each build. Select a project for a short demo.</p>
   </header>
   <div ref={featureRef} className="featuredWork" aria-label="Featured projects">
    {featuredProjects.map(p=>renderPrint(p))}
@@ -399,7 +403,7 @@ export default function App(){
       </div>
       <div className="projectText">
        <h2 id="exhibit-name">{selected.title}</h2>
-       <p>{selected.body}</p><p>{selected.detail}</p>
+       <p className="valueLine">{selected.body}</p><p>{selected.detail}</p>
        <small>{selected.stack}</small>
        {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.linkLabel} ↗</a>}
        {selected.n==='04' && <a href="https://github.com/ardlikafi/predictive-lead-scoring-for-banking-sales-machine-learning" target="_blank" rel="noreferrer">Model ↗</a>}

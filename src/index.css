@@ -21,12 +21,12 @@ h1 span,h2 span{display:block}
 .pieces button{font:inherit;text-align:left;align-self:start;cursor:pointer;background:none;border:0;padding:0;color:inherit}
 .mount,.steps article,.print{display:block;background:#fcfaf6;border:clamp(3px,.33vw,8px) solid #181715;box-shadow:1px 3px 4px #2819093d,7px 10px 14px #381f0f2e,inset 1px 2px 4px #26170a44}
 .mount{padding:4%;overflow:hidden}
-.mount svg,.detailArt svg{display:block;width:100%;height:auto}
+:where(.mount,.detailArt)>svg{display:block;width:100%;height:auto}
 .caption{display:block;margin-top:24px;color:#47443f}
 .caption strong{display:flex;justify-content:space-between;color:#121110;font-size:clamp(21px,2vw,46px);letter-spacing:-.04em;margin:5px 0}
 .caption i{font-style:normal;transition:transform .3s}
 .pieces button:is(:hover,:focus-visible) i{color:#c52017;transform:translate(3px,-3px)}
-.mount svg{transition:scale .55s}
+.mount>svg{transition:scale .55s}
 .pieces button:hover svg{scale:1.035}
 .research,.practice,.roomWall footer{border-top:var(--rule);margin-top:5vw;padding-top:24px;display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .research strong,.practice strong{font-size:clamp(20px,1.9vw,42px);letter-spacing:-.04em}
