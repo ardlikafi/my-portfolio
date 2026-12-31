@@ -16,7 +16,7 @@ const stories = {
    ['Home, at a glance','The whole workspace opens in one view'],
    ['Opportunities','Roles worth pursuing, kept current'],
    ['Daily System','Body, mind, skill and life in one rhythm'],
-   ['Synced everywhere','Supabase keeps every device in step'],
+   ['Catatan & synced','Notes and autosave keep every device in step'],
    ['King Ardli Room','One room for the whole day']
   ]
  },
@@ -45,7 +45,7 @@ function stage({f,poster,chapter,t,cuts,total,title,detail,bg,glow,accent,word,u
  return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif">
   <defs>
    <radialGradient id={`stg${idw}`} cx=".5" cy=".28" r=".95"><stop offset="0" stopColor={glow}/><stop offset=".55" stopColor={bg}/><stop offset="1" stopColor="#020604"/></radialGradient>
-   <linearGradient id={`gld${idw}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8a6a2f"/><stop offset=".5" stopColor="#e8c87a"/><stop offset="1" stopColor="#8a6a2f"/></linearGradient>
+   <linearGradient id={`gld${idw}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2447f9"/><stop offset=".5" stopColor="#7ea0ff"/><stop offset="1" stopColor="#2447f9"/></linearGradient>
    <filter id={`blr${idw}`} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
   </defs>
   <rect width="480" height="360" fill={`url(#stg${idw})`}/>
@@ -158,76 +158,143 @@ function kingPrint(frame){
  const poster=frame==null, f=poster?40:frame
  const cuts=[0,84,168,252,336], chapter=cuts.findLastIndex(x=>x<=f), t=f-cuts[chapter]
  const [title,detail]=stories['02'].steps[chapter]
- const scenes=[
-  {bg:'#0a1026',glow:'#1c2a5e',accent:'#e8c87a',word:'ROOM'},
-  {bg:'#14102a',glow:'#2a2150',accent:'#e8c87a',word:'OPPORTUNITIES'},
-  {bg:'#0a1a24',glow:'#17384a',accent:'#e8c87a',word:'SYSTEM'},
-  {bg:'#120e2e',glow:'#2a2150',accent:'#e8c87a',word:'SUPABASE'},
-  {bg:'#0a1026',glow:'#1c2a5e',accent:'#e8c87a',word:'KINGEND'}
- ]
- const s=scenes[chapter]
- const side=<g>
-  <rect x="-160" y="-84" width="58" height="194" fill="#0d1430"/>
-  <text x="-131" y="-58" textAnchor="middle" fontSize="17" fontWeight="950" fill="#e8c87a">♛</text>
-  <text x="-131" y="-42" textAnchor="middle" fontSize="7.5" fontWeight="900" letterSpacing="1" fill="#ffffff" opacity=".85">KING ARDLI</text>
-  {['Home','Opportunities','Daily','Notes'].map((w,i)=><g key={w}>
-    <rect x="-152" y={-28+i*34} width="42" height="24" rx="8" fill="#ffffff" opacity={i===chapter||(chapter===3&&i===0)?.28:.08}/>
-    <text x="-131" y={-12+i*34} textAnchor="middle" fontSize={w.length>6?6.5:8} fontWeight="850" fill="#ffffff">{w}</text></g>)}
+ const end=chapter===4
+ const pop=poster?1:.965+.035*ease(t/18)
+ const show=poster?1:ease(t/12)*(end?1:ease((cuts[chapter+1]-f)/10))
+ const browserFade=end?1-ease(t/18):1
+ const cardIn=end?ease((t-10)/18):0
+ const veil=poster?0:Math.max(1-ease(f/14),end?ease((t-66)/18):0)
+ const crown=(x,y,s,fill)=><g transform={`translate(${x} ${y}) scale(${s})`} fill={fill}>
+  <path d="M-17 9L-21-11L-7-1L0-15L7-1L21-11L17 9Z"/>
+  <rect x="-17" y="12" width="34" height="4.5" rx="2.25"/>
  </g>
- const card=(x,y,w,h)=> <g><rect x={x} y={y} width={w} height={h} rx="12" fill="#ffffff" stroke="#e5e7eb"/><path d={`M${x+10} ${y}h${w-20}`} stroke="#ffffff" strokeLinecap="round"/></g>
+ const navItems=['Home','Opportunities','Daily','Notes']
+ const side=<g>
+  <rect x="-188" y="-88" width="74" height="204" fill="url(#kingSide)"/>
+  {crown(-151,-66,.82,'#ffffff')}
+  <text x="-151" y="-40" textAnchor="middle" fontSize="8.5" fontWeight="900" letterSpacing="2" fill="#ffffff">KING</text>
+  <text x="-151" y="-29" textAnchor="middle" fontSize="8.5" fontWeight="900" letterSpacing="2" fill="#ffffff" opacity=".75">ARDLI</text>
+  {navItems.map((w,i)=>{
+   const active=i===chapter||(chapter===3&&i===3)
+   return <g key={w}>
+    <rect x="-180" y={-14+i*34} width="58" height="26" rx="9" fill="#ffffff" opacity={active?1:.16}/>
+    <text x="-151" y={2+i*34} textAnchor="middle" fontSize={w.length>6?7:8.5} fontWeight="850" fill={active?'#2447f9':'#ffffff'}>{w}</text>
+   </g>})}
+ </g>
+ const head=(eyebrow,heading,sub)=><g>
+  <text x="-96" y="-62" fontSize="8.5" fontWeight="900" letterSpacing="2.2" fill="#2447f9">{eyebrow}</text>
+  <text x="-96" y="-38" fontSize="23" fontWeight="950" letterSpacing="-.7" fill="#141a33">{heading}</text>
+  <text x="-96" y="-22" fontSize="9.5" fill="#62687e">{sub}</text>
+ </g>
  const web=()=>{
   if(chapter===0) return <g>{side}
-   <rect x="-102" y="-84" width="262" height="194" fill="#f4f6ff"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">King Ardli Room</text>
-   <text x="-88" y="-40" fontSize="9" fill="#6b7280">Career, income, content and daily life in one room</text>
-   {[['Opportunities','139 resources','#2649eb'],['Daily System','4 areas today','#059669'],['Catatan K-Conk','Fresh notes','#b45309']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
-     {card(-88+i*84,-26,76,74)}
-     <circle cx={-70+i*84} cy="-4" r="10" fill={c}/>
-     <text x={-80+i*84} y="24" fontSize={w.length>11?8.5:10} fontWeight="900" fill="#111827">{w}</text>
-     <text x={-80+i*84} y="38" fontSize="7.5" fill="#6b7280">{sub}</text></g>)}
-   {card(-88,60,244,38)}
-   <text x="-76" y="78" fontSize="10" fontWeight="900" fill="#111827">Today focus</text>
-   <rect x="-76" y="86" width={180*ease(t/46)} height="6" rx="3" fill="#2649eb"/>
+   <text x="-96" y="-64" fontSize="8.5" fontWeight="900" letterSpacing="2.2" fill="#2447f9">KING ARDLI ROOM</text>
+   <text x="-96" y="-38" fontSize="24" fontWeight="950" letterSpacing="-.8" fill="#141a33" opacity={poster?1:ease(t/14)}>Semua urusan,</text>
+   <text x="-96" y="-12" fontSize="24" fontWeight="950" letterSpacing="-.8" fill="#141a33" opacity={poster?1:ease((t-8)/14)}>satu ruangan.</text>
+   <text x="-96" y="6" fontSize="9.5" fill="#62687e">Karier, peluang, konten, dan hari ini, rapi di satu tempat.</text>
+   {[['Opportunities','139 resources','#2447f9'],['Daily System','4 area hari ini','#159a73'],['Catatan','Catatan K-Conk','#6d28d9']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-10-i*9)/12)} transform={`translate(0 ${10*(1-ease((t-10-i*9)/16))})`}>
+     <rect x={-96+i*94} y="18" width="86" height="62" rx="13" fill="#ffffff" stroke="#e5e9f2"/>
+     <circle cx={-78+i*94} cy="38" r="11" fill={c}/>
+     <circle cx={-78+i*94} cy="38" r="4.5" fill="#ffffff"/>
+     <text x={-86+i*94} y="62" fontSize="10" fontWeight="900" fill="#141a33">{w}</text>
+     <text x={-86+i*94} y="74" fontSize="8" fill="#62687e">{sub}</text></g>)}
+   <text x="-96" y="100" fontSize="9.5" fontWeight="900" fill="#141a33">Today focus</text>
+   <text x="178" y="100" textAnchor="end" fontSize="9.5" fontWeight="900" fill="#2447f9">{Math.round(72*ease(t/46))}%</text>
+   <rect x="-96" y="106" width="274" height="7" rx="3.5" fill="#e5e9f2"/>
+   <rect x="-96" y="106" width={274*.72*ease(t/46)} height="7" rx="3.5" fill="#2447f9"/>
   </g>
   if(chapter===1) return <g>{side}
-   <rect x="-102" y="-84" width="262" height="194" fill="#fffaf0"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">Opportunities</text>
-   <text x="-88" y="-40" fontSize="9" fill="#6b7280">Verified roles, resources and next actions</text>
-   {[['Frontend freelance','Remote · Apply','#b45309'],['UI reference library','139 sites','#2649eb'],['Affiliate test','One product first','#059669']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*11)/12)} transform={`translate(${18*(1-ease((t-8-i*11)/16))} 0)`}>
-     {card(-88,-26+i*44,244,36)}
-     <circle cx="-68" cy={-8+i*44} r="9" fill={c}/>
-     <text x="-52" y={-12+i*44} fontSize="11" fontWeight="900" fill="#111827">{w}</text>
-     <text x="-52" y="1" fontSize="8" fill="#6b7280" transform={`translate(0 ${i*44})`}>{sub}</text>
-     <rect x="104" y={-18+i*44} width="40" height="17" rx="8.5" fill="#111827"/>
-     <text x="124" y={-6.5+i*44} textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#ffffff">Open</text></g>)}
+   {head('PELUANG TERKURASI','Opportunities','Peran terverifikasi, sumber, dan langkah berikutnya')}
+   {[['Frontend freelance','Remote · siap apply'],['UI reference library','139 situs komponen dan hero'],['Affiliate test','Satu produk dulu, terukur hasilnya']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-8-i*11)/12)} transform={`translate(${16*(1-ease((t-8-i*11)/16))} 0)`}>
+     <rect x="-96" y={-14+i*44} width="274" height="36" rx="12" fill="#ffffff" stroke="#e5e9f2"/>
+     <rect x="-88" y={-8+i*44} width="38" height="24" rx="7" fill="url(#kingThumb)"/>
+     <path d={`M-84 ${12+i*44}l9-9 7 6 8-11 12 14`} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+     <text x="-40" y={1+i*44} fontSize="11" fontWeight="900" fill="#141a33">{w}</text>
+     <text x="-40" y={14+i*44} fontSize="8.5" fill="#62687e">{sub}</text>
+     <rect x="126" y={-5+i*44} width="42" height="18" rx="9" fill="#2447f9"/>
+     <text x="147" y={7+i*44} textAnchor="middle" fontSize="8" fontWeight="900" fill="#ffffff">Open</text></g>)}
   </g>
   if(chapter===2) return <g>{side}
-   <rect x="-102" y="-84" width="262" height="194" fill="#f0fdf7"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">Daily System</text>
-   <text x="-88" y="-40" fontSize="9" fill="#6b7280">Minimum, standard, bonus. Baseline before targets</text>
-   {[['Badan','#059669',.8],['Pikiran','#2649eb',.62],['Skill','#b45309',.72],['Hidup','#6d28d9',.54]].map(([w,c,v],i)=><g key={w} opacity={poster?1:ease((t-8-i*9)/12)}>
-     {card(-88+i*62,-26,54,86)}
-     <circle cx={-61+i*62} cy="2" r="17" fill="none" stroke="#e5e7eb" strokeWidth="6"/>
-     <circle cx={-61+i*62} cy="2" r="17" fill="none" stroke={c} strokeWidth="6" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-v*ease(t/44)} transform={`rotate(-90 ${-61+i*62} 2)`}/>
-     <text x={-61+i*62} y="42" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#111827">{w}</text>
-     <text x={-61+i*62} y="54" textAnchor="middle" fontSize="7.5" fill="#6b7280">{Math.round(v*100)}% today</text></g>)}
-   {card(-88,72,244,28)}
-   <text x="-76" y="90" fontSize="9.5" fontWeight="850" fill="#111827">✓ Gym · ✓ Portfolio · ○ Content</text>
+   {head('SISTEM HARIAN','Daily System','Minimum, standar, bonus. Baseline sebelum target')}
+   {[['Badan','#159a73',.8],['Pikiran','#2447f9',.62],['Skill','#6d28d9',.72],['Hidup','#e05252',.54]].map(([w,c,v],i)=><g key={w} opacity={poster?1:ease((t-8-i*9)/12)}>
+     <rect x={-96+i*70} y="-12" width="64" height="84" rx="13" fill="#ffffff" stroke="#e5e9f2"/>
+     <circle cx={-64+i*70} cy="20" r="18" fill="none" stroke="#e5e9f2" strokeWidth="7"/>
+     <circle cx={-64+i*70} cy="20" r="18" fill="none" stroke={c} strokeWidth="7" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-v*ease(t/44)} transform={`rotate(-90 ${-64+i*70} 20)`}/>
+     <text x={-64+i*70} y="56" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#141a33">{w}</text>
+     <text x={-64+i*70} y="68" textAnchor="middle" fontSize="7.5" fill="#62687e">{Math.round(v*100)}% hari ini</text></g>)}
+   <rect x="-96" y="82" width="274" height="28" rx="12" fill="#ffffff" stroke="#e5e9f2"/>
+   <text x="-82" y="100" fontSize="10" fontWeight="850" fill="#141a33">✓ Gym&ensp;·&ensp;✓ Portofolio&ensp;·&ensp;○ Konten</text>
   </g>
   return <g>{side}
-   <rect x="-102" y="-84" width="262" height="194" fill="#f5f3ff"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">Synced everywhere</text>
-   <text x="-88" y="-40" fontSize="9" fill="#6b7280">Autosave and realtime across devices</text>
-   {[['Mac','Saved',-58],['Phone','Realtime',34],['Pad','Synced',-58]].map(([w,sub,x],i)=><g key={w} opacity={poster?1:ease((t-8-i*11)/12)}>
-     {card(x,-22+i*42,92,34)}
-     <circle cx={x+16} cy={-5+i*42} r="7" fill="#6d28d9"/>
-     <text x={x+30} y={-9+i*42} fontSize="10.5" fontWeight="900" fill="#111827">{w}</text>
-     <text x={x+30} y="3" fontSize="8" fill="#6b7280" transform={`translate(0 ${i*42})`}>{sub}</text></g>)}
-   <path d="M-12 34C22 10 22 58 56 34" fill="none" stroke="#6d28d9" strokeWidth="2.4" strokeDasharray="5 5" pathLength="1" strokeDashoffset={-((f/24)%1)}/>
-   <circle cx={22+34*Math.sin(f/18)} cy={34+18*Math.cos(f/18)} r="5" fill="#c4b5fd"/>
+   {head('CATATAN K-CONK','Catatan & synced','Autosave Supabase, realtime antar perangkat')}
+   <g opacity={poster?1:ease(t/14)}>
+    <rect x="-96" y="-14" width="166" height="78" rx="13" fill="#ffffff" stroke="#e5e9f2"/>
+    <rect x="-96" y="-14" width="5" height="78" rx="2.5" fill="#2447f9"/>
+    <text x="-80" y="6" fontSize="10.5" fontWeight="900" fill="#141a33">Fokus minggu ini</text>
+    <rect x="-80" y="16" width="128" height="6" rx="3" fill="#e5e9f2"/>
+    <rect x="-80" y="28" width="104" height="6" rx="3" fill="#e5e9f2"/>
+    <rect x="-80" y="40" width="116" height="6" rx="3" fill="#e5e9f2"/>
+    <rect x="-80" y="52" width="46" height="16" rx="8" fill="#eef2ff"/>
+    <text x="-57" y="63" textAnchor="middle" fontSize="8" fontWeight="900" fill="#2447f9">K-Conk</text>
+   </g>
+   {['Mac','Phone','Pad'].map((w,i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}>
+     <rect x="82" y={-14+i*28} width="96" height="22" rx="10" fill="#ffffff" stroke="#e5e9f2"/>
+     <circle cx="96" cy={-3+i*28} r="4" fill="#159a73"/>
+     <text x="108" y={1+i*28} fontSize="9.5" fontWeight="900" fill="#141a33">{w}</text>
+     <text x="168" y={1+i*28} textAnchor="end" fontSize="9" fontWeight="900" fill="#159a73">✓</text></g>)}
+   <rect x="-96" y="74" width="274" height="36" rx="12" fill="#141a33"/>
+   <path d="M-80 92H120" stroke="#ffffff" strokeOpacity=".25" strokeWidth="2.5" strokeLinecap="round"/>
+   <circle cx={-80+200*((f/54)%1)} cy="92" r="5" fill="#7ea0ff"/>
+   <text x="168" y="96" textAnchor="end" fontSize="9" fontWeight="900" fill="#ffffff">Tersinkron</text>
   </g>
  }
- return stage({f,poster,chapter,t,cuts,total:kingFrames,title,detail,bg:s.bg,glow:s.glow,accent:s.accent,word:s.word,url:'self-management-website.vercel.app',children:web(),premium:true,closing:{mark:'♛',name:'King Ardli Room',tag:'One room for the whole day',cta:'Open the room ↗'}})
+ return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif">
+  <defs>
+   <linearGradient id="kingBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f6f8fd"/><stop offset=".55" stopColor="#e8eefc"/><stop offset="1" stopColor="#dce7ff"/></linearGradient>
+   <linearGradient id="kingSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f55f5"/><stop offset="1" stopColor="#1d38c7"/></linearGradient>
+   <linearGradient id="kingThumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d28d9"/><stop offset="1" stopColor="#2447f9"/></linearGradient>
+   <linearGradient id="kingTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2f55f5"/><stop offset="1" stopColor="#1d38c7"/></linearGradient>
+   <filter id="kingBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+   <clipPath id="kingClip"><path d="M-188-88h376v184a20 20 0 0 1-20 20h-336a20 20 0 0 1-20-20Z"/></clipPath>
+  </defs>
+  <rect width="480" height="360" fill="url(#kingBg)"/>
+  <circle cx="418" cy="18" r="150" fill="#2447f9" opacity=".14" filter="url(#kingBlur)"/>
+  <circle cx="26" cy="252" r="118" fill="#6d28d9" opacity=".10" filter="url(#kingBlur)"/>
+  <ellipse cx="240" cy="258" rx="162" ry="10" fill="#1d38c7" opacity={.22*browserFade} filter="url(#kingBlur)"/>
+  <g opacity={browserFade} transform={`translate(240 ${138-(end?10*ease(t/20):0)}) scale(${pop*(end?1-.16*ease(t/20):1)})`}>
+   <rect x="-188" y="-116" width="376" height="232" rx="20" fill="#ffffff" stroke="#c9d4ff"/>
+   <path d="M-188-96v-4a16 16 0 0 1 16-16h344a16 16 0 0 1 16 16v4Z" fill="#111827"/>
+   {[-168,-154,-140].map((x,i)=><circle key={x} cx={x} cy="-102" r="4" fill={['#f87171','#fbbf24','#34d399'][i]}/>)}
+   <rect x="-110" y="-110" width="220" height="16" rx="8" fill="#ffffff" opacity=".14"/>
+   <text x="0" y="-99" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff" opacity=".88">self-management-website.vercel.app</text>
+   <g clipPath="url(#kingClip)">
+    <rect x="-188" y="-88" width="376" height="204" fill="#f6f8fd"/>
+    {web()}
+   </g>
+   <rect x="-188" y="-116" width="376" height="232" rx="20" fill="none" stroke="#c9d4ff"/>
+  </g>
+  {end && <g opacity={cardIn} transform={`translate(240 ${112+(1-cardIn)*14}) scale(${.94+.06*cardIn})`}>
+   <rect x="-34" y="-72" width="68" height="68" rx="20" fill="url(#kingTile)"/>
+   <rect x="-34" y="-72" width="68" height="30" rx="20" fill="#ffffff" opacity=".18"/>
+   {crown(0,-40,1.05,'#ffffff')}
+   <text y="34" textAnchor="middle" fontSize="36" fontWeight="950" letterSpacing="-1.2" fill="#141a33">King Ardli Room</text>
+   <text y="58" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#62687e">One room for the whole day</text>
+   <g opacity={ease((t-28)/16)}>
+    <rect x="-92" y="74" width="184" height="34" rx="17" fill="#2447f9"/>
+    <text y="96" textAnchor="middle" fontSize="14" fontWeight="900" fill="#ffffff">Open the room ↗</text>
+   </g>
+  </g>}
+  <path d="M28 272H452" stroke="#c9d4ff"/>
+  {!poster && <>
+   <g opacity={show}>
+    <text x="28" y="302" fontSize="22" fontWeight="900" letterSpacing="-.6" fill="#141a33">{title}</text>
+    <text x="28" y="326" fontSize="13" fontWeight="600" fill="#62687e">{detail}</text>
+   </g>
+   <path d="M376 320H452" stroke="#c9d4ff" strokeWidth="3" strokeLinecap="round"/>
+   <path d={`M376 320h${76*f/(kingFrames-1)}`} stroke="#2447f9" strokeWidth="3" strokeLinecap="round"/>
+  </>}
+  {veil>0 && <rect width="480" height="360" fill="#eef2ff" opacity={veil}/>}
+ </svg>
 }
 
 // A single moving portrait keeps the two signals tied to their source.
