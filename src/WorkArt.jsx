@@ -133,7 +133,7 @@ function stage({f,poster,chapter,t,cuts,total,title,detail,bg,glow,accent,word,u
     <text x="28" y="302" fontSize="22" fontWeight="900" letterSpacing="-.6" fill="#ffffff">{title}</text>
     <text x="28" y="326" fontSize="13" fontWeight="600" fill="#ffffff" opacity=".78">{detail}</text>
    </g>
-   <path d="M376 320H452" stroke="#ffffff" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
+   <path d="M376 320H452" stroke={ink} strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
    <path d={`M376 320h${76*f/(total-1)}`} stroke={accent} strokeWidth="3" strokeLinecap="round"/>
   </>}
   {veil>0 && <rect width="480" height="360" fill={bg} opacity={veil}/>}
@@ -593,287 +593,287 @@ function jcashPrint(frame){
  return stage({f,poster,chapter,t,cuts,total:jcashFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/J-cash',children:<g><rect x="-164" y="-86" width="328" height="198" fill={sc.bg}/>{web()}</g>,closing:{mark:'J',name:'J-Cash',tag:'Flutter finance, Firestore realtime',cta:'View repository ↗'}})
 }
 
+
+// --- Varied compositions: no shared browser frame, no generic bento.
+// Each project owns one motif; caption safe-zone stays at the bottom.
+function capBand({f,poster,chapter,t,cuts,total,title,detail,bg,accent,closing}){
+ const dark=['#ffffff','#f4f1e8','#fffaf0','#eef6fc','#f8fafc'].includes(bg)
+ const ink=dark?'#162938':'#ffffff'
+ const end=chapter===4
+ const show=poster?1:ease(t/12)*(end?1:ease((cuts[chapter+1]-f)/10))
+ const cardIn=end?ease((t-10)/18):0
+ const veil=poster?0:Math.max(1-ease(f/14),end?ease((t-66)/18):0)
+ return <>
+  {end && <g opacity={cardIn} transform={`translate(240 ${118+(1-cardIn)*16}) scale(${.92+.08*cardIn})`}>
+   <text y="-34" textAnchor="middle" fontSize="54" fontWeight="950" fill={accent}>{closing.mark}</text>
+   <text y="22" textAnchor="middle" fontSize="38" fontWeight="950" letterSpacing="-1.2" fill="#ffffff">{closing.name}</text>
+   <text y="48" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#ffffff" opacity=".82">{closing.tag}</text>
+   <g opacity={ease((t-28)/16)}><rect x="-92" y="64" width="184" height="34" rx="17" fill="#ffffff"/>
+   <text y="86" textAnchor="middle" fontSize="14" fontWeight="900" fill="#0b0f14">{closing.cta}</text></g>
+  </g>}
+  <path d="M28 272H452" stroke={ink} strokeOpacity=".25"/>
+  {!poster && <g opacity={show}>
+   <text x="28" y="304" fontSize="22" fontWeight="900" letterSpacing="-.6" fill={ink}>{title}</text>
+   <text x="28" y="328" fontSize="13" fontWeight="600" fill={ink} opacity=".72">{detail}</text>
+   <path d="M376 320H452" stroke={ink} strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
+   <path d={`M376 320h${76*f/(total-1)}`} stroke={accent} strokeWidth="3" strokeLinecap="round"/>
+  </g>}
+  {veil>0 && <rect width="480" height="360" fill={bg} opacity={veil}/>}
+ </>
+}
+function frameSvg(bg,children,cap){
+ return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif">
+  <rect width="480" height="360" fill={bg}/>{children}{cap}</svg>
+}
+
 function sentientPrint(frame){
  const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
  const [title,detail]=stories['06'].steps[chapter]
- const scenes=[{bg:'#000a26',glow:'#1d4ed8',accent:'#93c5fd',word:'SENT1'},{bg:'#1a1207',glow:'#b45309',accent:'#fbbf24',word:'SENT2'},{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'SENT3'},{bg:'#2e1065',glow:'#7c3aed',accent:'#c4b5fd',word:'SENT4'},{bg:'#000a26',glow:'#1d4ed8',accent:'#93c5fd',word:'SENTEND'}]
- const sc=scenes[chapter]
+ const bgs=['#000a26','#171006','#f4f1e8','#12082e','#000a26']
  const board=(x,y,cell)=>{const sq=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)sq.push(<rect key={r+'-'+c} x={x+c*cell} y={y+r*cell} width={cell} height={cell} fill={(r+c)%2?'#7c4a21':'#ecd7b0'}/>)
   const mv=ease(t/52)
-  return <g>{sq}<rect x={x-4} y={y-4} width={cell*8+8} height={cell*8+8} rx="8" fill="none" stroke="#3b2410" strokeWidth="5"/>
-   <text x={x+cell*4.5} y={y+cell*7.78} textAnchor="middle" fontSize={cell*.92} fill="#111827">♟</text>
-   <text x={x+cell*3.5} y={y+cell*.82} textAnchor="middle" fontSize={cell*.92} fill="#f8fafc">♞</text>
-   <text x={x+cell*(1.5+mv)} y={y+cell*(6.82-mv*2)} textAnchor="middle" fontSize={cell*1.05} fill="#ffffff" stroke="#111827" strokeWidth=".6">♞</text>
-   <circle cx={x+cell*2.5} cy={y+cell*4.5} r={cell*.16} fill="#2563eb" opacity={.35+.65*mv}/>
-   <text x={x+cell*.5} y={y+cell*7.82} textAnchor="middle" fontSize={cell*.95} fill="#f8fafc">♜</text>
-   <text x={x+cell*7.5} y={y+cell*.82} textAnchor="middle" fontSize={cell*.95} fill="#111827">♜</text></g>}
- const side=(e,h,sub,items)=><g>
-  <text x="-150" y="-58" fontSize="8" fontWeight="950" letterSpacing="2" fill={sc.accent}>{e}</text>
-  <text x="-150" y="-30" fontSize="20" fontWeight="950" letterSpacing="-.6" fill="#ffffff">{h}</text>
-  <text x="-150" y="-12" fontSize="8.5" fill="#ffffff" opacity=".75">{sub}</text>
-  {items.map((w,i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}><circle cx="-142" cy={18+i*28} r="4" fill={sc.accent}/><text x="-130" y={22+i*28} fontSize="9.5" fontWeight="800" fill="#ffffff">{w}</text></g>)}
+  return <g>{sq}
+   <text x={x+cell*4.5} y={y+cell*7.8} textAnchor="middle" fontSize={cell*.95} fill="#111827">♟</text>
+   <text x={x+cell*.5} y={y+cell*7.8} textAnchor="middle" fontSize={cell*.95} fill="#f8fafc">♜</text>
+   <text x={x+cell*(1.5+mv)} y={y+cell*(6.8-mv*2)} textAnchor="middle" fontSize={cell*1.15} fill="#ffffff" stroke="#111827" strokeWidth=".7">♞</text>
+   <path d={`M${x+cell*1.5} ${y+cell*6.5}L${x+cell*2.5} ${y+cell*4.5}`} stroke="#2563eb" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" opacity={mv}/></g>}
+ let body
+ if(chapter===0) body=<g>{board(-24,-24,37)}
+  <rect x="272" y="0" width="208" height="272" fill="#000a26"/>
+  <text x="296" y="84" fontSize="44" fill="#ffffff">♞</text>
+  <text x="296" y="132" fontSize="30" fontWeight="950" fill="#ffffff">Sentient</text>
+  <text x="296" y="166" fontSize="30" fontWeight="950" fill="#93c5fd">Chess</text>
+  <text x="296" y="196" fontSize="11" fill="#d6e5f2">Komunitas catur,</text>
+  <text x="296" y="214" fontSize="11" fill="#d6e5f2">bukan sekadar papan.</text>
+  <text x="296" y="248" fontSize="9" fontWeight="900" letterSpacing="2" fill="#93c5fd">FLUTTER · DART</text></g>
+ else if(chapter===1) body=<g><rect width="480" height="272" fill="#171006"/>
+  <g opacity=".38">{board(-40,-30,34)}</g>
+  <g transform={`translate(${196+44*ease(t/42)} 34) rotate(2)`}>
+   <rect width="212" height="206" fill="#fffaf0"/>
+   <text x="20" y="36" fontSize="9" fontWeight="950" letterSpacing="2" fill="#b45309">COURSE · ARTICLE</text>
+   <text x="20" y="68" fontSize="22" fontWeight="950" fill="#1c1207">Belajar di sela</text>
+   <text x="20" y="94" fontSize="22" fontWeight="950" fill="#1c1207">bermain</text>
+   {[['♞','Course video'],['♟','Article strategi'],['♜','Puzzle taktik']].map(([g,w],i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}>
+    <text x="22" y={132+i*28} fontSize="17" fill="#7c4a21">{g}</text>
+    <text x="48" y={131+i*28} fontSize="11" fontWeight="850" fill="#1c1207">{w}</text></g>)}
+  </g></g>
+ else if(chapter===2) body=<g><rect width="480" height="272" fill="#f4f1e8"/>
+  {[['01','Event','Turnamen komunitas'],['02','Course','Belajar dari master'],['03','Article','Tips dan strategi'],['04','Shop','Perlengkapan catur']].map(([n,w,sub],i)=><g key={w} opacity={poster?1:ease((t-6-i*9)/12)}>
+   <text x="36" y={62+i*54} fontSize="34" fontWeight="950" fill={i===1?'#059669':'#d8cfb8'}>{n}</text>
+   <text x="112" y={52+i*54} fontSize="21" fontWeight="950" fill="#14231a">{w}</text>
+   <text x="112" y={72+i*54} fontSize="11" fill="#6b7280">{sub}</text>
+   <path d={`M36 ${82+i*54}H444`} stroke="#ddd5c0"/></g>)}
  </g>
- const web=()=>{
-  if(chapter===0) return <g><rect x="-164" y="-86" width="328" height="198" fill="#000a26"/>
-   <g transform={`translate(${-150+30*ease(t/50)} -80) scale(${1.06-.06*ease(t/50)})`}>{board(0,0,23)}</g>
-   <rect x="52" y="-86" width="112" height="198" fill="#000a26" opacity=".88"/>
-   <text x="66" y="-44" fontSize="30" fill="#ffffff">♞</text>
-   <text x="66" y="-8" fontSize="17" fontWeight="950" fill="#ffffff">Sentient</text>
-   <text x="66" y="12" fontSize="17" fontWeight="950" fill="#93c5fd">Chess</text>
-   <text x="66" y="34" fontSize="7.5" fill="#d6e5f2">Komunitas catur,</text>
-   <text x="66" y="46" fontSize="7.5" fill="#d6e5f2">bukan sekadar papan.</text>
-   <text x="66" y="78" fontSize="7" fontWeight="900" letterSpacing="1.5" fill="#93c5fd">FLUTTER · DART</text></g>
-  if(chapter===1) return <g><rect x="-164" y="-86" width="328" height="198" fill="#171006"/>
-   <g opacity=".5" transform="translate(-164 -86) scale(.92)">{board(0,0,21)}</g>
-   <g transform={`translate(${30+40*ease(t/40)} -64)`}>
-    <rect x="0" y="0" width="150" height="168" rx="14" fill="#fffaf0"/>
-    <text x="14" y="26" fontSize="7" fontWeight="950" letterSpacing="2" fill="#b45309">COURSE · ARTICLE</text>
-    <text x="14" y="48" fontSize="15" fontWeight="950" fill="#1c1207">Belajar di sela</text>
-    <text x="14" y="66" fontSize="15" fontWeight="950" fill="#1c1207">bermain</text>
-    {[['♞','Course video'],['♟','Article strategi'],['♜','Puzzle taktik']].map(([g,w],i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}>
-     <text x="16" y={96+i*26} fontSize="15" fill="#7c4a21">{g}</text>
-     <text x="38" y={95+i*26} fontSize="9" fontWeight="850" fill="#1c1207">{w}</text></g>)}
-   </g></g>
-  if(chapter===2) return <g><rect x="-164" y="-86" width="328" height="198" fill="#f4f1e8"/>
-   {[['01','Event','Turnamen komunitas'],['02','Course','Belajar dari master'],['03','Article','Tips dan strategi'],['04','Shop','Perlengkapan catur']].map(([n,w,sub],i)=><g key={w} opacity={poster?1:ease((t-6-i*9)/12)}>
-    <text x="-148" y={-38+i*42} fontSize="26" fontWeight="950" fill={i===1?'#059669':'#d6cdb8'}>{n}</text>
-    <text x="-92" y={-44+i*42} fontSize="15" fontWeight="950" fill="#14231a">{w}</text>
-    <text x="-92" y={-28+i*42} fontSize="8" fill="#6b7280">{sub}</text>
-    <path d={`M-148 ${-20+i*42}H148`} stroke="#ddd5c0"/></g>)}
-  </g>
-  return <g><rect x="-164" y="-86" width="328" height="198" fill="#12082e"/>
-   <rect x="-148" y="-70" width="150" height="150" rx="16" fill="#1d4ed8"/>
-   <text x="-73" y="6" textAnchor="middle" fontSize="64" fill="#ffffff">♞</text>
-   <text x="-73" y="36" textAnchor="middle" fontSize="10" fontWeight="950" fill="#ffffff">Sentient Player</text>
-   <text x="-73" y="52" textAnchor="middle" fontSize="7.5" fill="#bfdbfe">Firebase Auth · Firestore</text>
-   {[['Google Sign-In','Masuk sekali ketuk'],['Foto profil','Image picker'],['Subscription','Liked items tersimpan']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
-    <rect x="16" y={-70+i*52} width="132" height="42" rx="12" fill="#ffffff" opacity=".08" stroke="#ffffff" strokeOpacity=".22"/>
-    <text x="30" y={-46+i*52} fontSize="10" fontWeight="950" fill="#ffffff">{w}</text>
-    <text x="30" y={-32+i*52} fontSize="7.5" fill="#c4b5fd">{sub}</text></g>)}
-  </g>
- }
- return stage({f,poster,chapter,t,cuts,total:sentientFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/Sentient-Apps-New',children:<g><rect x="-164" y="-86" width="328" height="198" fill={sc.bg}/>{web()}</g>,closing:{mark:'♞',name:'Sentient Chess',tag:'Flutter chess, built for community',cta:'View repository ↗'}})
+ else if(chapter===3) body=<g><rect width="480" height="272" fill="#12082e"/>
+  <text x="36" y="150" fontSize="128" fill="#1d4ed8">♞</text>
+  <text x="36" y="196" fontSize="20" fontWeight="950" fill="#ffffff">Sentient Player</text>
+  <text x="36" y="220" fontSize="11" fill="#a5b4fc">Firebase Auth · Firestore</text>
+  {[['Google Sign-In','Masuk sekali ketuk'],['Foto profil','Image picker'],['Subscription','Liked items tersimpan']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+   <text x="252" y={76+i*62} fontSize="16" fontWeight="950" fill="#ffffff">{w}</text>
+   <text x="252" y={98+i*62} fontSize="11" fill="#c4b5fd">{sub}</text>
+   <path d={`M252 ${112+i*62}H444`} stroke="#ffffff" strokeOpacity=".18"/></g>)}
+ </g>
+ else body=<rect width="480" height="272" fill="#000a26"/>
+ return frameSvg(bgs[chapter],body,capBand({f,poster,chapter,t,cuts,total:sentientFrames,title,detail,bg:bgs[chapter],accent:'#93c5fd',closing:{mark:'♞',name:'Sentient Chess',tag:'Flutter chess, built for community',cta:'View repository ↗'}}))
 }
 
 function pasaPrint(frame){
  const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
  const [title,detail]=stories['07'].steps[chapter]
- const scenes=[{bg:'#162938',glow:'#59a5d6',accent:'#7cc4ea',word:'PASA1'},{bg:'#0b2e2a',glow:'#0d9488',accent:'#2dd4bf',word:'PASA2'},{bg:'#2a1602',glow:'#d97706',accent:'#fbbf24',word:'PASA3'},{bg:'#1e1b4b',glow:'#6366f1',accent:'#a5b4fc',word:'PASA4'},{bg:'#162938',glow:'#59a5d6',accent:'#7cc4ea',word:'PASAEND'}]
- const sc=scenes[chapter]
- const nav=<g><rect x="-164" y="-86" width="328" height="26" fill="#162938"/>
-  <rect x="-152" y="-80" width="15" height="15" rx="4" fill="#59a5d6"/><text x="-144" y="-68" textAnchor="middle" fontSize="9" fontWeight="950" fill="#ffffff">P</text>
-  <text x="-132" y="-68" fontSize="9" fontWeight="950" letterSpacing="1.5" fill="#ffffff">PASA</text>
-  {['Beranda','Lowongan','Perusahaan','Tentang'].map((w,i)=><text key={w} x={-38+i*52} y="-68" fontSize="7.5" fontWeight={i===chapter%4?'950':'650'} fill={i===chapter%4?'#7cc4ea':'#ffffff'} opacity={i===chapter%4?1:.75}>{w}</text>)}
+ const bgs=['#162938','#ffffff','#162938','#eef6fc','#162938']
+ const mast=(active)=><g>
+  <text x="28" y="52" fontSize="34" fontWeight="950" letterSpacing="2" fill={chapter===1||chapter===3?'#162938':'#ffffff'}>PASA</text>
+  <text x="452" y="52" textAnchor="end" fontSize="9" fontWeight="900" letterSpacing="2" fill="#59a5d6">PLATFORM SKILL DAN JASA</text>
+  <path d="M28 66H452" stroke="#59a5d6" strokeWidth="3"/>
+  {['Beranda','Lowongan','Layanan','Tentang'].map((w,i)=><text key={w} x={28+i*108} y="90" fontSize="11" fontWeight={i===active?'950':'650'} fill={i===active?'#59a5d6':(chapter===1||chapter===3?'#64748b':'#9db8c9')}>{`0${i+1} ${w}`}</text>)}
  </g>
- const head=(e,h,sub)=><g><text x="-148" y="-38" fontSize="8" fontWeight="950" letterSpacing="2" fill="#2f7fb3">{e}</text>
-  <text x="-148" y="-14" fontSize="21" fontWeight="950" letterSpacing="-.6" fill="#162938">{h}</text>
-  <text x="-148" y="2" fontSize="8.5" fill="#64748b">{sub}</text></g>
- const index=(active)=><g><rect x="-164" y="-86" width="104" height="198" fill="#162938"/>
-  <text x="-148" y="-58" fontSize="20" fontWeight="950" fill="#ffffff">PASA</text>
-  {['Beranda','Lowongan','Layanan','Tentang'].map((w,i)=><g key={w}>
-   <text x="-148" y={-18+i*34} fontSize="9" fontWeight="950" fill={i===active?'#7cc4ea':'#5b7a90'}>0{i+1}</text>
-   <text x="-124" y={-18+i*34} fontSize="10" fontWeight={i===active?'950':'650'} fill={i===active?'#ffffff':'#9db8c9'}>{w}</text>
-   {i===active && <rect x="-148" y={-10+i*34} width="72" height="3" fill="#59a5d6"/>}</g>)}
+ let body
+ if(chapter===0) body=<g><rect width="480" height="272" fill="#162938"/>{mast(0)}
+  <text x="28" y="158" fontSize="46" fontWeight="950" letterSpacing="-1.4" fill="#ffffff">Skill ketemu</text>
+  <text x="28" y="206" fontSize="46" fontWeight="950" letterSpacing="-1.4" fill="#59a5d6">kebutuhan.</text>
+  <text x="28" y="238" fontSize="12" fill="#cbd5e1">Fitur gratis untuk pengguna baru.</text>
+  <text x="300" y="252" fontSize="13" fontWeight="950" fill="#ffffff">DAFTAR →</text>
+  <text x="392" y="252" fontSize="13" fontWeight="950" fill="#7cc4ea">MASUK</text></g>
+ else if(chapter===1) body=<g><rect width="480" height="272" fill="#ffffff"/>{mast(1)}
+  {[['PixelCraft Studios','Game Programmer','Rp 10–15 jt'],['ByteBridge Solutions','Cloud Engineer','Rp 12–18 jt'],['TrendLoom Inc','Web Developer','Rp 10–15 jt']].map(([w,role,pay],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+   <text x="28" y={136+i*48} fontSize="17" fontWeight="950" fill="#162938">{w}</text>
+   <text x="28" y={156+i*48} fontSize="11" fill="#64748b">{role}</text>
+   <text x="452" y={136+i*48} textAnchor="end" fontSize="16" fontWeight="950" fill="#047857">{pay}</text>
+   <path d={`M28 ${166+i*48}H452`} stroke="#e2e8f0"/></g>)}
  </g>
- const web=()=>{
-  if(chapter===0) return <g>{index(0)}<rect x="-60" y="-86" width="224" height="198" fill="#eef6fc"/>
-   <text x="-40" y="-48" fontSize="7.5" fontWeight="950" letterSpacing="2" fill="#2f7fb3">PLATFORM SKILL DAN JASA</text>
-   <text x="-40" y="-8" fontSize="30" fontWeight="950" letterSpacing="-1" fill="#162938">Skill ketemu</text>
-   <text x="-40" y="26" fontSize="30" fontWeight="950" letterSpacing="-1" fill="#59a5d6">kebutuhan.</text>
-   <text x="-40" y="50" fontSize="8.5" fill="#475569">Fitur gratis untuk pengguna baru.</text>
-   <rect x="-40" y="66" width="70" height="24" fill="#162938"/><text x="-5" y="82" textAnchor="middle" fontSize="8.5" fontWeight="950" fill="#ffffff">DAFTAR</text>
-   <text x="44" y="82" fontSize="8.5" fontWeight="950" fill="#162938">MASUK →</text>
-   <text x="128" y="96" textAnchor="middle" fontSize="86" fontWeight="950" fill="#bee2f9">P</text></g>
-  if(chapter===1) return <g>{index(1)}<rect x="-60" y="-86" width="224" height="198" fill="#ffffff"/>
-   <text x="-40" y="-54" fontSize="16" fontWeight="950" fill="#162938">Kerja yang jelas gajinya</text>
-   {[['PixelCraft Studios','Game Programmer','Rp 10–15 jt'],['ByteBridge Solutions','Cloud Engineer','Rp 12–18 jt'],['TrendLoom Inc','Web Developer','Rp 10–15 jt']].map(([w,role,pay],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
-    <path d={`M-40 ${-34+i*44}H148`} stroke="#e2e8f0"/>
-    <text x="-40" y={-14+i*44} fontSize="10" fontWeight="950" fill="#162938">{w}</text>
-    <text x="-40" y={0+i*44} fontSize="8" fill="#64748b">{role}</text>
-    <text x="148" y={-14+i*44} textAnchor="end" fontSize="10" fontWeight="950" fill="#047857">{pay}</text></g>)}
-  </g>
-  if(chapter===2) return <g>{index(2)}<rect x="-60" y="-86" width="224" height="198" fill="#162938"/>
-   {[['Platform','Inovatif'],['Fitur Skill','Gratis'],['Jasa','Profesional']].map(([a,b],i)=><g key={a} opacity={poster?1:ease((t-8-i*10)/12)}>
-    <text x={-40+i*8} y={-30+i*52} fontSize="24" fontWeight="950" fill={i===1?'#59a5d6':'#ffffff'}>{a}</text>
-    <text x={-40+i*8} y={-6+i*52} fontSize="24" fontWeight="950" fill={i===1?'#ffffff':'#7cc4ea'}>{b}</text></g>)}
-  </g>
-  return <g>{index(3)}<rect x="-60" y="-86" width="224" height="198" fill="#eef6fc"/>
-   <text x="-40" y="-48" fontSize="20" fontWeight="950" fill="#162938">Masuk, lalu mulai</text>
-   <rect x="-40" y="-30" width="188" height="30" fill="#ffffff" stroke="#bee2f9"/><text x="-26" y="-11" fontSize="9" fill="#64748b">Email</text>
-   <rect x="-40" y="10" width="188" height="30" fill="#ffffff" stroke="#bee2f9"/><text x="-26" y="29" fontSize="9" fill="#64748b">Password</text>
-   <rect x="-40" y="52" width="188" height="32" fill="#59a5d6"/><text x="54" y="73" textAnchor="middle" fontSize="10" fontWeight="950" fill="#ffffff">Login</text>
-   <text x="-40" y="102" fontSize="8" fill="#475569">Belum punya akun? Register · Lihat Perusahaan</text></g>
- }
- return stage({f,poster,chapter,t,cuts,total:pasaFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/PASA',children:web(),closing:{mark:'P',name:'PASA',tag:'Skill dan jasa, satu platform',cta:'View repository ↗'}})
+ else if(chapter===2) body=<g><rect width="480" height="272" fill="#162938"/>{mast(2)}
+  {[['Platform','Inovatif',28],['Fitur Skill','Gratis',92],['Jasa','Profesional',156]].map(([a,b,x],i)=><g key={a} opacity={poster?1:ease((t-8-i*10)/12)}>
+   <text x={x} y={150+i*44} fontSize="34" fontWeight="950" fill={i===1?'#59a5d6':'#ffffff'}>{a} <tspan fill={i===1?'#ffffff':'#7cc4ea'}>{b}</tspan></text></g>)}
+ </g>
+ else if(chapter===3) body=<g><rect width="480" height="272" fill="#eef6fc"/>{mast(3)}
+  <text x="28" y="146" fontSize="28" fontWeight="950" fill="#162938">Masuk, lalu mulai</text>
+  <path d="M28 176H300" stroke="#b9d6ea" strokeWidth="2"/><text x="28" y="168" fontSize="12" fill="#64748b">Email</text>
+  <path d="M28 216H300" stroke="#b9d6ea" strokeWidth="2"/><text x="28" y="208" fontSize="12" fill="#64748b">Password</text>
+  <rect x="330" y="140" width="122" height="44" fill="#59a5d6"/><text x="391" y="168" textAnchor="middle" fontSize="14" fontWeight="950" fill="#ffffff">Login</text>
+  <text x="330" y="214" fontSize="11" fill="#475569">Register · Perusahaan</text></g>
+ else body=<rect width="480" height="272" fill="#162938"/>
+ return frameSvg(bgs[chapter],body,capBand({f,poster,chapter,t,cuts,total:pasaFrames,title,detail,bg:bgs[chapter],accent:'#59a5d6',closing:{mark:'P',name:'PASA',tag:'Skill dan jasa, satu platform',cta:'View repository ↗'}}))
 }
-
 
 function sintaPrint(frame){
  const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
  const [title,detail]=stories['08'].steps[chapter]
- const scenes=[{bg:'#0b1026',glow:'#4f46e5',accent:'#818cf8',word:'SINTA1'},{bg:'#04202b',glow:'#06b6d4',accent:'#22d3ee',word:'SINTA2'},{bg:'#2a1602',glow:'#d97706',accent:'#fbbf24',word:'SINTA3'},{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'SINTA4'},{bg:'#0b1026',glow:'#4f46e5',accent:'#818cf8',word:'SINTAEND'}]
- const sc=scenes[chapter]
+ const bgs=['#0b1026','#ffffff','#fffaf0','#06251d','#0b1026']
  const rows=[['Jurnal A','S2','editor@…','APC ✓'],['Jurnal B','S3','redaksi@…','APC ✓'],['Jurnal C','S2','contact@…','—'],['Jurnal D','S4','admin@…','APC ✓']]
- const web=()=>{
-  if(chapter===0) return <g><rect x="-164" y="-86" width="328" height="198" fill="#0f1633"/>
-   <text x="-148" y="-52" fontSize="8" fontWeight="950" letterSpacing="2" fill="#818cf8">STREAMLIT · PYTHON</text>
-   <text x="-148" y="-20" fontSize="25" fontWeight="950" fill="#ffffff">SINTA journals,</text>
-   <text x="-148" y="8" fontSize="25" fontWeight="950" fill="#22d3ee">harvested.</text>
-   <text x="-148" y="32" fontSize="8.5" fill="#c7d2fe">Kontak editor dan biaya APC, terkumpul otomatis.</text>
-   <g transform={`translate(0 ${-30+60*ease(t/52)})`}><rect x="-148" y="44" width="296" height="26" fill="#4f46e5" opacity=".35"/><rect x="-148" y="44" width="296" height="2" fill="#22d3ee"/></g>
-   {[['Scrape','BeautifulSoup'],['Clean','Pandas'],['Mail','SMTP Gmail']].map(([w,sub],i)=><g key={w}><text x={-148+i*104} y="96" fontSize="11" fontWeight="950" fill="#ffffff">{w}</text><text x={-148+i*104} y="108" fontSize="7" fill="#a5b4fc">{sub}</text></g>)}
-  </g>
-  if(chapter===1) return <g><rect x="-164" y="-86" width="328" height="198" fill="#ffffff"/>
-   <rect x="-164" y="-86" width="328" height="30" fill="#0f1633"/>
-   {['JURNAL','AKREDITASI','KONTAK','APC'].map((w,i)=><text key={w} x={-148+i*82} y="-66" fontSize="8" fontWeight="950" letterSpacing="1" fill="#a5b4fc">{w}</text>)}
-   {rows.map((r,i)=><g key={r[0]} opacity={poster?1:ease((t-6-i*9)/12)}>
-    <rect x="-164" y={-48+i*38} width="328" height="38" fill={i%2?'#f5f7ff':'#ffffff'}/>
-    {r.map((c,j)=><text key={j} x={-148+j*82} y={-24+i*38} fontSize="10" fontWeight={j===0?'950':'700'} fill={j===3?'#047857':'#1e293b'}>{c}</text>)}</g>)}
-   <rect x="-164" y={-48+38*Math.min(3,Math.floor(t/16))} width="4" height="38" fill="#06b6d4"/>
-  </g>
-  if(chapter===2) return <g><rect x="-164" y="-86" width="328" height="198" fill="#fffaf0"/>
-   <text x="-148" y="-52" fontSize="8" fontWeight="950" letterSpacing="2" fill="#b45309">MAILER · SMTP GMAIL</text>
-   <text x="-148" y="-22" fontSize="22" fontWeight="950" fill="#1c1207">Dari tabel ke inbox editor</text>
-   {[0,1,2].map(i=><g key={i} opacity={poster?1:ease((t-8-i*12)/14)} transform={`translate(${-120+i*96+18*ease(t/50)} ${6-i*8}) rotate(${-4+i*4})`}>
-    <rect x="0" y="0" width="118" height="76" rx="8" fill="#ffffff" stroke="#ead9bd"/>
-    <path d="M0 8L59 44L118 8" fill="none" stroke="#d97706" strokeWidth="3"/>
-    <text x="12" y="66" fontSize="7.5" fontWeight="900" fill="#92400e">editor@jurnal…</text></g>)}
-  </g>
-  return <g><rect x="-164" y="-86" width="328" height="198" fill="#06251d"/>
-   <text x="-148" y="-40" fontSize="34" fontWeight="950" fill="#ffffff">Cari jurnal</text>
-   <text x="-148" y="-2" fontSize="34" fontWeight="950" fill="#34d399">tanpa scroll</text>
-   <text x="-148" y="36" fontSize="34" fontWeight="950" fill="#ffffff">manual.</text>
-   <text x="-148" y="66" fontSize="9" fill="#a7f3d0">Streamlit · Requests · BeautifulSoup · Pandas · lxml</text>
-   <text x="118" y="92" textAnchor="middle" fontSize="52" fontWeight="950" fill="#064e3b">S</text></g>
- }
- return stage({f,poster,chapter,t,cuts,total:sintaFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/Sinta-Journal-Scrapper',children:web(),closing:{mark:'S',name:'SINTA Scrapper',tag:'Find journals. Contact editors.',cta:'View repository ↗'}})
+ let body
+ if(chapter===0) body=<g><rect width="480" height="272" fill="#0b1026"/>
+  <text x="28" y="52" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#818cf8">STREAMLIT · PYTHON · $ streamlit run app.py</text>
+  <text x="28" y="112" fontSize="44" fontWeight="950" fill="#ffffff">SINTA journals,</text>
+  <text x="28" y="160" fontSize="44" fontWeight="950" fill="#22d3ee">harvested.</text>
+  <text x="28" y="196" fontSize="13" fill="#c7d2fe">Kontak editor dan biaya APC, terkumpul otomatis.</text>
+  <g transform={`translate(0 ${-26+52*ease(t/52)})`}><rect x="28" y="216" width="424" height="30" fill="#4f46e5" opacity=".32"/><rect x="28" y="216" width="424" height="2" fill="#22d3ee"/></g>
+  {[['Scrape','BeautifulSoup'],['Clean','Pandas'],['Mail','SMTP Gmail']].map(([w,sub],i)=><g key={w}><text x={28+i*150} y="262" fontSize="14" fontWeight="950" fill="#ffffff">{w}</text><text x={92+i*150} y="262" fontSize="10" fill="#a5b4fc">{sub}</text></g>)}
+ </g>
+ else if(chapter===1) body=<g><rect width="480" height="272" fill="#ffffff"/>
+  <rect width="480" height="44" fill="#0f1633"/>
+  {['JURNAL','AKREDITASI','KONTAK','APC'].map((w,i)=><text key={w} x={28+i*118} y="28" fontSize="10" fontWeight="950" letterSpacing="1.4" fill="#a5b4fc">{w}</text>)}
+  {rows.map((r,i)=><g key={r[0]} opacity={poster?1:ease((t-6-i*9)/12)}>
+   <rect y={44+i*56} width="480" height="56" fill={i%2?'#f5f7ff':'#ffffff'}/>
+   {r.map((c,j)=><text key={j} x={28+j*118} y={80+i*56} fontSize="15" fontWeight={j===0?'950':'700'} fill={j===3?'#047857':'#1e293b'}>{c}</text>)}</g>)}
+  <rect y={44+56*Math.min(3,Math.floor(t/16))} width="6" height="56" fill="#06b6d4"/>
+ </g>
+ else if(chapter===2) body=<g><rect width="480" height="272" fill="#fffaf0"/>
+  <text x="28" y="52" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#b45309">MAILER · SMTP GMAIL</text>
+  <text x="28" y="92" fontSize="30" fontWeight="950" fill="#1c1207">Dari tabel ke inbox editor</text>
+  {[0,1,2].map(i=><g key={i} opacity={poster?1:ease((t-8-i*12)/14)} transform={`translate(${36+i*142+16*ease(t/50)} ${126-i*10}) rotate(${-4+i*4})`}>
+   <rect width="150" height="96" fill="#ffffff" stroke="#ead9bd"/>
+   <path d="M0 10L75 56L150 10" fill="none" stroke="#d97706" strokeWidth="3"/>
+   <text x="14" y="84" fontSize="10" fontWeight="900" fill="#92400e">editor@jurnal…</text></g>)}
+ </g>
+ else if(chapter===3) body=<g><rect width="480" height="272" fill="#06251d"/>
+  <text x="28" y="84" fontSize="48" fontWeight="950" fill="#ffffff">Cari jurnal</text>
+  <text x="28" y="138" fontSize="48" fontWeight="950" fill="#34d399">tanpa scroll</text>
+  <text x="28" y="192" fontSize="48" fontWeight="950" fill="#ffffff">manual.</text>
+  <text x="28" y="234" fontSize="12" fill="#a7f3d0">Streamlit · Requests · BeautifulSoup · Pandas · lxml</text></g>
+ else body=<rect width="480" height="272" fill="#0b1026"/>
+ return frameSvg(bgs[chapter],body,capBand({f,poster,chapter,t,cuts,total:sintaFrames,title,detail,bg:bgs[chapter],accent:'#22d3ee',closing:{mark:'S',name:'SINTA Scrapper',tag:'Find journals. Contact editors.',cta:'View repository ↗'}}))
 }
 
 function metaPrint(frame){
  const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
  const [title,detail]=stories['09'].steps[chapter]
- const scenes=[{bg:'#1a0b2e',glow:'#7c3aed',accent:'#c4b5fd',word:'META1'},{bg:'#2b0a1e',glow:'#db2777',accent:'#f9a8d4',word:'META2'},{bg:'#04202b',glow:'#0891b2',accent:'#22d3ee',word:'META3'},{bg:'#1a1207',glow:'#d97706',accent:'#fbbf24',word:'META4'},{bg:'#1a0b2e',glow:'#7c3aed',accent:'#c4b5fd',word:'METAEND'}]
- const sc=scenes[chapter]
- const photoGrid=<g>{['#f59e0b','#06b6d4','#ec4899','#22c55e','#6366f1','#f97316'].map((c,i)=><g key={c}>
-   <rect x={-164+(i%3)*110} y={-86+Math.floor(i/3)*99} width="110" height="99" fill={c}/>
-   <circle cx={-128+(i%3)*110} cy={-52+Math.floor(i/3)*99} r="17" fill="#ffffff" opacity=".55"/>
-   <path d={`M${-164+(i%3)*110} ${13+Math.floor(i/3)*99}L${-118+(i%3)*110} ${-34+Math.floor(i/3)*99}L${-54+(i%3)*110} ${13+Math.floor(i/3)*99}Z`} fill="#000000" opacity=".22"/></g>)}</g>
- const popup=(x,y)=><g transform={`translate(${x} ${y})`}>
-   <rect x="0" y="0" width="168" height="150" rx="14" fill="#ffffff"/>
-   <rect x="0" y="0" width="168" height="34" rx="14" fill="#17102b"/>
-   <text x="14" y="22" fontSize="10" fontWeight="950" fill="#ffffff">Metadata Generator</text>
-   <text x="14" y="54" fontSize="7" fontWeight="950" letterSpacing="1.5" fill="#7c3aed">TITLE</text>
-   <rect x="14" y="60" width="140" height="9" rx="4.5" fill="#e9e4ff"/><rect x="14" y="60" width={140*ease(t/44)} height="9" rx="4.5" fill="#7c3aed"/>
-   <text x="14" y="88" fontSize="7" fontWeight="950" letterSpacing="1.5" fill="#7c3aed">KEYWORDS</text>
-   {['sunset','mountain','travel','nature'].map((w,i)=><g key={w} opacity={poster?1:ease((t-14-i*8)/10)}>
-    <rect x={14+(i%2)*72} y={96+Math.floor(i/2)*24} width="64" height="18" rx="9" fill="#f3efff"/>
-    <text x={46+(i%2)*72} y={108+Math.floor(i/2)*24} textAnchor="middle" fontSize="8" fontWeight="850" fill="#4c1d95">{w}</text></g>)}
-  </g>
- const web=()=>{
-  if(chapter===0) return <g>{photoGrid}<rect x="-164" y="52" width="328" height="60" fill="#17102b" opacity=".92"/>
-   <text x="-148" y="82" fontSize="19" fontWeight="950" fill="#ffffff">Metadata, generated.</text>
-   <text x="-148" y="100" fontSize="8.5" fill="#c4b5fd">Shutterstock · Adobe Stock · dan lainnya</text></g>
-  if(chapter===1) return <g>{photoGrid}<rect x="-164" y="-86" width="328" height="198" fill="#17102b" opacity=".45"/>{popup(-84,-76)}</g>
-  if(chapter===2) return <g><rect x="-164" y="-86" width="328" height="198" fill="#04202b"/>
-   <text x="-148" y="-46" fontSize="22" fontWeight="950" fill="#ffffff">Tags yang menjual aset</text>
-   {['golden hour','alpine lake','wanderlust','landscape','serene','adventure','reflection','dusk'].map((w,i)=><g key={w} opacity={poster?1:ease((t-6-i*7)/10)}>
-    <rect x={-148+(i%4)*76} y={-24+Math.floor(i/4)*44} width="68" height="30" rx="15" fill={i%3?'#0e3a4a':'#22d3ee'}/>
-    <text x={-114+(i%4)*76} y={-5+Math.floor(i/4)*44} textAnchor="middle" fontSize="8" fontWeight="900" fill={i%3?'#a5f3fc':'#083344'}>{w}</text></g>)}
-   <text x="-148" y="92" fontSize="9" fill="#a5f3fc">Title, description, keywords — siap upload.</text></g>
-  return <g><rect x="-164" y="-86" width="328" height="198" fill="#171006"/>
-   {[['popup','UI ekstensi'],['content','Isi form otomatis'],['background','Proses di belakang']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
-    <text x="-148" y={-34+i*48} fontSize="20" fontWeight="950" fill={i===1?'#fbbf24':'#ffffff'}>{w}.js</text>
-    <text x="20" y={-34+i*48} fontSize="9" fill="#d6cdb8">{sub}</text>
-    <path d={`M-148 ${-18+i*48}H148`} stroke="#3a2c14"/></g>)}
-   <text x="-148" y="102" fontSize="8" fontWeight="900" letterSpacing="1.5" fill="#fbbf24">CHROME EXTENSION · JAVASCRIPT</text></g>
- }
- return stage({f,poster,chapter,t,cuts,total:metaFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/metadata_extension',children:web(),closing:{mark:'M',name:'Metadata Extension',tag:'Upload more. Type less.',cta:'View repository ↗'}})
+ const bgs=['#17102b','#17102b','#04202b','#171006','#17102b']
+ const strip=<g>{['#f59e0b','#06b6d4','#ec4899','#22c55e'].map((c,i)=><g key={c} transform={`translate(${i*122-6} 0) rotate(${i%2?1.5:-1.5} 60 110)`}>
+   <rect width="122" height="220" fill={c}/>
+   <circle cx="42" cy="66" r="24" fill="#ffffff" opacity=".55"/>
+   <path d="M0 220L52 120L122 220Z" fill="#000000" opacity=".22"/></g>)}</g>
+ let body
+ if(chapter===0) body=<g><rect width="480" height="272" fill="#17102b"/>{strip}
+  <rect y="196" width="480" height="76" fill="#17102b"/>
+  <text x="28" y="232" fontSize="28" fontWeight="950" fill="#ffffff">Metadata, generated.</text>
+  <text x="28" y="256" fontSize="12" fill="#c4b5fd">Shutterstock · Adobe Stock · dan lainnya</text></g>
+ else if(chapter===1) body=<g><rect width="480" height="272" fill="#17102b"/>{strip}
+  <rect width="480" height="272" fill="#17102b" opacity=".42"/>
+  <g transform={`translate(${128+24*ease(t/42)} 22) rotate(-2)`}>
+   <rect width="224" height="228" fill="#ffffff"/>
+   <rect width="224" height="46" fill="#17102b"/>
+   <text x="18" y="30" fontSize="14" fontWeight="950" fill="#ffffff">Metadata Generator</text>
+   <text x="18" y="76" fontSize="9" fontWeight="950" letterSpacing="2" fill="#7c3aed">TITLE</text>
+   <rect x="18" y="84" width="188" height="11" fill="#e9e4ff"/><rect x="18" y="84" width={188*ease(t/44)} height="11" fill="#7c3aed"/>
+   <text x="18" y="122" fontSize="9" fontWeight="950" letterSpacing="2" fill="#7c3aed">KEYWORDS</text>
+   <text x="18" y="150" fontSize="13" fontWeight="850" fill="#4c1d95">sunset · mountain</text>
+   <text x="18" y="176" fontSize="13" fontWeight="850" fill="#4c1d95">travel · nature</text>
+   <text x="18" y="210" fontSize="11" fontWeight="950" fill="#17102b">Siap upload →</text>
+  </g></g>
+ else if(chapter===2) body=<g><rect width="480" height="272" fill="#04202b"/>
+  <text x="28" y="64" fontSize="30" fontWeight="950" fill="#ffffff">Tags yang menjual aset</text>
+  {['golden hour','alpine lake','wanderlust','landscape','serene','adventure','reflection','dusk'].map((w,i)=><text key={w} x={28+(i%3)*150} y={122+Math.floor(i/3)*52} fontSize={i%3?19:23} fontWeight="950" fill={i%3?'#a5f3fc':'#22d3ee'} opacity={poster?1:ease((t-6-i*7)/10)}>{w}</text>)}
+  <text x="28" y="256" fontSize="12" fill="#a5f3fc">Title, description, keywords — siap upload.</text></g>
+ else if(chapter===3) body=<g><rect width="480" height="272" fill="#171006"/>
+  {[['popup.js','UI ekstensi'],['content.js','Isi form otomatis'],['background.js','Proses di belakang']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+   <text x="28" y={76+i*66} fontSize="30" fontWeight="950" fill={i===1?'#fbbf24':'#ffffff'}>{w}</text>
+   <text x="300" y={76+i*66} fontSize="13" fill="#d6cdb8">{sub}</text>
+   <path d={`M28 ${94+i*66}H452`} stroke="#3a2c14"/></g>)}
+  <text x="28" y="262" fontSize="10" fontWeight="900" letterSpacing="2" fill="#fbbf24">CHROME EXTENSION · JAVASCRIPT</text></g>
+ else body=<rect width="480" height="272" fill="#17102b"/>
+ return frameSvg(bgs[chapter],body,capBand({f,poster,chapter,t,cuts,total:metaFrames,title,detail,bg:bgs[chapter],accent:'#c4b5fd',closing:{mark:'M',name:'Metadata Extension',tag:'Upload more. Type less.',cta:'View repository ↗'}}))
 }
 
 function constrPrint(frame){
  const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
  const [title,detail]=stories['10'].steps[chapter]
- const scenes=[{bg:'#0b1220',glow:'#f59e0b',accent:'#fbbf24',word:'CONSTR1'},{bg:'#0a1f2e',glow:'#0284c7',accent:'#38bdf8',word:'CONSTR2'},{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'CONSTR3'},{bg:'#1e1b4b',glow:'#6366f1',accent:'#a5b4fc',word:'CONSTR4'},{bg:'#0b1220',glow:'#f59e0b',accent:'#fbbf24',word:'CONSTREND'}]
- const sc=scenes[chapter]
- const blueprint=<g>{Array.from({length:9},(_,i)=><path key={'v'+i} d={`M${-164+i*41} -86V112`} stroke="#1e293b"/>)}
-  {Array.from({length:6},(_,i)=><path key={'h'+i} d={`M-164 ${-86+i*40}H164`} stroke="#1e293b"/>)}</g>
- const web=()=>{
-  if(chapter===0) return <g><rect x="-164" y="-86" width="328" height="198" fill="#0b1220"/>{blueprint}
-   <rect x="-148" y="-66" width="34" height="34" rx="8" fill="#f59e0b"/><text x="-131" y="-42" textAnchor="middle" fontSize="19">⛑</text>
-   <text x="-102" y="-42" fontSize="19" fontWeight="950" fill="#ffffff">ConstrAA<tspan fill="#f59e0b">Reports</tspan></text>
-   <text x="-148" y="2" fontSize="24" fontWeight="950" fill="#ffffff">Manajemen proyek</text>
-   <text x="-148" y="32" fontSize="24" fontWeight="950" fill="#fbbf24">konstruksi sipil</text>
-   <text x="-148" y="58" fontSize="8.5" fill="#94a3b8">Untuk mahasiswa teknik sipil, kontraktor, praktisi lapangan.</text>
-   <path d="M-148 92H148" stroke="#f59e0b" strokeWidth="3" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/50)}/></g>
-  if(chapter===1) return <g><rect x="-164" y="-86" width="328" height="198" fill="#f8fafc"/>
-   <text x="-148" y="-54" fontSize="8" fontWeight="950" letterSpacing="2" fill="#0284c7">LAPORAN HARIAN</text>
-   <text x="-148" y="-28" fontSize="20" fontWeight="950" fill="#0f172a">Catatan lapangan, terstruktur</text>
-   {[['Progres pekerjaan','68%'],['Cuaca','Cerah'],['Kendala','—'],['Material','Tercatat']].map(([w,v],i)=><g key={w} opacity={poster?1:ease((t-8-i*9)/12)}>
-    <path d={`M-148 ${-8+i*30}H148`} stroke="#e2e8f0"/>
-    <text x="-148" y={10+i*30} fontSize="10" fontWeight="850" fill="#334155">{w}</text>
-    <text x="148" y={10+i*30} textAnchor="end" fontSize="10" fontWeight="950" fill="#0284c7">{v}</text></g>)}
-  </g>
-  if(chapter===2) return <g><rect x="-164" y="-86" width="328" height="198" fill="#06251d"/>
-   <text x="-148" y="-54" fontSize="8" fontWeight="950" letterSpacing="2" fill="#34d399">ANALISIS KURVA-S</text>
-   <text x="-148" y="-28" fontSize="20" fontWeight="950" fill="#ffffff">Rencana vs realisasi</text>
-   <path d="M-130 88V-8H140" fill="none" stroke="#ffffff" strokeOpacity=".3"/>
-   <path d="M-130 88C-70 84 -40 30 10 8C50 -10 100 -14 140 -16" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 6"/>
-   <path d="M-130 88C-70 86 -30 44 20 26C66 10 104 2 140 -2" fill="none" stroke="#34d399" strokeWidth="4" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/52)}/>
-   <text x="60" y="-20" fontSize="8" fontWeight="900" fill="#94a3b8">RENCANA</text>
-   <text x="60" y="34" fontSize="8" fontWeight="900" fill="#34d399">REALISASI</text></g>
-  return <g><rect x="-164" y="-86" width="328" height="198" fill="#141033"/>
-   <circle cx="-92" cy="8" r="42" fill="none" stroke="#a5b4fc" strokeWidth="3"/>
-   <path d="M-110 8L-98 22L-72 -12" fill="none" stroke="#34d399" strokeWidth="6" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/36)}/>
-   <text x="-24" y="-16" fontSize="19" fontWeight="950" fill="#ffffff">Email terkonfirmasi</text>
-   <text x="-24" y="6" fontSize="9" fill="#c7d2fe">Redirect page menangani callback,</text>
-   <text x="-24" y="22" fontSize="9" fill="#c7d2fe">confirmed, dan reset password.</text>
-   <text x="-24" y="52" fontSize="8" fontWeight="900" letterSpacing="1.5" fill="#a5b4fc">NEXT.JS · SUPABASE · TAILWIND</text></g>
- }
- return stage({f,poster,chapter,t,cuts,total:constrFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/Redirect-Page-ConstrAAReport',children:web(),closing:{mark:'⛑',name:'ConstrAAReports',tag:'Catat proyek. Pantau deviasi.',cta:'View repository ↗'}})
+ const bgs=['#0b1220','#f8fafc','#06251d','#141033','#0b1220']
+ const blueprint=<g>{Array.from({length:13},(_,i)=><path key={'v'+i} d={`M${i*40} 0V272`} stroke="#1e293b"/>)}
+  {Array.from({length:8},(_,i)=><path key={'h'+i} d={`M0 ${i*40}H480`} stroke="#1e293b"/>)}</g>
+ let body
+ if(chapter===0) body=<g><rect width="480" height="272" fill="#0b1220"/>{blueprint}
+  <text x="28" y="70" fontSize="34">⛑</text>
+  <text x="78" y="68" fontSize="26" fontWeight="950" fill="#ffffff">ConstrAA<tspan fill="#f59e0b">Reports</tspan></text>
+  <text x="28" y="138" fontSize="38" fontWeight="950" fill="#ffffff">Manajemen proyek</text>
+  <text x="28" y="184" fontSize="38" fontWeight="950" fill="#fbbf24">konstruksi sipil</text>
+  <text x="28" y="220" fontSize="12" fill="#94a3b8">Mahasiswa teknik sipil, kontraktor, praktisi lapangan.</text>
+  <path d="M28 248H452" stroke="#f59e0b" strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/50)}/></g>
+ else if(chapter===1) body=<g><rect width="480" height="272" fill="#f8fafc"/>
+  <text x="28" y="52" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#0284c7">LAPORAN HARIAN</text>
+  <text x="28" y="90" fontSize="28" fontWeight="950" fill="#0f172a">Catatan lapangan, terstruktur</text>
+  {[['Progres pekerjaan','68%'],['Cuaca','Cerah'],['Kendala','—'],['Material','Tercatat']].map(([w,v],i)=><g key={w} opacity={poster?1:ease((t-8-i*9)/12)}>
+   <text x="28" y={134+i*36} fontSize="15" fontWeight="850" fill="#334155">{w}</text>
+   <text x="452" y={134+i*36} textAnchor="end" fontSize="15" fontWeight="950" fill="#0284c7">{v}</text>
+   <path d={`M28 ${146+i*36}H452`} stroke="#e2e8f0"/></g>)}
+ </g>
+ else if(chapter===2) body=<g><rect width="480" height="272" fill="#06251d"/>
+  <text x="28" y="52" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#34d399">ANALISIS KURVA-S</text>
+  <text x="28" y="90" fontSize="28" fontWeight="950" fill="#ffffff">Rencana vs realisasi</text>
+  <path d="M56 248V116H440" fill="none" stroke="#ffffff" strokeOpacity=".3"/>
+  <path d="M56 248C150 242 200 168 290 138C350 118 410 112 440 110" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="7 7"/>
+  <path d="M56 248C150 246 210 196 300 168C360 150 410 140 440 136" fill="none" stroke="#34d399" strokeWidth="5" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/52)}/>
+  <text x="330" y="104" fontSize="10" fontWeight="900" fill="#94a3b8">RENCANA</text>
+  <text x="330" y="166" fontSize="10" fontWeight="900" fill="#34d399">REALISASI</text></g>
+ else if(chapter===3) body=<g><rect width="480" height="272" fill="#141033"/>
+  <circle cx="104" cy="136" r="58" fill="none" stroke="#a5b4fc" strokeWidth="4"/>
+  <path d="M78 136L96 156L134 108" fill="none" stroke="#34d399" strokeWidth="8" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/36)}/>
+  <text x="196" y="110" fontSize="27" fontWeight="950" fill="#ffffff">Email terkonfirmasi</text>
+  <text x="196" y="142" fontSize="13" fill="#c7d2fe">Redirect page menangani callback,</text>
+  <text x="196" y="164" fontSize="13" fill="#c7d2fe">confirmed, dan reset password.</text>
+  <text x="196" y="204" fontSize="10" fontWeight="900" letterSpacing="2" fill="#a5b4fc">NEXT.JS · SUPABASE · TAILWIND</text></g>
+ else body=<rect width="480" height="272" fill="#0b1220"/>
+ return frameSvg(bgs[chapter],body,capBand({f,poster,chapter,t,cuts,total:constrFrames,title,detail,bg:bgs[chapter],accent:'#fbbf24',closing:{mark:'⛑',name:'ConstrAAReports',tag:'Catat proyek. Pantau deviasi.',cta:'View repository ↗'}}))
 }
 
 function arcadePrint(frame){
  const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
  const [title,detail]=stories['11'].steps[chapter]
- const scenes=[{bg:'#07182e',glow:'#4285f4',accent:'#7db3ff',word:'ARCADE1'},{bg:'#2a1602',glow:'#f9ab00',accent:'#fbbf24',word:'ARCADE2'},{bg:'#06251d',glow:'#34a853',accent:'#34d399',word:'ARCADE3'},{bg:'#2b0a1e',glow:'#ea4335',accent:'#fca5a5',word:'ARCADE4'},{bg:'#07182e',glow:'#4285f4',accent:'#7db3ff',word:'ARCADEEND'}]
- const sc=scenes[chapter]
- const pathD='M-130 78C-70 78 -80 18 -20 18C40 18 30 -34 92 -34'
- const web=()=>{
-  if(chapter===0) return <g><rect x="-164" y="-86" width="328" height="198" fill="#07182e"/>
-   <text x="-148" y="-48" fontSize="8" fontWeight="950" letterSpacing="2" fill="#7db3ff">GOOGLE CLOUD ARCADE × DICODING</text>
-   <text x="-148" y="-12" fontSize="27" fontWeight="950" fill="#ffffff">Portal belajar</text>
-   <text x="-148" y="20" fontSize="27" fontWeight="950" fill="#f9ab00">Kak Ardli</text>
-   <text x="-148" y="46" fontSize="8.5" fill="#bfdbfe">Taklukkan lab, kumpulkan poin, klaim swag.</text>
-   <path d={pathD} fill="none" stroke="#4285f4" strokeWidth="4" strokeDasharray="2 9" strokeLinecap="round" transform="translate(0 34)"/>
-   {[['#4285f4',-130,112],['#ea4335',-20,52],['#f9ab00',92,0]].map(([c,x,y],i)=><circle key={c} cx={x} cy={y} r={10+4*Math.sin(f/10+i)} fill={c}/>)}
-  </g>
-  if(chapter===1) return <g><rect x="-164" y="-86" width="328" height="198" fill="#fffaf0"/>
-   <text x="-148" y="-54" fontSize="8" fontWeight="950" letterSpacing="2" fill="#b45309">CARA MAIN</text>
-   <text x="-148" y="-26" fontSize="21" fontWeight="950" fill="#1c1207">Dari lab jadi poin</text>
-   {[['Game Badge','~4–6 labs = 1 poin','#4285f4'],['Skill Badge','2 challenge labs = 1 poin','#34a853'],['Milestone','Kejar target berikutnya','#ea4335']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
-    <circle cx="-128" cy={8+i*36} r="13" fill={c}/><text x="-128" y={13+i*36} textAnchor="middle" fontSize="11" fontWeight="950" fill="#ffffff">{i+1}</text>
-    <text x="-102" y={4+i*36} fontSize="12" fontWeight="950" fill="#1c1207">{w}</text>
-    <text x="-102" y={19+i*36} fontSize="8" fill="#78716c">{sub}</text></g>)}
-  </g>
-  if(chapter===2) return <g><rect x="-164" y="-86" width="328" height="198" fill="#06251d"/>
-   <text x="-148" y="-50" fontSize="8" fontWeight="950" letterSpacing="2" fill="#34d399">CEK POIN · STRATEGI</text>
-   <text x="-148" y="-18" fontSize="21" fontWeight="950" fill="#ffffff">Arcade Player</text>
-   <text x="-148" y="4" fontSize="10" fill="#a7f3d0">Level 1 · Trooper</text>
-   <rect x="-148" y="24" width="296" height="16" rx="8" fill="#ffffff" opacity=".14"/>
-   <rect x="-148" y="24" width={296*.68*ease(t/50)} height="16" rx="8" fill="#34a853"/>
-   <text x="-148" y="66" fontSize="9" fill="#d1fae5">Badges terkumpul · estimasi waktu · papan skor</text>
-   <text x="118" y="102" textAnchor="middle" fontSize="30" fontWeight="950" fill="#064e3b">68%</text></g>
-  return <g><rect x="-164" y="-86" width="328" height="198" fill="#2b0a1e"/>
-   {[['Kaos','#4285f4'],['Jaket','#ea4335'],['Tas','#f9ab00'],['Botol','#34a853']].map(([w,c],i)=><g key={w} opacity={poster?1:ease((t-6-i*9)/12)}>
-    <rect x={-148+i*76} y="-58" width="66" height="86" rx="12" fill={c}/>
-    <text x={-115+i*76} y="-6" textAnchor="middle" fontSize="22" fill="#ffffff">★</text>
-    <text x={-115+i*76} y="16" textAnchor="middle" fontSize="9" fontWeight="950" fill="#ffffff">{w}</text></g>)}
-   <text x="-148" y="62" fontSize="17" fontWeight="950" fill="#ffffff">Galeri swag, QnA, komunitas</text>
-   <text x="-148" y="84" fontSize="8.5" fill="#fecdd3">Chatbot interaktif dan panduan GEAR / Skills Google.</text></g>
- }
- return stage({f,poster,chapter,t,cuts,total:arcadeFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'web-arcade-fasil-ardli.vercel.app',children:web(),closing:{mark:'★',name:'Web Arcade Fasil',tag:'Belajar cloud. Klaim swag.',cta:'Visit live website ↗'}})
+ const bgs=['#07182e','#fffaf0','#06251d','#2b0a1e','#07182e']
+ let body
+ if(chapter===0) body=<g><rect width="480" height="272" fill="#07182e"/>
+  <text x="28" y="52" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#7db3ff">GOOGLE CLOUD ARCADE × DICODING</text>
+  <text x="28" y="104" fontSize="40" fontWeight="950" fill="#ffffff">Portal belajar</text>
+  <text x="28" y="150" fontSize="40" fontWeight="950" fill="#f9ab00">Kak Ardli</text>
+  <path d="M28 232C120 232 130 176 220 176C310 176 320 210 420 196" fill="none" stroke="#4285f4" strokeWidth="5" strokeDasharray="2 11" strokeLinecap="round"/>
+  {[['#4285f4',28,232],['#ea4335',220,176],['#f9ab00',420,196]].map(([c,x,y],i)=><circle key={c} cx={x} cy={y} r={13+4*Math.sin(f/10+i)} fill={c}/>)}
+  <text x="28" y="262" fontSize="12" fill="#bfdbfe">Taklukkan lab, kumpulkan poin, klaim swag.</text></g>
+ else if(chapter===1) body=<g><rect width="480" height="272" fill="#fffaf0"/>
+  <text x="28" y="52" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#b45309">CARA MAIN</text>
+  <text x="28" y="92" fontSize="30" fontWeight="950" fill="#1c1207">Dari lab jadi poin</text>
+  <path d="M52 128V248" stroke="#ead9bd" strokeWidth="4"/>
+  {[['Game Badge','~4–6 labs = 1 poin','#4285f4'],['Skill Badge','2 challenge labs = 1 poin','#34a853'],['Milestone','Kejar target berikutnya','#ea4335']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+   <circle cx="52" cy={140+i*52} r="17" fill={c}/><text x="52" y={146+i*52} textAnchor="middle" fontSize="14" fontWeight="950" fill="#ffffff">{i+1}</text>
+   <text x="88" y={136+i*52} fontSize="17" fontWeight="950" fill="#1c1207">{w}</text>
+   <text x="88" y={158+i*52} fontSize="12" fill="#78716c">{sub}</text></g>)}
+ </g>
+ else if(chapter===2) body=<g><rect width="480" height="272" fill="#06251d"/>
+  <text x="28" y="56" fontSize="10" fontWeight="950" letterSpacing="2.4" fill="#34d399">CEK POIN · STRATEGI</text>
+  <text x="28" y="104" fontSize="34" fontWeight="950" fill="#ffffff">Arcade Player</text>
+  <text x="28" y="134" fontSize="15" fill="#a7f3d0">Level 1 · Trooper</text>
+  <rect x="28" y="162" width="424" height="22" fill="#ffffff" opacity=".14"/>
+  <rect x="28" y="162" width={424*.68*ease(t/50)} height="22" fill="#34a853"/>
+  <text x="28" y="222" fontSize="13" fill="#d1fae5">Badges terkumpul · estimasi waktu · papan skor</text>
+  <text x="452" y="262" textAnchor="end" fontSize="36" fontWeight="950" fill="#0a4a34">68%</text></g>
+ else if(chapter===3) body=<g><rect width="480" height="272" fill="#2b0a1e"/>
+  {[['Kaos','#4285f4'],['Jaket','#ea4335'],['Tas','#f9ab00'],['Botol','#34a853']].map(([w,c],i)=><g key={w} opacity={poster?1:ease((t-6-i*9)/12)} transform={`translate(${28+i*112} ${34+(i%2)*22}) rotate(${i%2?2:-2})`}>
+   <rect width="96" height="128" fill={c}/>
+   <text x="48" y="62" textAnchor="middle" fontSize="34" fill="#ffffff">★</text>
+   <text x="48" y="98" textAnchor="middle" fontSize="14" fontWeight="950" fill="#ffffff">{w}</text></g>)}
+  <text x="28" y="216" fontSize="24" fontWeight="950" fill="#ffffff">Galeri swag, QnA, komunitas</text>
+  <text x="28" y="244" fontSize="12" fill="#fecdd3">Chatbot interaktif dan panduan GEAR / Skills Google.</text></g>
+ else body=<rect width="480" height="272" fill="#07182e"/>
+ return frameSvg(bgs[chapter],body,capBand({f,poster,chapter,t,cuts,total:arcadeFrames,title,detail,bg:bgs[chapter],accent:'#7db3ff',closing:{mark:'★',name:'Web Arcade Fasil',tag:'Belajar cloud. Klaim swag.',cta:'Visit live website ↗'}}))
 }
-
 
 export function predictiveArt(){
  const leads=[['Lead #1','1.00',100],['Lead #2','0.98',98],['Lead #3','priority',82]]
