@@ -1,10 +1,19 @@
-import {workArt,stressFrames,calmFrames,kingFrames,salesFrames,jcashFrames,sentientFrames,pasaFrames,sintaFrames,metaFrames,constrFrames,arcadeFrames} from './WorkArt'
+import {workArt,calmFrames,kingFrames,stressFrames,salesFrames,jcashFrames,
+ sentientFrames,pasaFrames,sintaFrames,metaFrames,constrFrames,arcadeFrames} from './WorkArt'
 import {Player} from '@remotion/player'
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion'
-import {createContext, useContext} from 'react'
+import {createContext, useContext, useEffect, useRef} from 'react'
 
 const Project = createContext(null)
 const clamp = {extrapolateLeft:'clamp',extrapolateRight:'clamp'}
+// Durations come from each project's storyboard, never one template.
+// Loop only where the ending genuinely continues into the opening:
+// King (same room), J-Cash (daily finance), Metadata (batch upload).
+const DURATIONS={'01':calmFrames,'02':kingFrames,'03':stressFrames,'04':salesFrames,
+ '05':jcashFrames,'06':sentientFrames,'07':pasaFrames,'08':sintaFrames,
+ '09':metaFrames,'10':constrFrames,'11':arcadeFrames}
+const LOOP=new Set(['02','05','09'])
+
 function Sequence(){
  const frame=useCurrentFrame()
  const id=useContext(Project)
@@ -19,15 +28,35 @@ function Sequence(){
  return workArt(id,frame)
 }
 
-function Empty(){return null}
+function Failed(){
+ return <div style={{display:'grid',placeItems:'center',width:'100%',height:'100%',
+  background:'#181715',color:'#faf8f3',fontSize:14,padding:16,textAlign:'center'}}>
+  Overview tidak dapat diputar — poster proyek tetap ditampilkan.</div>
+}
 
 export default function GalleryMotion({project=null}){
- return <div className="reel" aria-hidden="true" inert="">
+ const playerRef=useRef(null), wrapRef=useRef(null)
+ useEffect(()=>{
+   const node=wrapRef.current
+   if(!node||!project) return
+   const io=new IntersectionObserver(([entry])=>{
+     const player=playerRef.current
+     if(!player) return
+     if(entry.isIntersecting) player.play()
+     else player.pause()
+   },{threshold:.15})
+   io.observe(node)
+   return ()=>io.disconnect()
+ },[project])
+ return <div className="reel" aria-hidden="true" inert="" ref={wrapRef}>
   <Project.Provider value={project}>
-   <Player component={Sequence} compositionWidth={project?480:1200} compositionHeight={project?360:700}
-    fps={30} durationInFrames={project==='03'?stressFrames:project==='01'?calmFrames:project==='02'?kingFrames:project==='04'?salesFrames:project==='05'?jcashFrames:project==='06'?sentientFrames:project==='07'?pasaFrames:project==='08'?sintaFrames:project==='09'?metaFrames:project==='10'?constrFrames:project==='11'?arcadeFrames:project?198:72} autoPlay controls={false} loop={project==='01'||project==='02'||project==='04'||project==='05'||project==='06'||project==='07'||project==='08'||project==='09'||project==='10'||project==='11'}
-    clickToPlay={false} doubleClickToFullscreen={false} moveToBeginningWhenEnded={false}
-    errorFallback={Empty} style={{width:'100%',height:'100%'}}/>
+   <Player ref={playerRef} component={Sequence}
+    compositionWidth={project?480:1200} compositionHeight={project?360:700}
+    fps={30} durationInFrames={project?DURATIONS[project]||300:72}
+    autoPlay controls={false} loop={project?LOOP.has(project):false}
+    clickToPlay={false} doubleClickToFullscreen={false}
+    moveToBeginningWhenEnded={false}
+    errorFallback={Failed} style={{width:'100%',height:'100%'}}/>
   </Project.Provider>
  </div>
 }
@@ -35,6 +64,6 @@ export default function GalleryMotion({project=null}){
 GalleryMotion.propTypes = {
  project(props,key){
    const value=props[key]
-   return value==null || ['01','02','03','04','05','06','07','08','09','10','11'].includes(value) ? null : new Error('Unknown gallery project')
+   return value==null || Object.hasOwn(DURATIONS,value) ? null : new Error('Unknown gallery project')
  }
 }

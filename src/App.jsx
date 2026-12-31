@@ -100,6 +100,14 @@ const projects = [
   }
 ]
 
+const projectCats={
+ '01':['web'],'02':['web'],'03':['mobile'],'04':['web','data'],'05':['mobile'],
+ '06':['mobile'],'07':['web'],'08':['data','tools'],'09':['tools'],'10':['web','tools'],'11':['web']
+}
+const workFilters=[
+ ['all','All work'],['web','Web'],['mobile','Mobile'],['data','Data & ML'],['tools','Tools']
+]
+
 const phases = [
  ['Discover','What should someone be able to do on their first visit? For Calm Trading, that means finding the market view and understanding the mentorship offer.','Research / scope'],
  ['Design','I sketch the first screen and the next action together. For a camera scan, positioning the face comes before reading the results.','Layout / interaction'],
@@ -192,7 +200,7 @@ export default function App(){
        gsap.from(header,{y:28,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:header,start:'top 86%',once:true}})
      })
      // Works frames rise once; captions are never animated separately.
-     document.querySelectorAll('.pieces button').forEach((piece,i)=>{
+     document.querySelectorAll('.featuredWork button').forEach((piece,i)=>{
        gsap.from(piece,{y:30,duration:.85,delay:i*.08,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:piece,start:'top 90%',once:true}})
      })
      gsap.from('.moreBuilds',{y:20,duration:.7,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:'.moreBuilds',start:'top 94%',once:true}})
@@ -231,6 +239,67 @@ export default function App(){
    return () => node.close()
  }, [selected])
  const [menu, setMenu] = useState(false)
+ const featuredProjects=projects.slice(0,3)
+ const collectionProjects=projects.slice(3)
+ const [showAll,setShowAll]=useState(false)
+ const [railIndex,setRailIndex]=useState(0)
+ const [railProgress,setRailProgress]=useState(0)
+ const railRef=useRef(null)
+ const dragRef=useRef(null)
+ const cardStep=()=>{
+   const rail=railRef.current, card=rail?.querySelector('.railCard')
+   return card?card.offsetWidth+24:320
+ }
+ const syncRail=()=>{
+   const rail=railRef.current; if(!rail) return
+   const max=rail.scrollWidth-rail.clientWidth
+   setRailProgress(max>0?rail.scrollLeft/max:0)
+   setRailIndex(Math.max(0,Math.min(collectionProjects.length-1,
+     Math.round(rail.scrollLeft/cardStep()))))
+ }
+ const moveRail=dir=>{
+   const rail=railRef.current; if(!rail) return
+   rail.scrollBy({left:dir*cardStep(),behavior:'smooth'})
+ }
+ const railKey=e=>{
+   if(e.key==='ArrowRight'){e.preventDefault();moveRail(1)}
+   if(e.key==='ArrowLeft'){e.preventDefault();moveRail(-1)}
+ }
+ // Pointer drag with momentum; native touch scrolling stays untouched.
+ const railDown=e=>{
+   if(e.pointerType!=='mouse') return
+   const rail=railRef.current
+   dragRef.current={x:e.clientX,left:rail.scrollLeft,v:0,t:performance.now(),moved:false}
+   rail.setPointerCapture(e.pointerId)
+ }
+ const railMove=e=>{
+   const d=dragRef.current, rail=railRef.current
+   if(!d||!rail) return
+   const dx=e.clientX-d.x
+   if(Math.abs(dx)>6){d.moved=true;rail.dataset.dragged='1'}
+   const now=performance.now()
+   d.v=(rail.scrollLeft-(d.left-dx))/Math.max(1,now-d.t)
+   d.t=now
+   rail.scrollLeft=d.left-dx
+ }
+ const railUp=()=>{
+   const d=dragRef.current, rail=railRef.current
+   dragRef.current=null
+   if(!d||!rail||!d.moved) return
+   let v=d.v*16
+   const glide=()=>{
+     if(Math.abs(v)<0.6) return
+     rail.scrollLeft+=v; v*=.94; requestAnimationFrame(glide)
+   }
+   requestAnimationFrame(glide)
+ }
+ const railClickCapture=e=>{
+   // A drag must not open the project under the pointer.
+   if(railRef.current?.dataset.dragged==='1'){
+     e.preventDefault(); e.stopPropagation()
+     railRef.current.dataset.dragged=''
+   }
+ }
  const menuButton = useRef(null)
  return <main>
  <nav className="mast" aria-label="Main" onKeyDown={e=>{
@@ -264,26 +333,57 @@ export default function App(){
    </div>
  </section>
  <section id="works" className="roomWall">
-  <header data-enter><small>01&ensp;/&ensp;Project gallery</small>
+  <header className="worksHeader" data-enter><small>01&ensp;/&ensp;Project gallery</small>
    <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Client web, personal workspace, camera research, full-stack ML, mobile finance, chess community and a skill platform. Select a project to replay its overview.</p>
+   <p>Three featured pieces first. Then walk the collection sideways — drag, swipe, or use the arrows. Full motion lives inside each project.</p>
   </header>
-  <div className="pieces">
-   {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog"
-
-    onClick={()=>setSelected(p)}>
-    <span className="mount workPrint">{workArt(p.n)}
-
-    </span>
-    <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
+  <div className="featuredWork" aria-label="Featured projects">
+   {featuredProjects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
+     onClick={()=>setSelected(p)}>
+    <span className="mount workPrint">{workArt(p.n)}</span>
+    <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
+      <strong>{p.title}<i aria-hidden="true">↗</i></strong></span>
    </button>)}
   </div>
-  <div className="moreBuilds">
-   <small>More builds from GitHub</small>
-   <div>
-    <a href="https://github.com/ardlikafi/web-automation-puskesmas" target="_blank" rel="noreferrer"><strong>Puskesmas Reminder</strong><span>WhatsApp medicine reminder: Node.js, Baileys, SQLite, cron, humanized queue.</span><em>Repository ↗</em></a>
+  <div className="collectionHead">
+   <p><span>Explore the collection</span><span>08 more builds — horizontal gallery</span></p>
+   <div className="railControls">
+    <span className="railCounter" aria-live="polite">
+      {String(railIndex+1).padStart(2,'0')} / {String(collectionProjects.length).padStart(2,'0')}</span>
+    <button type="button" aria-label="Previous projects" onClick={()=>moveRail(-1)}
+      disabled={railIndex===0}>←</button>
+    <button type="button" aria-label="Next projects" onClick={()=>moveRail(1)}
+      disabled={railIndex>=collectionProjects.length-1}>→</button>
    </div>
   </div>
+  <div className="rail" ref={railRef} tabIndex={0} role="region"
+    aria-label="Project collection, scroll horizontally"
+    onScroll={syncRail} onKeyDown={railKey}
+    onPointerDown={railDown} onPointerMove={railMove}
+    onPointerUp={railUp} onPointerCancel={railUp}
+    onClickCapture={railClickCapture}>
+   {collectionProjects.map(p=><button key={p.n} type="button" className="railCard"
+     aria-haspopup="dialog" draggable={false} onClick={()=>setSelected(p)}>
+    <span className="mount workPrint">{workArt(p.n)}</span>
+    <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
+      <strong>{p.title}<i aria-hidden="true">↗</i></strong></span>
+   </button>)}
+  </div>
+  <div className="railProgress" aria-hidden="true">
+   <span style={{transform:`scaleX(${0.08+railProgress*0.92})`}}/></div>
+  <button type="button" className="viewAll" aria-expanded={showAll}
+    onClick={()=>setShowAll(v=>!v)}>
+    {showAll?'Hide project index':'View all projects'} <span aria-hidden="true">{showAll?'↑':'↓'}</span>
+  </button>
+  {showAll && <div className="allIndex" aria-label="All projects index">
+   {projects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
+     onClick={()=>setSelected(p)}>
+    <small>{p.n}</small><strong>{p.title}</strong><span>{p.meta}</span><i aria-hidden="true">↗</i>
+   </button>)}
+   <a href="https://github.com/ardlikafi/web-automation-puskesmas" target="_blank" rel="noreferrer">
+    <small>+</small><strong>Puskesmas Reminder</strong>
+    <span>WhatsApp automation · Node.js, Baileys, SQLite, cron</span><i aria-hidden="true">↗</i></a>
+  </div>}
  </section>
  <section id="process" className="roomWall">
   <header data-enter><small>02&ensp;/&ensp;Process</small>
