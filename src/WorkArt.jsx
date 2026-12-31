@@ -307,7 +307,6 @@ export function workArt(id,frame){
  const story=stories[id],step=animated?Math.min(2,Math.floor(frame/66)):0,t=animated?frame%66:65
  const [title,detail]=story.steps[step]
  const [paper,ink,draw]={
-  '01':['#005443','#fff9e8',market],
   '02':['#2649eb','#ffffff',files],
  }[id]
  const enter=ease(t/15),exit=animated&&step<2?ease((t-57)/9):0
