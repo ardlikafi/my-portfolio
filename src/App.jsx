@@ -9,6 +9,28 @@ import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiSciki
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
 
+// Keep the static gallery intact if the optional player cannot load.
+function useMotionLayer(){
+ const [layer,setLayer]=useState(null)
+ useEffect(()=>{
+   const media=matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)')
+   const connection=navigator.connection
+   let live=true
+   const enabled=()=>media.matches && !connection?.saveData && !['slow-2g','2g','3g'].includes(connection?.effectiveType)
+   const sync=()=>{
+     if(!enabled()){setLayer(null);return}
+     import('./GalleryMotion').then(module=>{
+       if(live && enabled()) setLayer(()=>module.default)
+     }).catch(()=>{})
+   }
+   sync()
+   media.addEventListener('change',sync)
+   connection?.addEventListener('change',sync)
+   return ()=>{live=false;media.removeEventListener('change',sync);connection?.removeEventListener('change',sync)}
+ },[])
+ return layer
+}
+
 const projects = [
   {
     n:'01', title:'Calm Trading', meta:'Client website',
@@ -72,6 +94,7 @@ function renderRoleMeta(period,place,year){
 }
 export default function App(){
  const [selected,setSelected]=useState(null)
+ const Motion=useMotionLayer()
  useEffect(()=>{
    const screens = [...document.querySelectorAll('main > section')]
    const current = () => {
@@ -183,6 +206,10 @@ export default function App(){
        <span className="hallFrame" style={{backgroundColor:projectPhotos[i].paper}}><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading={i===0?'eager':'lazy'} /></span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
+     {Motion && <Motion/>}
+   </div>
+   <div className="galleryFloor" aria-hidden="true">
+     {['left','seat','right'].map(part=><div key={part}><img src="/bench.webp" alt="" width="1536" height="1024" /></div>)}
    </div>
  </section>
  <section id="works" className="roomWall">
@@ -259,7 +286,7 @@ export default function App(){
       <button autoFocus onClick={dismiss}>Close ×</button>
       <small>{selected.n} / {selected.meta}</small>
       <h2 id="exhibit-name">{selected.title}</h2>
-      <div className="detailArt" style={{backgroundColor:projectPhotos[projects.indexOf(selected)].paper}}><img src={projectPhotos[projects.indexOf(selected)].src} alt={projectPhotos[projects.indexOf(selected)].alt} /></div>
+      <div className="detailArt" style={{backgroundColor:projectPhotos[projects.indexOf(selected)].paper}}><img src={projectPhotos[projects.indexOf(selected)].src} alt={projectPhotos[projects.indexOf(selected)].alt} />{Motion && <Motion project={selected.n}/>}</div>
       <p>{selected.body}</p><p>{selected.detail}</p>
       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
     </div>

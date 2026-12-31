@@ -15,7 +15,7 @@
 @media(max-width:1170px){.mast .availabilityPlace{display:none}}
 @media(max-width:900px){.mast .availability{order:2;margin-left:auto;margin-right:16px}.mast button{order:3}}
 @media(max-width:760px){.mast .availability{gap:8px;margin-right:12px}.mast .availabilityCapsule{padding:6px 10px;font-size:12px}}
-.entrance {--bench-y:0px;
+.entrance {
  display:grid;grid-template-columns:42% 58%;gap:0;align-items:center;
  padding:calc(62px + 2.5vw) 3.5vw 14vw 5vw;
  min-height:100svh;background:linear-gradient(105deg,#faf8f4,#f0e8dd 54%,#efe5d8);
@@ -132,12 +132,20 @@ body:has(dialog[open]) {overflow:hidden}
  padding:calc(62px + 2vw) 4vw calc(var(--floor) + 2vw) 5vw;
  min-height:100svh;
 }
-.entrance:after{
- content:"";position:absolute;inset:auto 0 0;pointer-events:none;
- box-sizing:border-box;height:var(--floor);
- border:solid transparent;border-width:0 24vw;
- border-image:url(/bench.webp) 59% 10% 13% fill stretch;
+.galleryFloor{
+ position:absolute;inset:auto 0 0;height:var(--floor);pointer-events:none;
+ display:grid;grid-template-columns:24% 52% 24%;overflow:hidden;
 }
+/* Display rows 59–87% of the original photo. Stretch only the outer
+   10% strips of empty floor. No animated transforms or border slices. */
+.galleryFloor div{position:relative;overflow:hidden}
+.galleryFloor img{position:absolute;display:block;top:-210.7143%;height:357.1429%;width:1000%;max-width:none}
+.galleryFloor div:first-child img{left:0}
+.galleryFloor div:last-child img{right:0}
+.galleryFloor div:nth-child(2) img{width:125%;left:-12.5%}
+.detailArt{position:relative;overflow:hidden}
+.reel{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.hall .reel{top:20px;bottom:60px}
 .entrance .intro h1{font-size:clamp(64px,7.4vw,124px);overflow:visible}
 .intro{min-width:0}
 .hall{align-self:center;padding:clamp(62px,6vw,115px) 0 0;gap:1.5vw}
@@ -163,7 +171,7 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:900px){
  .entrance{--floor:19vw;display:block;padding:94px 0 calc(var(--floor) + 6vw);min-height:auto}
- .entrance:after{border-inline-width:10vw}
+ .galleryFloor{grid-template-columns:10% 80% 10%}
  .entrance .intro h1{font-size:min(18vw,112px)}
  .hall{margin:24px 5vw 0;gap:10px;padding-top:48px}
  .hall button:before{bottom:calc(100% + 24px);width:12px;height:14px}
