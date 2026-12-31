@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { workArt, predictiveArt } from './WorkArt'
+import { workArt } from './WorkArt'
 import { signature } from './Prints'
 import { projectPhotos } from './projectPhotos'
 import gsap from 'gsap'
@@ -42,13 +42,25 @@ const projects = [
   {
     n:'02', title:'King Ardli Room', meta:'Personal workspace',
     body:'A workspace I built to track opportunities, keep notes and plan my day.',
-    detail:'Opportunities, personal notes and the daily planner share a workspace with real-time updates through Supabase.',
+    detail:'Opportunities, AI notes and the daily planner share a workspace with real-time updates through Supabase.',
     url:'https://self-management-website.vercel.app/'
   },
   {
     n:'03', title:'StressSight', meta:'Mobile research app',
     body:'My final-year project explores contactless stress estimation using a phone camera.',
     detail:'The Flutter app combines pulse signals from rPPG using CHROM with blink measurements from Eye Aspect Ratio. The estimates are for research, not medical diagnosis.'
+  },
+  {
+    n:'04', title:'Predictive SalesLead', meta:'Full-stack ML capstone',
+    body:'A banking sales portal that ranks 41,188 customers by deposit probability, so teams call the hottest leads first.',
+    detail:'Capstone tim A25-CS083. Saya mengerjakan pemodelan data: UCI Bank Marketing, 20 atribut, duration dibuang untuk mencegah leakage, Random Forest 100 trees class_weight balanced, ROC AUC 0.7817 dan accuracy 89.57%. Produk lengkapnya Next.js, Express, PostgreSQL, Redis, FastAPI ML service, JWT role access, call logs, bulk assignment, dan Gemini conversation guides.',
+    url:'https://github.com/Yogapmana/SalesLead', linkLabel:'View SalesLead repository ↗'
+  },
+  {
+    n:'05', title:'J-Cash', meta:'Flutter finance app',
+    body:'A personal finance app with realtime Firestore sync, automatic balance, dynamic categories and statistics.',
+    detail:'Flutter 3.x dengan Firebase Auth, Google Sign-In, Firestore realtime, Provider, fl_chart, notifikasi, catatan transaksi, tabungan, filter statistik, dan pull-to-refresh.',
+    url:'https://github.com/ardlikafi/J-cash', linkLabel:'View J-Cash repository ↗'
   }
 ]
 
@@ -147,7 +159,7 @@ export default function App(){
      document.querySelectorAll('.pieces button').forEach((piece,i)=>{
        gsap.from(piece,{y:30,duration:.85,delay:i*.08,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:piece,start:'top 90%',once:true}})
      })
-     gsap.from('.research',{y:20,duration:.7,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:'.research',start:'top 94%',once:true}})
+     gsap.from('.moreBuilds',{y:20,duration:.7,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:'.moreBuilds',start:'top 94%',once:true}})
      // Process cards are deliberately not tweened: Discover, Design, Build and
      // Refine must render by default and survive scrolling up and down.
      // About and Experience rise once as whole blocks, no clipped or faded layers.
@@ -191,7 +203,7 @@ export default function App(){
   <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
   <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?'Close ×':'Menu ☰'}</button>
   <div id="links" className={menu?'visible':''}>
-   <a href="#works">Work <sup>03</sup></a>
+   <a href="#works">Work <sup>05</sup></a>
    <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
   <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open for job</span><span className="availabilityPlace">Surabaya, ID</span></p>
@@ -205,7 +217,7 @@ export default function App(){
      <div className="actions"><a href="#works">View selected work <span>→</span></a><a href="#about">About me</a></div>
    </div>
    <div className="hall" role="group" aria-label="Selected projects">
-     {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
+     {projects.slice(0,3).map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
        <span className="hallFrame" style={{backgroundColor:projectPhotos[i].paper}}><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading={i===0?'eager':'lazy'} /></span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
@@ -218,7 +230,7 @@ export default function App(){
  <section id="works" className="roomWall">
   <header data-enter><small>01&ensp;/&ensp;Project gallery</small>
    <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Explore the market feed, personal workspace and camera scan. Select a project for details.</p>
+   <p>Client web, personal workspace, camera research, full-stack ML and mobile finance. Select a project to replay its overview.</p>
   </header>
   <div className="pieces">
    {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog"
@@ -230,10 +242,14 @@ export default function App(){
     <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
   </div>
-  <article className="research researchVisual">
-   <div className="researchCopy"><small>Additional study · Machine learning</small><strong>Predictive Lead Scoring</strong><p>Capstone tim A25-CS083 untuk telemarketing deposito berjangka. Saya mengerjakan pemodelan data: 41.188 nasabah UCI Bank Marketing, 20 atribut, fitur duration dibuang untuk mencegah data leakage, lalu Random Forest 100 trees dengan class_weight balanced memberi skor prioritas hot leads.</p><div className="researchMetrics"><span><b>0.7817</b> ROC AUC</span><span><b>89.57%</b> accuracy</span><span><b>20%</b> test split</span></div><a href="https://github.com/ardlikafi/predictive-lead-scoring-for-banking-sales-machine-learning" target="_blank" rel="noreferrer">View repository ↗</a></div>
-   <figure className="researchArt">{predictiveArt()}<figcaption>Priority queue dan ROC curve dari evaluasi model di repo.</figcaption></figure>
-  </article>
+  <div className="moreBuilds">
+   <small>More builds from GitHub</small>
+   <div>
+    <a href="https://web-arcade-fasil-ardli.vercel.app/" target="_blank" rel="noreferrer"><strong>Web Arcade Fasil</strong><span>Portal fasilitator Google Cloud Arcade: alur program, chatbot, galeri swag.</span><em>Live website ↗</em></a>
+    <a href="https://github.com/ardlikafi/Sentient-Apps-New" target="_blank" rel="noreferrer"><strong>Sentient Chess</strong><span>Flutter chess community app: event, course, article, shop, login modern.</span><em>Repository ↗</em></a>
+    <a href="https://github.com/ardlikafi/web-automation-puskesmas" target="_blank" rel="noreferrer"><strong>Puskesmas Reminder</strong><span>WhatsApp medicine reminder: Node.js, Baileys, SQLite, cron, humanized queue.</span><em>Repository ↗</em></a>
+   </div>
+  </div>
  </section>
  <section id="process" className="roomWall">
   <header data-enter><small>02&ensp;/&ensp;Process</small>
@@ -305,7 +321,7 @@ export default function App(){
       <div>
        <h2 id="exhibit-name">{selected.title}</h2>
        <p>{selected.body}</p><p>{selected.detail}</p>
-       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
+       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.linkLabel || 'Visit live website ↗'}</a>}
       </div>
      </div>
     </div>

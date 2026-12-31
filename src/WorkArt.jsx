@@ -1,6 +1,8 @@
 export const stressFrames=360
 export const calmFrames=420
 export const kingFrames=420
+export const salesFrames=420
+export const jcashFrames=420
 const stories = {
  '01': {
   steps:[
@@ -20,6 +22,18 @@ const stories = {
    ['King Ardli Room','One room for the whole day']
   ]
  },
+ '04': {steps:[
+   ['41,188 customers, scored','UCI Bank Marketing becomes a priority queue'],
+   ['SalesLead portal','Next.js dashboard for banking sales teams'],
+   ['API + ML service','Express, PostgreSQL, Redis and FastAPI'],
+   ['Call smarter','Gemini guides, call logs and bulk assignment'],
+   ['Predictive SalesLead','From model score to sales action']]},
+ '05': {steps:[
+   ['J-Cash','Personal finance, realtime in your pocket'],
+   ['Balance that updates itself','Transactions, categories and savings in Firestore'],
+   ['See the pattern','Trend, pie chart and custom filters'],
+   ['Notes and reminders','Every transaction keeps its story'],
+   ['J-Cash','Flutter finance with Firestore realtime']]},
  '03': {
   steps:[
    ['Frame your face','Use the front camera'],
@@ -192,7 +206,7 @@ function kingPrint(frame){
    <text x="-96" y="-38" fontSize="24" fontWeight="950" letterSpacing="-.8" fill="#141a33" opacity={poster?1:ease(t/14)}>Semua urusan,</text>
    <text x="-96" y="-12" fontSize="24" fontWeight="950" letterSpacing="-.8" fill="#141a33" opacity={poster?1:ease((t-8)/14)}>satu ruangan.</text>
    <text x="-96" y="6" fontSize="9.5" fill="#62687e">Karier, peluang, konten, dan hari ini, rapi di satu tempat.</text>
-   {[['Opportunities','139 resources','#2447f9'],['Daily System','4 area hari ini','#159a73'],['Catatan','Catatan K-Conk','#6d28d9']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-10-i*9)/12)} transform={`translate(0 ${10*(1-ease((t-10-i*9)/16))})`}>
+   {[['Opportunities','139 resources','#2447f9'],['Daily System','4 area hari ini','#159a73'],['Catatan','Catatan AI','#6d28d9']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-10-i*9)/12)} transform={`translate(0 ${10*(1-ease((t-10-i*9)/16))})`}>
      <rect x={-96+i*94} y="18" width="86" height="62" rx="13" fill="#ffffff" stroke="#e5e9f2"/>
      <circle cx={-78+i*94} cy="38" r="11" fill={c}/>
      <circle cx={-78+i*94} cy="38" r="4.5" fill="#ffffff"/>
@@ -226,12 +240,12 @@ function kingPrint(frame){
    <text x="-82" y="100" fontSize="10" fontWeight="850" fill="#141a33">✓ Gym&ensp;·&ensp;✓ Portofolio&ensp;·&ensp;○ Konten</text>
   </g>
   return <g>{side}
-   {head('CATATAN K-CONK','Catatan & synced','Autosave Supabase, realtime antar perangkat')}
+   {head('CATATAN AI','Catatan & synced','Autosave Supabase, realtime antar perangkat')}
    <g opacity={poster?1:ease(t/14)} transform={`translate(0 ${8*(1-ease(t/16))})`}>
     <rect x="-96" y="-14" width="176" height="92" rx="16" fill="#ffffff" stroke="#dbe4ff"/>
     <rect x="-96" y="-14" width="176" height="30" rx="16" fill="#eef2ff"/>
     <circle cx="-78" cy="1" r="4" fill="#2447f9"/><circle cx="-78" cy="1" r="8" fill="#2447f9" opacity=".14"/>
-    <text x="-66" y="5" fontSize="9" fontWeight="900" letterSpacing="1.4" fill="#2447f9">CATATAN K-CONK</text>
+    <text x="-66" y="5" fontSize="9" fontWeight="900" letterSpacing="1.4" fill="#2447f9">CATATAN AI</text>
     <text x="-82" y="38" fontSize="12.5" fontWeight="950" letterSpacing="-.3" fill="#141a33">Fokus minggu ini</text>
     <text x="-82" y="55" fontSize="8.8" fill="#62687e">Portofolio, peluang, dan ritme harian</text>
     <text x="-82" y="68" fontSize="8.8" fill="#62687e">tetap rapi di satu ruangan.</text>
@@ -432,6 +446,111 @@ function stressPrint(frame){
  </svg>
 }
 
+
+function salesPrint(frame){
+ const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
+ const [title,detail]=stories['04'].steps[chapter]
+ const scenes=[{bg:'#07182e',glow:'#0ea5e9',accent:'#38bdf8',word:'SALES1'},{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'SALES2'},{bg:'#1e1b4b',glow:'#6366f1',accent:'#a5b4fc',word:'SALES3'},{bg:'#2a1602',glow:'#d97706',accent:'#fbbf24',word:'SALES4'},{bg:'#07182e',glow:'#0ea5e9',accent:'#38bdf8',word:'SALESEND'}]
+ const sc=scenes[chapter]
+ const side=<g><rect x="-164" y="-86" width="64" height="198" fill="#0f2440"/>
+  <rect x="-152" y="-72" width="18" height="18" rx="5" fill="#38bdf8"/><text x="-143" y="-59" textAnchor="middle" fontSize="10" fontWeight="950" fill="#082f49">S</text>
+  <text x="-130" y="-59" fontSize="7" fontWeight="950" fill="#ffffff">SalesLead</text>
+  {['Dashboard','Customers','Call logs','AI guide'].map((w,i)=><g key={w}><rect x="-154" y={-38+i*30} width="44" height="20" rx="7" fill="#ffffff" opacity={i===chapter%4?1:.14}/><text x="-132" y={-24+i*30} textAnchor="middle" fontSize="7" fontWeight="850" fill={i===chapter%4?'#0f2440':'#ffffff'}>{w}</text></g>)}
+ </g>
+ const head=(e,h,sub)=><g><text x="-84" y="-64" fontSize="8" fontWeight="950" letterSpacing="2" fill="#0284c7">{e}</text><text x="-84" y="-40" fontSize="21" fontWeight="950" letterSpacing="-.6" fill="#111827">{h}</text><text x="-84" y="-24" fontSize="8.5" fill="#64748b">{sub}</text></g>
+ const web=()=>{
+  if(chapter===0) return <g>{side}{head('PREDICTIVE LEAD SCORING','Hot leads, ranked first.','41,188 customers · ROC AUC 0.7817 · accuracy 89.57%')}
+   {[['Lead #1','1.00',100],['Lead #2','0.98',98],['Lead #3','priority',82]].map(([w,v,n],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+    <rect x="-84" y={-12+i*38} width="232" height="30" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="-70" y={7+i*38} fontSize="10" fontWeight="900" fill="#111827">{w}</text>
+    <rect x="-18" y={-2+i*38} width="104" height="7" rx="3.5" fill="#e2e8f0"/><rect x="-18" y={-2+i*38} width={104*n/100*ease(t/48)} height="7" rx="3.5" fill="#0ea5e9"/>
+    <text x="136" y={7+i*38} textAnchor="end" fontSize="10" fontWeight="950" fill="#047857">{v}</text></g>)}
+  </g>
+  if(chapter===1) return <g>{side}{head('BANKING PORTAL','Customer management','Search, filters, probability scores and pagination')}
+   {[['41,188','customers'],['3','roles'],['Redis','cache']].map(([v,w],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}><rect x={-84+i*80} y="-12" width="70" height="54" rx="13" fill="#0f2440"/><text x={-49+i*80} y="14" textAnchor="middle" fontSize="15" fontWeight="950" fill="#ffffff">{v}</text><text x={-49+i*80} y="30" textAnchor="middle" fontSize="7.5" fill="#bae6fd">{w}</text></g>)}
+   <rect x="-84" y="56" width="232" height="42" rx="13" fill="#f0f9ff" stroke="#bae6fd"/>
+   <path d="M-66 86C-34 82 -22 66 8 70C38 74 52 62 82 64C106 66 118 70 134 68" fill="none" stroke="#0284c7" strokeWidth="3" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/48)}/>
+   <text x="-70" y="72" fontSize="8" fontWeight="900" fill="#0369a1">PROBABILITY SCORE</text>
+  </g>
+  if(chapter===2) return <g>{side}{head('FULL-STACK SYSTEM','Frontend to ML service','Docker Compose runs the whole stack')}
+   {[['Next.js','frontend'],['Express','API + JWT'],['PostgreSQL','Prisma'],['FastAPI','ML service']].map(([w,sub],i)=><g key={w} opacity={poster?1:ease((t-6-i*9)/12)}>
+    <rect x={-84+(i%2)*120} y={-12+Math.floor(i/2)*58} width="112" height="48" rx="13" fill={i===3?'#ecfdf5':'#f8fafc'} stroke="#e2e8f0"/>
+    <circle cx={-64+(i%2)*120} cy={8+Math.floor(i/2)*58} r="7" fill={['#111827','#0ea5e9','#336791','#059669'][i]}/>
+    <text x={-50+(i%2)*120} y={12+Math.floor(i/2)*58} fontSize="11" fontWeight="950" fill="#111827">{w}</text>
+    <text x={-70+(i%2)*120} y={28+Math.floor(i/2)*58} fontSize="8" fill="#64748b">{sub}</text></g>)}
+  </g>
+  return <g>{side}{head('SALES ACTION','Call smarter, not louder','Bulk assignment, call logs and Gemini conversation guides')}
+   <rect x="-84" y="-12" width="142" height="84" rx="15" fill="#fffbeb" stroke="#fde68a"/>
+   <text x="-68" y="10" fontSize="9" fontWeight="950" fill="#92400e">AI CONVERSATION GUIDE</text>
+   <text x="-68" y="30" fontSize="10" fontWeight="850" fill="#111827">Open with the goal,</text>
+   <text x="-68" y="46" fontSize="10" fontWeight="850" fill="#111827">then offer the deposit.</text>
+   <rect x="-68" y="56" width="74" height="7" rx="3.5" fill="#f59e0b"/>
+   <g opacity={poster?1:ease((t-14)/14)}><rect x="72" y="-12" width="76" height="84" rx="15" fill="#0f2440"/>
+   <text x="110" y="14" textAnchor="middle" fontSize="20" fontWeight="950" fill="#ffffff">0.7817</text>
+   <text x="110" y="30" textAnchor="middle" fontSize="7.5" fill="#bae6fd">ROC AUC</text>
+   <path d="M86 62C98 60 102 46 114 42C124 39 130 38 136 37" fill="none" stroke="#34d399" strokeWidth="3" strokeLinecap="round"/></g>
+  </g>
+ }
+ return stage({f,poster,chapter,t,cuts,total:salesFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/Yogapmana/SalesLead',children:web(),closing:{mark:'S',name:'SalesLead',tag:'From model score to sales action',cta:'View repository ↗'}})
+}
+
+function jcashPrint(frame){
+ const poster=frame==null,f=poster?40:frame,cuts=[0,84,168,252,336],chapter=cuts.findLastIndex(x=>x<=f),t=f-cuts[chapter]
+ const [title,detail]=stories['05'].steps[chapter]
+ const scenes=[{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'JCASH1'},{bg:'#07182e',glow:'#0284c7',accent:'#38bdf8',word:'JCASH2'},{bg:'#2e1065',glow:'#7c3aed',accent:'#c4b5fd',word:'JCASH3'},{bg:'#3a1402',glow:'#d97706',accent:'#fbbf24',word:'JCASH4'},{bg:'#06251d',glow:'#059669',accent:'#34d399',word:'JCASHEND'}]
+ const sc=scenes[chapter]
+ const phone=(children)=><g transform={`translate(0 ${Math.sin(f/18)*3}) rotate(${[-4,3,-3,4][chapter%4]})`}>
+  <rect x="-62" y="-92" width="124" height="196" rx="24" fill="#0b1220"/>
+  <rect x="-54" y="-84" width="108" height="180" rx="18" fill="#f8fafc"/>
+  <rect x="-18" y="-80" width="36" height="6" rx="3" fill="#0b1220"/>
+  {children}
+ </g>
+ const side=(e,h,sub,items)=><g>
+  <text x="-150" y="-58" fontSize="8" fontWeight="950" letterSpacing="2" fill={sc.accent}>{e}</text>
+  <text x="-150" y="-30" fontSize="21" fontWeight="950" letterSpacing="-.6" fill="#ffffff">{h}</text>
+  <text x="-150" y="-12" fontSize="8.5" fill="#ffffff" opacity=".75">{sub}</text>
+  {items.map((w,i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}><circle cx="-142" cy={18+i*28} r="4" fill={sc.accent}/><text x="-130" y={22+i*28} fontSize="9.5" fontWeight="800" fill="#ffffff">{w}</text></g>)}
+ </g>
+ const web=()=>{
+  if(chapter===0) return <g>{side('FLUTTER · FIRESTORE','J-Cash','Keuangan pribadi realtime',['Saldo otomatis','Kategori dinamis','Statistik lengkap'])}
+   <g transform="translate(88 8)">{phone(<g>
+    <text x="-38" y="-52" fontSize="9" fontWeight="900" fill="#64748b">SALDO</text>
+    <text x="-38" y="-28" fontSize="19" fontWeight="950" fill="#0f172a">Rp 4,82 jt</text>
+    <rect x="-38" y="-14" width="76" height="34" rx="11" fill="#059669"/>
+    <text x="0" y="2" textAnchor="middle" fontSize="8" fontWeight="900" fill="#ffffff">Firestore realtime</text>
+    <text x="0" y="14" textAnchor="middle" fontSize="7" fill="#d1fae5">tersinkron sekarang</text>
+    {[['Masuk','+'],['Keluar','−'],['Tabungan','◎']].map(([w,s],i)=><g key={w}><rect x={-38+i*27} y="32" width="23" height="23" rx="8" fill="#ecfdf5"/><text x={-26+i*27} y="47" textAnchor="middle" fontSize="11" fontWeight="950" fill="#047857">{s}</text><text x={-26+i*27} y="66" textAnchor="middle" fontSize="5.5" fill="#64748b">{w}</text></g>)}
+   </g>)}</g></g>
+  if(chapter===1) return <g>{side('TRANSAKSI','Saldo bergerak','Setiap catatan langsung terasa',['Edit manual bisa','Catatan per transaksi','Pull to refresh'])}
+   <g transform="translate(88 8)">{phone(<g>
+    <text x="-38" y="-54" fontSize="11" fontWeight="950" fill="#0f172a">Riwayat</text>
+    {[['Gaji','+3.500.000','#059669'],['Makan','−45.000','#dc2626'],['Tabungan','−500.000','#2563eb']].map(([w,v,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
+     <rect x="-40" y={-40+i*38} width="80" height="30" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+     <circle cx="-28" cy={-25+i*38} r="6" fill={c}/><text x="-18" y={-21+i*38} fontSize="7.5" fontWeight="900" fill="#0f172a">{w}</text>
+     <text x="34" y={-21+i*38} textAnchor="end" fontSize="6.5" fontWeight="900" fill={c}>{v}</text></g>)}
+   </g>)}</g></g>
+  if(chapter===2) return <g>{side('STATISTIK','Lihat polanya','Grafik tren dan pie chart',['Filter custom','Ringkasan keseluruhan','fl_chart'])}
+   <g transform="translate(88 8)">{phone(<g>
+    <text x="-38" y="-54" fontSize="11" fontWeight="950" fill="#0f172a">Statistik</text>
+    <circle cx="0" cy="-8" r="27" fill="none" stroke="#e2e8f0" strokeWidth="11"/>
+    <circle cx="0" cy="-8" r="27" fill="none" stroke="#7c3aed" strokeWidth="11" pathLength="1" strokeDasharray="1" strokeDashoffset={1-.62*ease(t/48)} transform="rotate(-90 0 -8)"/>
+    <text x="0" y="-4" textAnchor="middle" fontSize="13" fontWeight="950" fill="#0f172a">62%</text>
+    <path d="M-38 62L-20 48L-4 54L14 36L38 42" fill="none" stroke="#059669" strokeWidth="3" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/48)}/>
+   </g>)}</g></g>
+  return <g>{side('PENGINGAT','Tetap tercatat','Notifikasi dan detail transaksi',['Google Sign-In','Firebase Auth','Provider state'])}
+   <g transform="translate(88 8)">{phone(<g>
+    <rect x="-40" y="-58" width="80" height="52" rx="13" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="-30" y="-38" fontSize="8" fontWeight="950" fill="#92400e">NOTIFIKASI</text>
+    <text x="-30" y="-22" fontSize="8" fontWeight="800" fill="#0f172a">Tabungan bulan ini</text>
+    <text x="-30" y="-10" fontSize="8" fill="#64748b">sudah tercatat rapi.</text>
+    <rect x="-40" y="8" width="80" height="58" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="-30" y="28" fontSize="8" fontWeight="950" fill="#0f172a">Catatan transaksi</text>
+    <text x="-30" y="44" fontSize="7.5" fill="#64748b">detailnya ikut tersimpan</text>
+   </g>)}</g></g>
+ }
+ return stage({f,poster,chapter,t,cuts,total:jcashFrames,title,detail,bg:sc.bg,glow:sc.glow,accent:sc.accent,word:sc.word,url:'github.com/ardlikafi/J-cash',children:<g><rect x="-164" y="-86" width="328" height="198" fill={sc.bg}/>{web()}</g>,closing:{mark:'J',name:'J-Cash',tag:'Flutter finance, Firestore realtime',cta:'View repository ↗'}})
+}
+
 export function predictiveArt(){
  const leads=[['Lead #1','1.00',100],['Lead #2','0.98',98],['Lead #3','priority',82]]
  return <svg viewBox="0 0 640 420" role="img" aria-label="Predictive Lead Scoring visual: bank marketing data ranked by a Random Forest model with ROC AUC 0.7817" fontFamily="Inter,Arial,sans-serif">
@@ -476,6 +595,8 @@ export function workArt(id,frame){
  if(id==='03') return stressPrint(frame)
  if(id==='01') return calmPrint(frame)
  if(id==='02') return kingPrint(frame)
+ if(id==='04') return salesPrint(frame)
+ if(id==='05') return jcashPrint(frame)
  const animated=frame!=null
  const story=stories[id],step=animated?Math.min(2,Math.floor(frame/66)):0,t=animated?frame%66:65
  const [title,detail]=story.steps[step]
