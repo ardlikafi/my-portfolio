@@ -70,89 +70,115 @@ function files(step,u){
 // The traces are schematic, with no simulated readings or diagnostic score.
 function stressPrint(frame){
  const poster=frame==null, f=poster?300:frame
- const ink='#171512',paper='#f4efe4',red='#d63a22',sage='#8fae9b',gold='#c9a227',muted='#6f6a5f'
  const cuts=[0,72,168,252], chapter=cuts.findLastIndex(x=>x<=f), t=f-cuts[chapter]
  const [title,detail]=stories['03'].steps[chapter]
- const show=poster?1:ease(t/14)*(chapter===3?1:ease((cuts[chapter+1]-f)/12))
+ const scenes=[
+  {bg:'#04231c',stage:'#0a4a38',glow:'#2ee6a8',accent:'#ffd166',word:'SCAN'},
+  {bg:'#2b0a2e',stage:'#5b1454',glow:'#ff5da2',accent:'#7ef0d4',word:'SIGNALS'},
+  {bg:'#3a1402',stage:'#8a3403',glow:'#ffb703',accent:'#8ecae6',word:'MATRIX'},
+  {bg:'#032b16',stage:'#067a3d',glow:'#b6ff5e',accent:'#ffffff',word:'15%'}
+ ]
+ const s=scenes[chapter]
+ const pop=poster?1:.82+.18*ease(t/16)
+ const tilt=[-9,7,-6,5][chapter]+Math.sin(f/22)*1.6
+ const bob=Math.sin(f/14)*5
  const blink=poster?0:Math.max(0,1-Math.abs((f%54)-27)/5)
- const scan=poster?0:(f%72)/72
+ const scan=poster?.5:(f%72)/72
  const pulse=72+Math.round(Math.sin(f/9)*2)
- const trace=(d,start,color,w=3)=> <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-Math.min(1,Math.max(0,(f-start)/46))}/>
- const face=(x,y,scale,opacity=1)=><g opacity={opacity} transform={`translate(${x} ${y}) scale(${scale})`}>
-  <ellipse cx="0" cy="0" rx="62" ry="78" fill="#fffaf0" stroke={ink} strokeWidth="3"/>
-  <path d="M-62-18Q-58-82 0-80Q58-82 62-18Q34-48 0-42Q-34-48-62-18Z" fill={ink}/>
-  <rect x="-34" y="-38" width="68" height="24" fill="none" stroke={red} strokeWidth="2.5" strokeDasharray="5 4"/>
-  <text x="0" y="-44" textAnchor="middle" fontSize="10" fontWeight="700" letterSpacing="1.5" fill={red}>FOREHEAD ROI</text>
-  {[-22,22].map(cx=><g key={cx}><path d={`M${cx-14} 8Q${cx} ${8-13*(1-blink)} ${cx+14} 8Q${cx} ${8+11*(1-blink)} ${cx-14} 8`} fill="none" stroke={ink} strokeWidth="3"/><circle cx={cx} cy="8" r={4*(1-blink)} fill={ink}/></g>)}
-  <path d="M0 14v22q-5 7 4 8M-16 58q16 10 32 0" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round"/>
-  {[-48,-30,30,48].map(cx=><circle key={cx} cx={cx} cy={34+Math.abs(cx)/4} r="2.5" fill={sage}/>)}
-  <path d={`M-72 ${-66+scan*132}H72`} stroke={red} strokeWidth="2" opacity={chapter===0?.75:0}/>
-  <path d="M-78-58v-18h18M60-76h18v18M78 58v18H60M-60 76H-78V58" fill="none" stroke={ink} strokeWidth="3"/>
- </g>
- return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif" fill={ink}>
-  <defs><linearGradient id="stressPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f8f3e8"/><stop offset="1" stopColor="#e9e0cf"/></linearGradient></defs>
-  <rect width="480" height="360" fill="url(#stressPaper)"/>
-  {Array.from({length:9},(_,i)=><path key={i} d={`M${i*60} 0V360M0 ${i*45}H480`} stroke="#171512" strokeOpacity=".045"/>)}
-  <rect x="18" y="16" width="444" height="328" fill="none" stroke={ink} strokeWidth="1.5"/>
-  <text x="34" y="42" fontSize="11" fontWeight="800" letterSpacing="2.4">STRESSSIGHT</text>
-  <text x="446" y="42" textAnchor="end" fontSize="10" letterSpacing="1.8" fill={muted}>CONTACTLESS ESTIMATION</text>
-  <path d="M34 54H446" stroke={red} strokeWidth="2"/>
-  <g className="printSubject">
-   {chapter<2 && <>
-    {face(chapter===0?240:118,142,chapter===0?1:.82,1)}
-    {chapter===1 && <g opacity={ease(t/16)}>
-     <text x="220" y="82" fontSize="13" fontWeight="800" letterSpacing="1.6">rPPG · CHROM</text>
-     <path d="M220 112H446" stroke={ink} strokeOpacity=".18"/>
-     {trace('M220 118q10 0 14-20t16 8q4 8 10 4t16 10q10 0 14-22t16 8q4 8 10 4t16 10q10 0 14-22t16 8q4 8 10 4t16 10h36',76,red,3.5)}
-     <text x="220" y="142" fontSize="22" fontWeight="800">{pulse} BPM</text><text x="312" y="142" fontSize="12" fill={muted}>demo pulse</text>
-     <text x="220" y="178" fontSize="13" fontWeight="800" letterSpacing="1.6">EYE ASPECT RATIO</text>
-     <path d="M220 204H446" stroke={ink} strokeOpacity=".18"/>
-     {trace('M220 204h62c12 0 10 24 22 24s10-24 24-24h54c12 0 10 24 22 24s10-24 24-24h18',104,sage,3.5)}
-     <text x="220" y="252" fontSize="22" fontWeight="800">16 / min</text><text x="306" y="252" fontSize="12" fill={muted}>demo blinks · no microsleep</text>
-    </g>}
-    {chapter===0 && <g opacity={ease(t/16)} fontSize="11" letterSpacing="1.4" fill={muted}>
-     <text x="62" y="92">FACE MESH</text><text x="446" y="92" textAnchor="end">468 LANDMARKS</text>
-     <text x="62" y="226">FRONT CAMERA</text><text x="446" y="226" textAnchor="end">ON DEVICE</text>
-    </g>}
-   </>}
-   {chapter===2 && <g opacity={ease(t/14)}>
-    {['O1','O2','O3'].map((label,i)=><text key={label} x={104+i*58} y="82" textAnchor="middle" fontSize="14" fontWeight="800" fill={i===0?red:muted}>{label}</text>)}
-    {['C1','C2','C3'].map((label,row)=><g key={label}>
-     <text x="48" y={125+row*58} fontSize="14" fontWeight="800" fill={row===1?red:muted}>{label}</text>
-     {[0,1,2].map(col=>{const hit=row===1&&col===0;return <g key={col}>
-      <rect x={76+col*58} y={94+row*58} width="50" height="50" fill={hit&&t>48?red:row===1||col===0?'#e7ddc9':'#fffaf0'} stroke={hit?red:ink} strokeOpacity={hit?1:.35} strokeWidth={hit?2.5:1}/>
-      {hit&&t>48&&<path d="M90 177l8 8 16-18" fill="none" stroke="#fffaf0" strokeWidth="4" strokeLinecap="round"/>}
-     </g>})}
-    </g>)}
-    <g transform="translate(286 92)">
-     <text fontSize="11" fontWeight="800" letterSpacing="2" fill={muted}>DEMO INPUT</text>
-     <text y="38" fontSize="24" fontWeight="800">72 BPM</text><text y="62" fontSize="14" fill={muted}>Pulse class → C2</text>
-     <text y="104" fontSize="24" fontWeight="800">16 blinks/min</text><text y="128" fontSize="14" fill={muted}>Eye class → O1</text>
-     <path d="M0 148h150" stroke={gold} strokeWidth="3"/>
-     <text y="172" fontSize="13" fontWeight="700">Intersection C2 × O1</text>
-    </g>
-   </g>}
-   {chapter===3 && <g opacity={ease(t/16)}>
-    {face(112,148,.72,.95)}
-    <text x="220" y="92" fontSize="11" fontWeight="800" letterSpacing="2.2" fill={muted}>DEMO ESTIMATE</text>
-    <text x="216" y="166" fontSize="76" fontWeight="900" letterSpacing="-4">15%</text>
-    <text x="220" y="196" fontSize="17" fontWeight="700">Low stress indication</text>
-    <path d="M220 216h210" stroke="#171512" strokeOpacity=".18" strokeWidth="6"/><path d={`M220 216h${210*.15*ease(t/34)}`} stroke={sage} strokeWidth="6"/>
-    <text x="220" y="246" fontSize="13" fill={muted}>Research screening only</text>
-    <text x="220" y="266" fontSize="13" fontWeight="700" fill={red}>Not a medical diagnosis</text>
-   </g>}
+ const show=poster?1:ease(t/12)*(chapter===3?1:ease((cuts[chapter+1]-f)/10))
+ const chip=(x,y,label,sub,delay,fill)=>{const dy=Math.sin((f+delay)/13)*6,dx=Math.cos((f+delay)/19)*4;return <g transform={`translate(${x+dx} ${y+dy}) rotate(${Math.sin((f+delay)/24)*4})`} opacity={poster?1:ease((t-delay/3)/14)}>
+  <rect x="-58" y="-24" width="116" height="48" rx="16" fill={fill} stroke="#ffffff" strokeOpacity=".55"/>
+  <rect x="-58" y="-24" width="116" height="20" rx="10" fill="#ffffff" opacity=".22"/>
+  <text textAnchor="middle" y="-2" fontSize="17" fontWeight="900" fill="#102018">{label}</text>
+  <text textAnchor="middle" y="15" fontSize="10" fontWeight="700" letterSpacing="1.2" fill="#102018" opacity=".72">{sub}</text></g>}
+ const screen=()=>{
+  if(chapter===0) return <g>
+   <circle cx="0" cy="-58" r="42" fill="url(#stressChrome)"/>
+   <path d="M-42-58Q-10-96 30-72Q52-40 18-22Q-28-8-42-58Z" fill="#ffffff" opacity=".35"/>
+   <ellipse cx="0" cy="34" rx="38" ry="48" fill="#fff7ea"/>
+   <path d="M-38 22Q-34-16 0-14Q34-16 38 22Q18 2 0 6Q-18 2-38 22Z" fill="#171512"/>
+   <rect x="-22" y="-4" width="44" height="16" fill="none" stroke="#ff3b30" strokeWidth="2.5" strokeDasharray="5 3"/>
+   {[-14,14].map(cx=><g key={cx}><path d={`M${cx-9} 34Q${cx} ${34-8*(1-blink)} ${cx+9} 34Q${cx} ${34+7*(1-blink)} ${cx-9} 34`} fill="none" stroke="#171512" strokeWidth="2.5"/><circle cx={cx} cy="34" r={3*(1-blink)} fill="#171512"/></g>)}
+   <path d="M-10 62q10 7 20 0" fill="none" stroke="#171512" strokeWidth="2.5" strokeLinecap="round"/>
+   <path d={`M-52 ${-34+scan*118}H52`} stroke={s.glow} strokeWidth="3" strokeLinecap="round"/>
+   <text y="112" textAnchor="middle" fontSize="15" fontWeight="900" fill="#ffffff">StressSight</text>
+   <text y="128" textAnchor="middle" fontSize="8" letterSpacing="1.6" fill="#ffffff" opacity=".75">FOREHEAD ROI · FACE MESH</text>
   </g>
+  if(chapter===1) return <g>
+   <text x="-52" y="-104" fontSize="11" fontWeight="900" letterSpacing="1.6" fill={s.accent}>rPPG · CHROM</text>
+   <path d="M-52-72q8 0 12-24t14 10q4 8 10 4t14 12q8 0 12-26t14 10q4 8 10 4t14 12h16" fill="none" stroke={s.glow} strokeWidth="4" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/42)}/>
+   <text x="-52" y="-34" fontSize="30" fontWeight="950" fill="#ffffff">{pulse} BPM</text>
+   <text x="-52" y="-14" fontSize="10" fill="#ffffff" opacity=".7">demo pulse signal</text>
+   <path d="M-52 8H56" stroke="#ffffff" strokeOpacity=".25"/>
+   <text x="-52" y="36" fontSize="11" fontWeight="900" letterSpacing="1.6" fill={s.accent}>EYE ASPECT RATIO</text>
+   <path d="M-52 66h34c10 0 8 20 18 20s8-20 20-20h36" fill="none" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease((t-18)/42)}/>
+   <text x="-50" y="122" fontSize="24" fontWeight="950" fill="#ffffff">16 / min</text>
+   
+  </g>
+  if(chapter===2) return <g>
+   <text x="-52" y="-112" fontSize="11" fontWeight="900" letterSpacing="1.6" fill="#ffffff">3 × 3 DECISION</text>
+   {['O1','O2','O3'].map((l,i)=><text key={l} x={-32+i*36} y="-88" textAnchor="middle" fontSize="12" fontWeight="900" fill={i===0?s.glow:'#ffffff'} opacity={i===0?1:.65}>{l}</text>)}
+   {[0,1,2].map(row=><g key={row}><text x="-56" y={-48+row*38} fontSize="12" fontWeight="900" fill={row===1?s.glow:'#ffffff'} opacity={row===1?1:.65}>{'C'+(row+1)}</text>
+    {[0,1,2].map(col=>{const hit=row===1&&col===0;return <rect key={col} x={-48+col*36} y={-76+row*38} width="32" height="32" rx="8" fill={hit&&t>44?s.glow:row===1||col===0?'#ffffff':'#ffffff'} opacity={hit?1:row===1||col===0?.42:.16} stroke="#ffffff" strokeOpacity=".5"/>})}</g>)}
+   <text x="-50" y="72" fontSize="15" fontWeight="900" fill="#ffffff">72 BPM → C2</text>
+   <text x="-50" y="98" fontSize="15" fontWeight="900" fill="#ffffff">16 blinks → O1</text>
+   <rect x="-52" y="112" width="108" height="24" rx="12" fill={s.glow}/>
+   <text y="128" textAnchor="middle" fontSize="12" fontWeight="950" fill="#231303">C2 × O1</text>
+  </g>
+  return <g>
+   <text x="-52" y="-108" fontSize="11" fontWeight="900" letterSpacing="2" fill={s.glow}>DEMO ESTIMATE</text>
+   <text x="-54" y="-28" fontSize="64" fontWeight="950" letterSpacing="-3" fill="#ffffff">15%</text>
+   <text x="-52" y="2" fontSize="16" fontWeight="800" fill="#ffffff">Low stress</text>
+   <text x="-52" y="24" fontSize="16" fontWeight="800" fill="#ffffff">indication</text>
+   <rect x="-52" y="44" width="108" height="10" rx="5" fill="#ffffff" opacity=".25"/>
+   <rect x="-52" y="44" width={108*.15*ease(t/34)} height="10" rx="5" fill={s.glow}/>
+   <text x="-52" y="86" fontSize="10.5" fill="#ffffff" opacity=".8">Research screening only</text>
+   <text x="-50" y="106" fontSize="10" fontWeight="800" fill={s.glow}>Not a medical diagnosis</text>
+  </g>
+ }
+ return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif">
+  <defs>
+   <radialGradient id="stressStage" cx=".5" cy=".38" r=".85"><stop offset="0" stopColor={s.stage}/><stop offset=".62" stopColor={s.bg}/><stop offset="1" stopColor="#020604"/></radialGradient>
+   <linearGradient id="stressPhone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3c4652"/><stop offset=".35" stopColor="#0b0f14"/><stop offset=".72" stopColor="#232b35"/><stop offset="1" stopColor="#05070a"/></linearGradient>
+   <linearGradient id="stressScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={s.stage}/><stop offset="1" stopColor="#07110d"/></linearGradient>
+   <radialGradient id="stressChrome" cx=".32" cy=".25" r=".9"><stop offset="0" stopColor="#ffffff"/><stop offset=".38" stopColor="#9fe8c8"/><stop offset=".72" stopColor="#2e7d68"/><stop offset="1" stopColor="#123c33"/></radialGradient>
+   <filter id="stressBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+   <filter id="stressSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="480" height="360" fill="url(#stressStage)"/>
+  <text x={240+Math.sin(f/30)*10} y="118" textAnchor="middle" fontSize={chapter===3?118:82} fontWeight="950" letterSpacing="-4" fill="none" stroke="#ffffff" strokeOpacity=".16" strokeWidth="2">{s.word}</text>
+  <rect x="34" y="24" width="412" height="272" rx="34" fill="none" stroke={s.glow} strokeOpacity=".75" strokeWidth="2"/>
+  <rect x="52" y="40" width="376" height="240" rx="28" fill="#ffffff" opacity=".05" stroke="#ffffff" strokeOpacity=".18"/>
+  <path d="M110 280V150Q110 58 240 58Q370 58 370 150V280" fill="none" stroke={s.glow} strokeOpacity=".38" strokeWidth="14" filter="url(#stressSoft)"/>
+  {Array.from({length:18},(_,i)=><circle key={i} cx={48+(i*67)%384} cy={44+(i*41+f*.35)%232} r={i%4===0?3:1.7} fill={s.glow} opacity={.28+.5*Math.abs(Math.sin((f+i*17)/18))}/>)}
+  <ellipse cx="240" cy="292" rx="128" ry="20" fill="#000000" opacity=".5" filter="url(#stressBlur)"/>
+  <g transform={`translate(240 ${154+bob}) rotate(${tilt}) scale(${pop*.9})`}>
+   <rect x="-72" y="-142" width="144" height="284" rx="30" fill="url(#stressPhone)" stroke="#ffffff" strokeOpacity=".35"/>
+   <rect x="-62" y="-132" width="124" height="264" rx="23" fill="url(#stressScreen)"/>
+   <rect x="-24" y="-126" width="48" height="13" rx="6.5" fill="#05070a"/>
+   <g transform="translate(0 2)">{screen()}</g>
+   <path d="M-58-128L8-128L-42 128L-60 128Z" fill="#ffffff" opacity=".13"/>
+   <path d="M28-128L48-128L-4 128L-18 128Z" fill="#ffffff" opacity=".07"/>
+   <rect x="-72" y="-142" width="144" height="284" rx="30" fill="none" stroke={s.glow} strokeOpacity=".55" strokeWidth="2"/>
+  </g>
+  {chip(96,92,chapter===3?'15%':'72 BPM',chapter===3?'DEMO RESULT':'PULSE · CHROM',0,'#fff3c4')}
+  {chip(384,104,'16 / min','EAR BLINKS',18,'#d8ffe9')}
+  {chip(94,238,'C2 × O1','MATRIX HIT',36,'#ffe0ec')}
+  {chip(386,242,'ROI','FOREHEAD',54,'#e2e8ff')}
+  <ellipse cx="72" cy="330" rx="130" ry="34" fill={s.glow} opacity=".24" filter="url(#stressBlur)"/>
+  <ellipse cx="414" cy="326" rx="140" ry="38" fill="#ffffff" opacity=".16" filter="url(#stressBlur)"/>
+  <circle cx="28" cy="300" r="34" fill={s.accent} opacity=".34" filter="url(#stressBlur)"/>
+  <circle cx="456" cy="286" r="42" fill={s.glow} opacity=".3" filter="url(#stressBlur)"/>
   {!poster && <>
-   <g opacity={show} transform={`translate(0 ${(1-show)*8})`}>
-    <text x="34" y="306" fontSize="27" fontWeight="850" letterSpacing="-.8">{title}</text>
-    <text x="34" y="330" fontSize="15" fill={muted}>{detail}</text>
+   <g opacity={show} transform={`translate(0 ${(1-show)*10})`}>
+    <text x="28" y="326" fontSize="27" fontWeight="950" letterSpacing="-.8" fill="#ffffff">{title}</text>
+    <text x="28" y="348" fontSize="14.5" fontWeight="650" fill="#ffffff" opacity=".82">{detail}</text>
    </g>
-   <path d="M34 342H446" stroke={ink} strokeOpacity=".18" strokeWidth="2"/>
-   <path d={`M34 342h${412*f/(stressFrames-1)}`} stroke={red} strokeWidth="2"/>
+   <path d="M360 342H452" stroke="#ffffff" strokeOpacity=".28" strokeWidth="3" strokeLinecap="round"/>
+   <path d={`M360 342h${92*f/(stressFrames-1)}`} stroke={s.glow} strokeWidth="3" strokeLinecap="round"/>
   </>}
  </svg>
 }
-
 export function workArt(id,frame){
  if(id==='03') return stressPrint(frame)
  const animated=frame!=null
