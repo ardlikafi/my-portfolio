@@ -4,7 +4,7 @@ export const kingFrames=420
 const stories = {
  '01': {
   steps:[
-   ['The website, on stage','Hero, ticker and floor type in one frame'],
+   ['The website, on stage','Hero and live ticker, large and clear'],
    ['Kenapa Harus Saham?','A journey path turns reasons into a story'],
    ['Kisah Perjalanan Mas Jo','Timeline dots carry the founder story'],
    ['Mari Tumbuh Bersama Kami','The chart closes with proof, not promises'],
@@ -32,61 +32,53 @@ const stories = {
 
 const stressFace='data:image/webp;base64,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'
 const ease = x=>1-(1-Math.max(0,Math.min(1,x)))**3
-// Clean premium stage: the real website large in a browser, elegant floor
-// type beneath it, and a proper closing card instead of a hard stop.
-function stage({f,poster,chapter,t,cuts,total,title,detail,bg,glow,accent,floor,word,url,children,closing}){
+// Safe-grid stage: browser owns the upper zone, caption owns the lower
+// band, nothing shares space. No floor type, no corner overlays.
+function stage({f,poster,chapter,t,cuts,total,title,detail,bg,glow,accent,word,url,children,closing,premium}){
  const end=chapter===4
- const pop=poster?1:.94+.06*ease(t/18)
- const tilt=([-1.4,1,-.8,.6,0][chapter]||0)+Math.sin(f/30)*.3
- const bob=Math.sin(f/20)*2.5
- const show=poster?1:ease(t/12)*(end?0:ease((cuts[chapter+1]-f)/10))
- const shrink=end?1-.22*ease(t/22):1
- const browserFade=end?1-ease(t/20):1
- const cardIn=end?ease((t-12)/18):0
- const veil=poster?0:Math.max(1-ease(f/14),end?ease((t-64)/18):0)
- const floorSize=Math.min(96,Math.floor(330/(floor.length*.92)))
+ const pop=poster?1:.96+.04*ease(t/18)
+ const show=poster?1:ease(t/12)*(end?1:ease((cuts[chapter+1]-f)/10))
+ const browserFade=end?1-ease(t/18):1
+ const cardIn=end?ease((t-10)/18):0
+ const veil=poster?0:Math.max(1-ease(f/14),end?ease((t-66)/18):0)
  const idw=word.replace(/\W/g,'')
  return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif">
   <defs>
-   <radialGradient id={`stg${idw}`} cx=".5" cy=".3" r=".95"><stop offset="0" stopColor={glow}/><stop offset=".5" stopColor={bg}/><stop offset="1" stopColor="#020604"/></radialGradient>
-   <linearGradient id={`flr${idw}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={accent}/><stop offset=".5" stopColor="#ffffff"/><stop offset="1" stopColor={accent}/></linearGradient>
-   <filter id={`blr${idw}`} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+   <radialGradient id={`stg${idw}`} cx=".5" cy=".28" r=".95"><stop offset="0" stopColor={glow}/><stop offset=".55" stopColor={bg}/><stop offset="1" stopColor="#020604"/></radialGradient>
+   <linearGradient id={`gld${idw}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8a6a2f"/><stop offset=".5" stopColor="#e8c87a"/><stop offset="1" stopColor="#8a6a2f"/></linearGradient>
+   <filter id={`blr${idw}`} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
   </defs>
   <rect width="480" height="360" fill={`url(#stg${idw})`}/>
-  <path d="M28 258H452" stroke="#ffffff" strokeOpacity=".14"/>
-  <g transform="translate(240 292) scale(1 .34)" opacity={end?.55+.45*cardIn:1}>
-   <text textAnchor="middle" fontSize={floorSize} fontWeight="850" letterSpacing="3" fill="#000000" opacity=".45" transform="translate(0 7)">{floor}</text>
-   <text textAnchor="middle" fontSize={floorSize} fontWeight="850" letterSpacing="3" fill={`url(#flr${idw})`} opacity=".94">{floor}</text>
-  </g>
-  <ellipse cx="240" cy="252" rx="158" ry="13" fill="#000000" opacity={.5*browserFade} filter={`url(#blr${idw})`}/>
-  <g opacity={browserFade} transform={`translate(240 ${128+bob-(end?14*ease(t/22):0)}) rotate(${tilt}) scale(${pop*.94*shrink})`}>
-   <rect x="-168" y="-118" width="336" height="236" rx="18" fill="#0b0f14" stroke="#ffffff" strokeOpacity=".35"/>
-   <rect x="-160" y="-110" width="320" height="220" rx="12" fill="#ffffff"/>
-   <rect x="-160" y="-110" width="320" height="26" rx="12" fill="#111827"/>
-   {[-146,-132,-118].map((x,i)=><circle key={x} cx={x} cy="-97" r="4" fill={['#f87171','#fbbf24','#34d399'][i]}/>)}
-   <rect x="-96" y="-105" width="192" height="16" rx="8" fill="#ffffff" opacity=".14"/>
-   <text x="0" y="-94" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff" opacity=".85">{url}</text>
+  {premium && <rect x="18" y="14" width="444" height="332" rx="22" fill="none" stroke={`url(#gld${idw})`} strokeOpacity=".55"/>}
+  <ellipse cx="240" cy="248" rx="150" ry="10" fill="#000000" opacity={.45*browserFade} filter={`url(#blr${idw})`}/>
+  <g opacity={browserFade} transform={`translate(240 ${126-(end?10*ease(t/20):0)}) scale(${pop*.95*(end?1-.18*ease(t/20):1)})`}>
+   <rect x="-172" y="-120" width="344" height="240" rx="18" fill="#0b0f14" stroke={premium?`url(#gld${idw})`:'#ffffff'} strokeOpacity={premium?.9:.35}/>
+   <rect x="-164" y="-112" width="328" height="224" rx="12" fill="#ffffff"/>
+   <rect x="-164" y="-112" width="328" height="26" rx="12" fill="#111827"/>
+   {[-150,-136,-122].map((x,i)=><circle key={x} cx={x} cy="-99" r="4" fill={['#f87171','#fbbf24','#34d399'][i]}/>)}
+   <rect x="-98" y="-107" width="196" height="16" rx="8" fill="#ffffff" opacity=".14"/>
+   <text x="0" y="-96" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff" opacity=".85">{url}</text>
    <g>{children}</g>
-   <path d="M-156-106L-40-106L-130 106L-158 106Z" fill="#ffffff" opacity=".08"/>
   </g>
-  {end && <g opacity={cardIn} transform={`translate(240 ${118+(1-cardIn)*16}) scale(${.92+.08*cardIn})`}>
-   <rect x="-34" y="-72" width="68" height="68" rx="20" fill={accent}/>
-   <rect x="-34" y="-72" width="68" height="30" rx="20" fill="#ffffff" opacity=".22"/>
-   <text y="-26" textAnchor="middle" fontSize={closing.mark.length>1?26:34} fontWeight="950" fill="#0b0f14">{closing.mark}</text>
-   <text y="34" textAnchor="middle" fontSize="38" fontWeight="950" letterSpacing="-1.2" fill="#ffffff">{closing.name}</text>
-   <text y="60" textAnchor="middle" fontSize="15" fontWeight="600" fill="#ffffff" opacity=".78">{closing.tag}</text>
-   <g opacity={ease((t-30)/16)}>
-    <rect x="-92" y="78" width="184" height="36" rx="18" fill="#ffffff"/>
-    <text y="101" textAnchor="middle" fontSize="14.5" fontWeight="900" fill="#0b0f14">{closing.cta}</text>
+  {end && <g opacity={cardIn} transform={`translate(240 ${112+(1-cardIn)*14}) scale(${.94+.06*cardIn})`}>
+   <rect x="-32" y="-70" width="64" height="64" rx="19" fill={premium?`url(#gld${idw})`:accent}/>
+   <rect x="-32" y="-70" width="64" height="28" rx="19" fill="#ffffff" opacity=".22"/>
+   <text y="-26" textAnchor="middle" fontSize={closing.mark.length>1?25:33} fontWeight="950" fill="#0b0f14">{closing.mark}</text>
+   <text y="32" textAnchor="middle" fontSize="36" fontWeight="950" letterSpacing="-1.2" fill="#ffffff" fontFamily={premium?'Georgia,serif':'Inter,Arial,sans-serif'}>{closing.name}</text>
+   <text y="56" textAnchor="middle" fontSize="14.5" fontWeight="600" fill="#ffffff" opacity=".8">{closing.tag}</text>
+   <g opacity={ease((t-28)/16)}>
+    <rect x="-90" y="72" width="180" height="34" rx="17" fill="#ffffff"/>
+    <text y="94" textAnchor="middle" fontSize="14" fontWeight="900" fill="#0b0f14">{closing.cta}</text>
    </g>
   </g>}
+  <path d="M28 272H452" stroke={premium?`url(#gld${idw})`:'#ffffff'} strokeOpacity={premium?.8:.18}/>
   {!poster && <>
-   <g opacity={show} transform={`translate(0 ${(1-show)*8})`}>
-    <text x="28" y="330" fontSize="23" fontWeight="900" letterSpacing="-.6" fill="#ffffff">{title}</text>
-    <text x="28" y="350" fontSize="13" fontWeight="600" fill="#ffffff" opacity=".78">{detail}</text>
+   <g opacity={show}>
+    <text x="28" y="302" fontSize="22" fontWeight="900" letterSpacing="-.6" fill="#ffffff">{title}</text>
+    <text x="28" y="326" fontSize="13" fontWeight="600" fill="#ffffff" opacity=".78">{detail}</text>
    </g>
-   <path d="M376 342H452" stroke="#ffffff" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
-   <path d={`M376 342h${76*f/(total-1)}`} stroke={accent} strokeWidth="3" strokeLinecap="round"/>
+   <path d="M376 320H452" stroke="#ffffff" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round"/>
+   <path d={`M376 320h${76*f/(total-1)}`} stroke={accent} strokeWidth="3" strokeLinecap="round"/>
   </>}
   {veil>0 && <rect width="480" height="360" fill={bg} opacity={veil}/>}
  </svg>
@@ -97,11 +89,11 @@ function calmPrint(frame){
  const cuts=[0,84,168,252,336], chapter=cuts.findLastIndex(x=>x<=f), t=f-cuts[chapter]
  const [title,detail]=stories['01'].steps[chapter]
  const scenes=[
-  {bg:'#0a2e12',glow:'#65a30d',accent:'#a3e635',floor:'CALM',word:'MERAPAT'},
-  {bg:'#03231b',glow:'#059669',accent:'#34d399',floor:'SAHAM',word:'KENAPA'},
-  {bg:'#2a1602',glow:'#b45309',accent:'#f59e0b',floor:'JOURNEY',word:'MAS JO'},
-  {bg:'#041e2e',glow:'#0284c7',accent:'#38bdf8',floor:'TUMBUH',word:'TUMBUH'},
-  {bg:'#0a2e12',glow:'#65a30d',accent:'#a3e635',floor:'CALM',word:'CALMEND'}
+  {bg:'#0a2e12',glow:'#65a30d',accent:'#a3e635',word:'MERAPAT'},
+  {bg:'#03231b',glow:'#059669',accent:'#34d399',word:'KENAPA'},
+  {bg:'#2a1602',glow:'#b45309',accent:'#f59e0b',word:'MAS JO'},
+  {bg:'#041e2e',glow:'#0284c7',accent:'#38bdf8',word:'TUMBUH'},
+  {bg:'#0a2e12',glow:'#65a30d',accent:'#a3e635',word:'CALMEND'}
  ]
  const s=scenes[chapter]
  const ticker=(y)=>{const off=-((f*1.6)%96);return <g>
@@ -112,23 +104,23 @@ function calmPrint(frame){
   <rect x="-160" y="-84" width="320" height="22" fill="#ffffff"/>
   <rect x="-150" y="-78" width="12" height="12" rx="3" fill="#111827"/>
   <text x="-134" y="-68" fontSize="8.5" fontWeight="950" letterSpacing="1" fill="#111827">CALM TRADING</text>
-  {['Kenapa','Kisah','Mentorship'].map((w,i)=><text key={w} x={18+i*44} y="-68" fontSize="8" fontWeight="700" fill="#374151">{w}</text>)}
+  {['Kenapa','Kisah','LCC'].map((w,i)=><text key={w} x={6+i*40} y="-68" fontSize="8" fontWeight="700" fill="#374151">{w}</text>)}
   <rect x="112" y="-80" width="38" height="15" rx="7.5" fill="#111827"/>
   <text x="131" y="-69.5" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#ffffff">Join →</text>
  </g>
  const web=()=>{
-  if(chapter===0) return <g>{ticker(-84)}{nav}
+  if(chapter===0) return <g>{nav}
    {Array.from({length:26},(_,i)=><circle key={i} cx={-140+(i*53)%280} cy={-44+(i*29)%110} r={i%5===0?2.4:1.3} fill="#a3e635" opacity={.35+.45*Math.abs(Math.sin((f+i*13)/16))}/>)}
    <text x="0" y="-34" textAnchor="middle" fontSize="8" fontWeight="900" letterSpacing="2" fill="#65a30d">KEEP CALM AND TRADING</text>
    <text x="0" y="-2" textAnchor="middle" fontSize="27" fontWeight="950" letterSpacing="-1" fill="#111827" opacity={poster?1:ease(t/14)}>Semua Trader Saham,</text>
    <text x="0" y="28" textAnchor="middle" fontSize="27" fontWeight="950" letterSpacing="-1" fill="#111827" opacity={poster?1:ease((t-10)/14)}>Merapat!</text>
    <text x="0" y="48" textAnchor="middle" fontSize="9" fill="#6b7280">Rumahnya investor dan trader Indonesia ngobrolin dunia saham</text>
-   <rect x="-58" y="58" width="72" height="20" rx="10" fill="#111827"/>
-   <text x="-22" y="71.5" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">Gas Merapat</text>
-   <text x="52" y="71.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#374151">Perjalanan Mas Jo →</text>
+   <rect x="-118" y="58" width="72" height="20" rx="10" fill="#111827"/>
+   <text x="-82" y="71.5" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">Gas Merapat</text>
+   <text x="48" y="71.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#374151">Perjalanan Mas Jo →</text>
    {ticker(95)}
   </g>
-  if(chapter===1){const labels=[['Mental Upgrade',-118,-6],['Jadi Owner',-52,16],['Auto Melek',58,-2],['Duit Produktif',-116,52],['Modal Receh',-30,66]]
+  if(chapter===1){const labels=[['Mental Upgrade',-104,2],['Jadi Owner',-18,26],['Auto Melek',82,2],['Duit Produktif',-84,62],['Modal Receh',36,72]]
    return <g>{nav}
    <text x="0" y="-34" textAnchor="middle" fontSize="21" fontWeight="950" letterSpacing="-.6" fill="#111827">Kenapa Harus Saham?</text>
    <text x="0" y="-18" textAnchor="middle" fontSize="8.5" fill="#6b7280">Bukan sekadar cari cuan, tapi cara paling masuk akal membangun aset</text>
@@ -143,7 +135,7 @@ function calmPrint(frame){
    <text x="0" y="-18" textAnchor="middle" fontSize="8.5" fill="#6b7280">Dari modal pas-pasan saat kuliah sampai membangun ekosistem Calm Trading</text>
    {Array.from({length:40},(_,i)=><circle key={i} cx={-148+(i*37)%296} cy={6+(i*23)%84} r="1.2" fill="#9ca3af" opacity=".55"/>)}
    <path d="M-132 92C-80 92 -92 40 -36 44C20 48 4 16 58 20C104 24 108 58 136 66" fill="none" stroke="#111827" strokeWidth="2.2" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t/52)}/>
-   {[['Kuliah',-118,78],['Modal kecil',-52,30],['Belajar pasar',22,58],['Komunitas',82,8],['Calm Trading',122,52]].map(([w,x,y],i)=><g key={w} opacity={poster?1:ease((t-6-i*10)/12)}>
+   {[['Kuliah',-112,72],['Modal kecil',-56,34],['Belajar pasar',6,66],['Komunitas',66,30],['Calm Trading',118,70]].map(([w,x,y],i)=><g key={w} opacity={poster?1:ease((t-6-i*10)/12)}>
      <circle cx={x} cy={y+16} r="5" fill="#f59e0b"/><circle cx={x} cy={y+16} r="11" fill="#f59e0b" opacity=".25"/>
      <text x={x} y={y} textAnchor="middle" fontSize="10.5" fontWeight="850" fill="#111827">{w}</text></g>)}
   </g>
@@ -159,7 +151,7 @@ function calmPrint(frame){
    <path d="M-140 100L-100 94L-60 98L-18 86L26 92L70 78L140 84" fill="none" stroke="#f87171" strokeWidth="1.6" strokeDasharray="4 4" opacity=".8"/>
   </g>
  }
- return stage({f,poster,chapter,t,cuts,total:calmFrames,title,detail,bg:s.bg,glow:s.glow,accent:s.accent,floor:s.floor,word:s.word,url:'web-masjo.vercel.app',children:web(),closing:{mark:'CT',name:'Calm Trading',tag:'Keep calm and grow together',cta:'Visit live website ↗'}})
+ return stage({f,poster,chapter,t,cuts,total:calmFrames,title,detail,bg:s.bg,glow:s.glow,accent:s.accent,word:s.word,url:'web-masjo.vercel.app',children:web(),closing:{mark:'CT',name:'Calm Trading',tag:'Keep calm and grow together',cta:'Visit live website ↗'}})
 }
 
 function kingPrint(frame){
@@ -167,16 +159,16 @@ function kingPrint(frame){
  const cuts=[0,84,168,252,336], chapter=cuts.findLastIndex(x=>x<=f), t=f-cuts[chapter]
  const [title,detail]=stories['02'].steps[chapter]
  const scenes=[
-  {bg:'#101a4d',glow:'#2649eb',accent:'#7dd3fc',floor:'KING',word:'ROOM'},
-  {bg:'#2a1602',glow:'#b45309',accent:'#fbbf24',floor:'PELUANG',word:'OPPORTUNITIES'},
-  {bg:'#03231b',glow:'#059669',accent:'#34d399',floor:'DAILY',word:'SYSTEM'},
-  {bg:'#1e1b4b',glow:'#6d28d9',accent:'#c4b5fd',floor:'SYNCED',word:'SUPABASE'},
-  {bg:'#101a4d',glow:'#2649eb',accent:'#7dd3fc',floor:'KING',word:'KINGEND'}
+  {bg:'#0a1026',glow:'#1c2a5e',accent:'#e8c87a',word:'ROOM'},
+  {bg:'#14102a',glow:'#2a2150',accent:'#e8c87a',word:'OPPORTUNITIES'},
+  {bg:'#0a1a24',glow:'#17384a',accent:'#e8c87a',word:'SYSTEM'},
+  {bg:'#120e2e',glow:'#2a2150',accent:'#e8c87a',word:'SUPABASE'},
+  {bg:'#0a1026',glow:'#1c2a5e',accent:'#e8c87a',word:'KINGEND'}
  ]
  const s=scenes[chapter]
  const side=<g>
-  <rect x="-160" y="-84" width="58" height="194" fill="#0f1e5c"/>
-  <text x="-131" y="-58" textAnchor="middle" fontSize="17" fontWeight="950" fill="#ffffff">♛</text>
+  <rect x="-160" y="-84" width="58" height="194" fill="#0d1430"/>
+  <text x="-131" y="-58" textAnchor="middle" fontSize="17" fontWeight="950" fill="#e8c87a">♛</text>
   <text x="-131" y="-42" textAnchor="middle" fontSize="7.5" fontWeight="900" letterSpacing="1" fill="#ffffff" opacity=".85">KING ARDLI</text>
   {['Home','Opportunities','Daily','Notes'].map((w,i)=><g key={w}>
     <rect x="-152" y={-28+i*34} width="42" height="24" rx="8" fill="#ffffff" opacity={i===chapter||(chapter===3&&i===0)?.28:.08}/>
@@ -186,7 +178,7 @@ function kingPrint(frame){
  const web=()=>{
   if(chapter===0) return <g>{side}
    <rect x="-102" y="-84" width="262" height="194" fill="#f4f6ff"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#111827">King Ardli Room</text>
+   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">King Ardli Room</text>
    <text x="-88" y="-40" fontSize="9" fill="#6b7280">Career, income, content and daily life in one room</text>
    {[['Opportunities','139 resources','#2649eb'],['Daily System','4 areas today','#059669'],['Catatan K-Conk','Fresh notes','#b45309']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*10)/12)}>
      {card(-88+i*84,-26,76,74)}
@@ -199,7 +191,7 @@ function kingPrint(frame){
   </g>
   if(chapter===1) return <g>{side}
    <rect x="-102" y="-84" width="262" height="194" fill="#fffaf0"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#111827">Opportunities</text>
+   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">Opportunities</text>
    <text x="-88" y="-40" fontSize="9" fill="#6b7280">Verified roles, resources and next actions</text>
    {[['Frontend freelance','Remote · Apply','#b45309'],['UI reference library','139 sites','#2649eb'],['Affiliate test','One product first','#059669']].map(([w,sub,c],i)=><g key={w} opacity={poster?1:ease((t-8-i*11)/12)} transform={`translate(${18*(1-ease((t-8-i*11)/16))} 0)`}>
      {card(-88,-26+i*44,244,36)}
@@ -211,7 +203,7 @@ function kingPrint(frame){
   </g>
   if(chapter===2) return <g>{side}
    <rect x="-102" y="-84" width="262" height="194" fill="#f0fdf7"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#111827">Daily System</text>
+   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">Daily System</text>
    <text x="-88" y="-40" fontSize="9" fill="#6b7280">Minimum, standard, bonus. Baseline before targets</text>
    {[['Badan','#059669',.8],['Pikiran','#2649eb',.62],['Skill','#b45309',.72],['Hidup','#6d28d9',.54]].map(([w,c,v],i)=><g key={w} opacity={poster?1:ease((t-8-i*9)/12)}>
      {card(-88+i*62,-26,54,86)}
@@ -224,7 +216,7 @@ function kingPrint(frame){
   </g>
   return <g>{side}
    <rect x="-102" y="-84" width="262" height="194" fill="#f5f3ff"/>
-   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#111827">Synced everywhere</text>
+   <text x="-88" y="-56" fontSize="19" fontWeight="950" letterSpacing="-.6" fill="#141a33" fontFamily="Georgia,serif">Synced everywhere</text>
    <text x="-88" y="-40" fontSize="9" fill="#6b7280">Autosave and realtime across devices</text>
    {[['Mac','Saved',-58],['Phone','Realtime',34],['Pad','Synced',-58]].map(([w,sub,x],i)=><g key={w} opacity={poster?1:ease((t-8-i*11)/12)}>
      {card(x,-22+i*42,92,34)}
@@ -235,7 +227,7 @@ function kingPrint(frame){
    <circle cx={22+34*Math.sin(f/18)} cy={34+18*Math.cos(f/18)} r="5" fill="#c4b5fd"/>
   </g>
  }
- return stage({f,poster,chapter,t,cuts,total:kingFrames,title,detail,bg:s.bg,glow:s.glow,accent:s.accent,floor:s.floor,word:s.word,url:'self-management-website.vercel.app',children:web(),closing:{mark:'♛',name:'King Ardli Room',tag:'One room for the whole day',cta:'Open the room ↗'}})
+ return stage({f,poster,chapter,t,cuts,total:kingFrames,title,detail,bg:s.bg,glow:s.glow,accent:s.accent,word:s.word,url:'self-management-website.vercel.app',children:web(),premium:true,closing:{mark:'♛',name:'King Ardli Room',tag:'One room for the whole day',cta:'Open the room ↗'}})
 }
 
 // A single moving portrait keeps the two signals tied to their source.
