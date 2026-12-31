@@ -73,6 +73,30 @@ const projects = [
     body:'A web platform connecting skills, professional services, companies and job vacancies in one place.',
     detail:'Website Platform Skill dan Jasa dengan halaman beranda, lowongan berfilter lokasi dan kisaran gaji, lihat perusahaan, tentang kami, login dan register. Dibangun dengan HTML, CSS dan JavaScript.',
     url:'https://github.com/ardlikafi/PASA', linkLabel:'View PASA repository ↗'
+  },
+  {
+    n:'08', title:'SINTA Journal Scrapper', meta:'Streamlit data tool',
+    body:'A Streamlit app that scrapes SINTA journals, extracts editor contacts and APC fees, then prepares outreach email.',
+    detail:'Python dengan Streamlit, Requests, BeautifulSoup, Pandas dan lxml. Hasil scraping dibersihkan jadi tabel kontak dan biaya APC, lalu mailer SMTP Gmail membantu menghubungi redaksi jurnal. Panduan deploy Streamlit Community Cloud disertakan di repo.',
+    url:'https://github.com/ardlikafi/Sinta-Journal-Scrapper', linkLabel:'View SINTA repository ↗'
+  },
+  {
+    n:'09', title:'Metadata Extension', meta:'Chrome extension',
+    body:'A browser extension that auto-generates stock metadata for Shutterstock, Adobe Stock and similar platforms.',
+    detail:'Ekstensi Chrome JavaScript dengan popup, content script dan background script untuk mengisi title, description dan keywords aset microstock, supaya upload lebih cepat dan konsisten.',
+    url:'https://github.com/ardlikafi/metadata_extension', linkLabel:'View extension repository ↗'
+  },
+  {
+    n:'10', title:'ConstrAAReports', meta:'Construction reports + redirect page',
+    body:'Structured construction project reporting with daily logs and S-curve analysis, plus its Supabase auth redirect page.',
+    detail:'Sistem manajemen dan pencatatan proyek konstruksi sipil untuk mahasiswa teknik sipil, kontraktor dan praktisi lapangan: laporan harian progres, cuaca, kendala dan material, analisis Kurva-S rencana vs realisasi, data tersimpan aman. Redirect page Next.js dan Supabase menangani callback, konfirmasi email dan reset password aplikasi mobile.',
+    url:'https://github.com/ardlikafi/Redirect-Page-ConstrAAReport', linkLabel:'View ConstrAA repository ↗'
+  },
+  {
+    n:'11', title:'Web Arcade Fasil', meta:'Facilitator portal',
+    body:'My facilitator portal for Google Cloud Arcade x Dicoding: how to play, points, strategy, swag gallery and QnA.',
+    detail:'Portal informasi mandiri sebagai fasilitator: tentang program, cara main, cek poin dan papan skor, strategi poin, tutorial lab, galeri swag, QnA, komunitas, panduan Skills Google dan GEAR, plus chatbot interaktif. Bukan website resmi Google Cloud atau Dicoding.',
+    url:'https://web-arcade-fasil-ardli.vercel.app/', linkLabel:'Visit live website ↗'
   }
 ]
 
@@ -215,7 +239,7 @@ export default function App(){
   <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
   <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?'Close ×':'Menu ☰'}</button>
   <div id="links" className={menu?'visible':''}>
-   <a href="#works">Work <sup>07</sup></a>
+   <a href="#works">Work <sup>11</sup></a>
    <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
   <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open for job</span><span className="availabilityPlace">Surabaya, ID</span></p>
@@ -257,7 +281,6 @@ export default function App(){
   <div className="moreBuilds">
    <small>More builds from GitHub</small>
    <div>
-    <a href="https://web-arcade-fasil-ardli.vercel.app/" target="_blank" rel="noreferrer"><strong>Web Arcade Fasil</strong><span>Portal fasilitator Google Cloud Arcade: alur program, chatbot, galeri swag.</span><em>Live website ↗</em></a>
     <a href="https://github.com/ardlikafi/web-automation-puskesmas" target="_blank" rel="noreferrer"><strong>Puskesmas Reminder</strong><span>WhatsApp medicine reminder: Node.js, Baileys, SQLite, cron, humanized queue.</span><em>Repository ↗</em></a>
    </div>
   </div>
