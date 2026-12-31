@@ -197,3 +197,9 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
  .exhibit .exhibitBody h2 {margin-top:24px}
  .exhibitBody .workPrint {max-width:440px;margin:auto}
 }
+.exhibit .replay {float:none;display:block;font-size:14px;min-height:44px;padding:0 4px}
+.exhibit .replay:hover {text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .pieces .printSubject {transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-origin:center}
+ .pieces button:is(:hover,:focus-visible) .printSubject {transform:scale(1.055)}
+}

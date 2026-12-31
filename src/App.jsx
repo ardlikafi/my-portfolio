@@ -42,7 +42,7 @@ const projects = [
   {
     n:'02', title:'King Ardli Room', meta:'Personal workspace',
     body:'A workspace I built to track opportunities, keep notes and plan my day.',
-    detail:'Opportunities, K-Conk notes and the daily planner share a workspace with real-time updates through Supabase.',
+    detail:'Opportunities, personal notes and the daily planner share a workspace with real-time updates through Supabase.',
     url:'https://self-management-website.vercel.app/'
   },
   {
@@ -96,19 +96,8 @@ function renderRoleMeta(period,place,year){
 export default function App(){
  const [selected,setSelected]=useState(null)
  const Motion=useMotionLayer()
- const [preview,setPreview]=useState(null)
- const gallery=useRef(null)
- useEffect(()=>{
-   if(!Motion) return
-   const io=new IntersectionObserver(entries=>{
-     if(entries[0].isIntersecting){
-       setPreview(previous=>previous ?? '01')
-       io.disconnect()
-     }
-   },{threshold:.25})
-   io.observe(gallery.current)
-   return ()=>io.disconnect()
- },[Motion])
+ const [replay,setReplay]=useState(0)
+
  useEffect(()=>{
    const screens = [...document.querySelectorAll('main > section')]
    const current = () => {
@@ -231,12 +220,12 @@ export default function App(){
    <h2><span>Selected</span> <span>Works</span></h2>
    <p>Explore the market feed, personal workspace and camera scan. Select a project for details.</p>
   </header>
-  <div className="pieces" ref={gallery}>
+  <div className="pieces">
    {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog"
-    onPointerEnter={()=>setPreview(p.n)} onFocus={()=>setPreview(p.n)}
+
     onClick={()=>setSelected(p)}>
     <span className="mount workPrint">{workArt(p.n)}
-      {Motion && !selected && preview===p.n && <Motion project={p.n}/>}
+
     </span>
     <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
@@ -306,7 +295,10 @@ export default function App(){
       <button autoFocus onClick={dismiss}>Close ×</button>
      </div>
      <div className="exhibitBody">
-      <div className="workPrint">{workArt(selected.n)}{Motion && <Motion project={selected.n}/>}</div>
+      <div>
+       <div className="workPrint">{workArt(selected.n)}{Motion && <Motion key={replay} project={selected.n}/>}</div>
+       {Motion && <button type="button" className="replay" onClick={()=>setReplay(r=>r+1)}>↻ &nbsp; Replay overview</button>}
+      </div>
       <div>
        <h2 id="exhibit-name">{selected.title}</h2>
        <p>{selected.body}</p><p>{selected.detail}</p>
