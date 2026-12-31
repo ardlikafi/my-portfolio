@@ -4,7 +4,7 @@ import { projectPhotos } from './projectPhotos'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { FaReact, FaAws, FaGoogle } from 'react-icons/fa'
+import { FaReact, FaAws } from 'react-icons/fa'
 import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiThreedotjs, SiLaravel, SiPhp, SiMysql, SiGit } from 'react-icons/si'
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
@@ -62,7 +62,7 @@ const experienceLogos={
  icasvi:<span className="orgLogo wordmark-icasvi" aria-label="iCASVi logo">iCAS<span>V</span>i</span>,
  asah:<span className="orgLogo logoImg logo-asah" aria-label="Asah led by Dicoding logo"><img src="https://assets.cdn.dicoding.com/original/commons/logo-asah.png" alt="Asah led by Dicoding logo" loading="lazy"/></span>
 }
-function RoleMeta({period,place,year}){
+function renderRoleMeta(period,place,year){
  const months=period.replace(new RegExp('\\s*'+year+'$'),'')
  const details=place.split('·').map(part=>part.trim()).filter(Boolean)
  return <p className="roleMeta" aria-label={period+', '+place}>
@@ -180,7 +180,7 @@ export default function App(){
    </div>
    <div className="hall" role="group" aria-label="Selected projects">
      {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-       <span className="hallFrame"><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading={i===0?'eager':'lazy'} /></span>
+       <span className="hallFrame" style={{backgroundColor:projectPhotos[i].paper}}><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading={i===0?'eager':'lazy'} /></span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
    </div>
@@ -192,7 +192,7 @@ export default function App(){
   </header>
   <div className="pieces">
    {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-    <span className="mount"><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading="lazy" /></span>
+    <span className="mount" style={{backgroundColor:projectPhotos[i].paper}}><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading="lazy" /></span>
     <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
   </div>
@@ -222,7 +222,7 @@ export default function App(){
    {experience.map(item=><figure data-enter key={item.org}>
     <div className="print"><small>Nº {item.n} <time>{item.year}</time></small><div className="orgMark">{experienceLogos[item.logo]}</div><strong>{item.org}</strong></div>
     <figcaption><span className="roleTitle">{item.role}</span><span className="roleYearCapsule">{item.year}</span>{item.badge && <span className="roleBadge">{item.badge}</span>}</figcaption>
-    <RoleMeta period={item.period} place={item.place} year={item.year}/>
+    {renderRoleMeta(item.period,item.place,item.year)}
     <p className="roleDesc">{item.desc}</p>
     <p className="roleDetail"><b>What I did</b>{item.did}</p>
     <p className="roleDetail achievement"><b>Achievement</b>{item.achievement}</p>
@@ -259,7 +259,7 @@ export default function App(){
       <button autoFocus onClick={dismiss}>Close ×</button>
       <small>{selected.n} / {selected.meta}</small>
       <h2 id="exhibit-name">{selected.title}</h2>
-      <div className="detailArt"><img src={projectPhotos[projects.indexOf(selected)].src} alt={projectPhotos[projects.indexOf(selected)].alt} /></div>
+      <div className="detailArt" style={{backgroundColor:projectPhotos[projects.indexOf(selected)].paper}}><img src={projectPhotos[projects.indexOf(selected)].src} alt={projectPhotos[projects.indexOf(selected)].alt} /></div>
       <p>{selected.body}</p><p>{selected.detail}</p>
       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
     </div>
