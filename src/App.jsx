@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { workArt } from './WorkArt'
 import { signature } from './Prints'
 import { projectPhotos } from './projectPhotos'
 import gsap from 'gsap'
@@ -95,6 +96,19 @@ function renderRoleMeta(period,place,year){
 export default function App(){
  const [selected,setSelected]=useState(null)
  const Motion=useMotionLayer()
+ const [preview,setPreview]=useState(null)
+ const gallery=useRef(null)
+ useEffect(()=>{
+   if(!Motion) return
+   const io=new IntersectionObserver(entries=>{
+     if(entries[0].isIntersecting){
+       setPreview(previous=>previous ?? '01')
+       io.disconnect()
+     }
+   },{threshold:.25})
+   io.observe(gallery.current)
+   return ()=>io.disconnect()
+ },[Motion])
  useEffect(()=>{
    const screens = [...document.querySelectorAll('main > section')]
    const current = () => {
@@ -215,11 +229,15 @@ export default function App(){
  <section id="works" className="roomWall">
   <header data-enter><small>01&ensp;/&ensp;Project gallery</small>
    <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Three interfaces, from a stock investing community to my final-year research.</p>
+   <p>Explore the market feed, personal workspace and camera scan. Select a project for details.</p>
   </header>
-  <div className="pieces">
-   {projects.map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-    <span className="mount" style={{backgroundColor:projectPhotos[i].paper}}><img src={projectPhotos[i].src} alt={projectPhotos[i].alt} loading="lazy" /></span>
+  <div className="pieces" ref={gallery}>
+   {projects.map(p=><button data-enter key={p.n} aria-haspopup="dialog"
+    onPointerEnter={()=>setPreview(p.n)} onFocus={()=>setPreview(p.n)}
+    onClick={()=>setSelected(p)}>
+    <span className="mount workPrint">{workArt(p.n)}
+      {Motion && !selected && preview===p.n && <Motion project={p.n}/>}
+    </span>
     <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
   </div>
@@ -282,13 +300,19 @@ export default function App(){
  </section>
  {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name"
     onCancel={dismiss} onClick={e => {if(e.target === ref.current) dismiss()}}>
-    <div>
-      <button autoFocus onClick={dismiss}>Close ×</button>
+    <div data-lenis-prevent="">
+     <div className="exhibitBar">
       <small>{selected.n} / {selected.meta}</small>
-      <h2 id="exhibit-name">{selected.title}</h2>
-      <div className="detailArt" style={{backgroundColor:projectPhotos[projects.indexOf(selected)].paper}}><img src={projectPhotos[projects.indexOf(selected)].src} alt={projectPhotos[projects.indexOf(selected)].alt} />{Motion && <Motion project={selected.n}/>}</div>
-      <p>{selected.body}</p><p>{selected.detail}</p>
-      {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
+      <button autoFocus onClick={dismiss}>Close ×</button>
+     </div>
+     <div className="exhibitBody">
+      <div className="workPrint">{workArt(selected.n)}{Motion && <Motion project={selected.n}/>}</div>
+      <div>
+       <h2 id="exhibit-name">{selected.title}</h2>
+       <p>{selected.body}</p><p>{selected.detail}</p>
+       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">Visit live website ↗</a>}
+      </div>
+     </div>
     </div>
   </dialog>}
  </main>
