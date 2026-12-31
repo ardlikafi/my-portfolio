@@ -203,3 +203,16 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
  .pieces .printSubject {transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-origin:center}
  .pieces button:is(:hover,:focus-visible) .printSubject {transform:scale(1.055)}
 }
+
+.researchVisual{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,56px)}
+.researchCopy{display:grid;gap:16px;align-content:center}
+.researchCopy small{letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.researchCopy strong{font-size:clamp(34px,4vw,64px);line-height:.95;letter-spacing:-.05em}
+.researchCopy p{font-size:clamp(15px,1.15vw,18px);line-height:1.65;max-width:58ch}
+.researchMetrics{display:flex;flex-wrap:wrap;gap:10px}
+.researchMetrics span{border:1px solid #d8d2c4;border-radius:999px;padding:9px 13px;background:#fffdf7}
+.researchCopy a{font-weight:850;text-decoration:underline;text-underline-offset:4px}
+.researchArt{margin:0}
+.researchArt svg{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 24px 60px #2819092b}
+.researchArt figcaption{margin-top:10px;font-size:13px;opacity:.72}
+@media(max-width:900px){.researchVisual{grid-template-columns:1fr}}

@@ -227,25 +227,32 @@ function kingPrint(frame){
   </g>
   return <g>{side}
    {head('CATATAN K-CONK','Catatan & synced','Autosave Supabase, realtime antar perangkat')}
-   <g opacity={poster?1:ease(t/14)}>
-    <rect x="-96" y="-14" width="166" height="78" rx="13" fill="#ffffff" stroke="#e5e9f2"/>
-    <rect x="-96" y="-14" width="5" height="78" rx="2.5" fill="#2447f9"/>
-    <text x="-80" y="6" fontSize="10.5" fontWeight="900" fill="#141a33">Fokus minggu ini</text>
-    <rect x="-80" y="16" width="128" height="6" rx="3" fill="#e5e9f2"/>
-    <rect x="-80" y="28" width="104" height="6" rx="3" fill="#e5e9f2"/>
-    <rect x="-80" y="40" width="116" height="6" rx="3" fill="#e5e9f2"/>
-    <rect x="-80" y="52" width="46" height="16" rx="8" fill="#eef2ff"/>
-    <text x="-57" y="63" textAnchor="middle" fontSize="8" fontWeight="900" fill="#2447f9">K-Conk</text>
+   <g opacity={poster?1:ease(t/14)} transform={`translate(0 ${8*(1-ease(t/16))})`}>
+    <rect x="-96" y="-14" width="176" height="92" rx="16" fill="#ffffff" stroke="#dbe4ff"/>
+    <rect x="-96" y="-14" width="176" height="30" rx="16" fill="#eef2ff"/>
+    <circle cx="-78" cy="1" r="4" fill="#2447f9"/><circle cx="-78" cy="1" r="8" fill="#2447f9" opacity=".14"/>
+    <text x="-66" y="5" fontSize="9" fontWeight="900" letterSpacing="1.4" fill="#2447f9">CATATAN K-CONK</text>
+    <text x="-82" y="38" fontSize="12.5" fontWeight="950" letterSpacing="-.3" fill="#141a33">Fokus minggu ini</text>
+    <text x="-82" y="55" fontSize="8.8" fill="#62687e">Portofolio, peluang, dan ritme harian</text>
+    <text x="-82" y="68" fontSize="8.8" fill="#62687e">tetap rapi di satu ruangan.</text>
    </g>
-   {['Mac','Phone','Pad'].map((w,i)=><g key={w} opacity={poster?1:ease((t-10-i*10)/12)}>
-     <rect x="82" y={-14+i*28} width="96" height="22" rx="10" fill="#ffffff" stroke="#e5e9f2"/>
-     <circle cx="96" cy={-3+i*28} r="4" fill="#159a73"/>
-     <text x="108" y={1+i*28} fontSize="9.5" fontWeight="900" fill="#141a33">{w}</text>
-     <text x="168" y={1+i*28} textAnchor="end" fontSize="9" fontWeight="900" fill="#159a73">✓</text></g>)}
-   <rect x="-96" y="74" width="274" height="36" rx="12" fill="#141a33"/>
-   <path d="M-80 92H120" stroke="#ffffff" strokeOpacity=".25" strokeWidth="2.5" strokeLinecap="round"/>
-   <circle cx={-80+200*((f/54)%1)} cy="92" r="5" fill="#7ea0ff"/>
-   <text x="168" y="96" textAnchor="end" fontSize="9" fontWeight="900" fill="#ffffff">Tersinkron</text>
+   <g opacity={poster?1:ease((t-12)/14)}>
+    <rect x="92" y="-14" width="86" height="92" rx="16" fill="#141a33"/>
+    <text x="106" y="8" fontSize="8" fontWeight="900" letterSpacing="1.5" fill="#7ea0ff">DEVICES</text>
+    {['Mac','Phone','Pad'].map((w,i)=><g key={w} opacity={poster?1:ease((t-16-i*9)/10)}>
+      <circle cx="108" cy={28+i*20} r="3.5" fill="#34d399"/>
+      <text x="119" y={32+i*20} fontSize="9.5" fontWeight="850" fill="#ffffff">{w}</text>
+      <text x="164" y={32+i*20} textAnchor="end" fontSize="9" fontWeight="900" fill="#34d399">✓</text>
+    </g>)}
+   </g>
+   <g opacity={poster?1:ease((t-24)/14)}>
+    <rect x="-96" y="88" width="274" height="24" rx="12" fill="#ffffff" stroke="#dbe4ff"/>
+    <circle cx="-78" cy="100" r="4" fill="#159a73"/>
+    <text x="-66" y="104" fontSize="9" fontWeight="900" fill="#141a33">Tersinkron</text>
+    <rect x="6" y="97" width="104" height="6" rx="3" fill="#e5e9f2"/>
+    <rect x="6" y="97" width={104*ease((t-28)/30)} height="6" rx="3" fill="#2447f9"/>
+    <text x="164" y="104" textAnchor="end" fontSize="8.5" fontWeight="850" fill="#62687e">realtime</text>
+   </g>
   </g>
  }
  return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif">
@@ -422,6 +429,47 @@ function stressPrint(frame){
    <path d="M360 342H452" stroke="#ffffff" strokeOpacity=".28" strokeWidth="3" strokeLinecap="round"/>
    <path d={`M360 342h${92*f/(stressFrames-1)}`} stroke={s.glow} strokeWidth="3" strokeLinecap="round"/>
   </>}
+ </svg>
+}
+
+export function predictiveArt(){
+ const leads=[['Lead #1','1.00',100],['Lead #2','0.98',98],['Lead #3','priority',82]]
+ return <svg viewBox="0 0 640 420" role="img" aria-label="Predictive Lead Scoring visual: bank marketing data ranked by a Random Forest model with ROC AUC 0.7817" fontFamily="Inter,Arial,sans-serif">
+  <defs>
+   <linearGradient id="predBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#101827"/><stop offset=".58" stopColor="#132a4a"/><stop offset="1" stopColor="#0b3d2e"/></linearGradient>
+   <linearGradient id="predBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#38bdf8"/><stop offset="1" stopColor="#34d399"/></linearGradient>
+   <filter id="predBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="640" height="420" rx="24" fill="url(#predBg)"/>
+  <circle cx="560" cy="34" r="130" fill="#38bdf8" opacity=".22" filter="url(#predBlur)"/>
+  <circle cx="70" cy="390" r="120" fill="#34d399" opacity=".18" filter="url(#predBlur)"/>
+  <text x="36" y="48" fontSize="12" fontWeight="900" letterSpacing="2.4" fill="#7dd3fc">BANK MARKETING · UCI DATASET</text>
+  <text x="36" y="88" fontSize="38" fontWeight="950" letterSpacing="-1.2" fill="#ffffff">Hot leads, ranked first.</text>
+  <text x="36" y="114" fontSize="15" fill="#cbd5e1">41,188 customers · 20 attributes · duration removed to avoid leakage</text>
+  <g>
+   <rect x="36" y="140" width="330" height="190" rx="20" fill="#ffffff" opacity=".96"/>
+   <text x="58" y="172" fontSize="12" fontWeight="900" letterSpacing="1.8" fill="#2563eb">PRIORITY QUEUE</text>
+   {leads.map(([label,score,w],i)=><g key={label}>
+    <text x="58" y={205+i*42} fontSize="15" fontWeight="900" fill="#111827">{label}</text>
+    <text x="344" y={205+i*42} textAnchor="end" fontSize="15" fontWeight="950" fill="#047857">{score}</text>
+    <rect x="58" y={214+i*42} width="286" height="9" rx="4.5" fill="#e5e7eb"/>
+    <rect x="58" y={214+i*42} width={286*w/100} height="9" rx="4.5" fill="url(#predBar)"/>
+   </g>)}
+  </g>
+  <g>
+   <rect x="390" y="140" width="214" height="190" rx="20" fill="#ffffff" opacity=".10" stroke="#ffffff" strokeOpacity=".28"/>
+   <text x="414" y="172" fontSize="12" fontWeight="900" letterSpacing="1.8" fill="#a7f3d0">ROC CURVE</text>
+   <path d="M424 292V196h146" fill="none" stroke="#ffffff" strokeOpacity=".35" strokeWidth="2"/>
+   <path d="M424 292L570 196" fill="none" stroke="#ffffff" strokeOpacity=".35" strokeDasharray="5 6"/>
+   <path d="M424 292C462 286 478 238 512 220C536 207 554 200 570 196" fill="none" stroke="#34d399" strokeWidth="5" strokeLinecap="round"/>
+   <text x="414" y="318" fontSize="13" fill="#cbd5e1">ROC AUC</text>
+   <text x="570" y="318" textAnchor="end" fontSize="24" fontWeight="950" fill="#ffffff">0.7817</text>
+  </g>
+  <g fontSize="13" fontWeight="850" fill="#ffffff">
+   <rect x="36" y="352" width="176" height="36" rx="18" fill="#ffffff" opacity=".12" stroke="#ffffff" strokeOpacity=".25"/><text x="124" y="375" textAnchor="middle">Random Forest · 100 trees</text>
+   <rect x="226" y="352" width="150" height="36" rx="18" fill="#ffffff" opacity=".12" stroke="#ffffff" strokeOpacity=".25"/><text x="301" y="375" textAnchor="middle">class_weight balanced</text>
+   <rect x="390" y="352" width="214" height="36" rx="18" fill="#34d399"/><text x="497" y="375" textAnchor="middle" fill="#052e22">Accuracy 89.57%</text>
+  </g>
  </svg>
 }
 export function workArt(id,frame){

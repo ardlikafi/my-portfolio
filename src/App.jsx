@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { workArt } from './WorkArt'
+import { workArt, predictiveArt } from './WorkArt'
 import { signature } from './Prints'
 import { projectPhotos } from './projectPhotos'
 import gsap from 'gsap'
@@ -230,7 +230,10 @@ export default function App(){
     <span className="caption"><small>{p.n}&ensp;/&ensp;{p.meta}</small><strong><span>{p.title}</span><i aria-hidden="true">↗</i></strong><span className="captionBody">{p.body}</span></span>
    </button>)}
   </div>
-  <div className="research"><small>Additional study</small><strong>Predictive Lead Scoring</strong><span>ROC AUC&ensp;0.7817</span></div>
+  <article className="research researchVisual">
+   <div className="researchCopy"><small>Additional study · Machine learning</small><strong>Predictive Lead Scoring</strong><p>Capstone tim A25-CS083 untuk telemarketing deposito berjangka. Saya mengerjakan pemodelan data: 41.188 nasabah UCI Bank Marketing, 20 atribut, fitur duration dibuang untuk mencegah data leakage, lalu Random Forest 100 trees dengan class_weight balanced memberi skor prioritas hot leads.</p><div className="researchMetrics"><span><b>0.7817</b> ROC AUC</span><span><b>89.57%</b> accuracy</span><span><b>20%</b> test split</span></div><a href="https://github.com/ardlikafi/predictive-lead-scoring-for-banking-sales-machine-learning" target="_blank" rel="noreferrer">View repository ↗</a></div>
+   <figure className="researchArt">{predictiveArt()}<figcaption>Priority queue dan ROC curve dari evaluasi model di repo.</figcaption></figure>
+  </article>
  </section>
  <section id="process" className="roomWall">
   <header data-enter><small>02&ensp;/&ensp;Process</small>
