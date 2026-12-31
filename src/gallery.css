@@ -227,147 +227,109 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
 .moreBuilds em{font-style:normal;font-weight:850}
 @media(max-width:900px){.moreBuilds>div{grid-template-columns:1fr}}
 
-/* Compact project catalogue: featured row + filter + index/preview.
-   Replaces the tall 11-card stack so the section fits without long scrolling. */
-#works{padding-top:clamp(44px,4.5vw,72px);padding-bottom:clamp(44px,4.5vw,72px)}
-#works .worksHeader{display:flex;align-items:flex-end;gap:clamp(20px,4vw,64px);margin-bottom:clamp(22px,2.4vw,36px)}
-#works .worksHeader small{position:absolute;top:-1.9em;left:0}
-#works .worksHeader{margin-top:2.2em}
-#works h2{font-size:clamp(52px,5.6vw,92px);margin:0;white-space:nowrap}
-#works h2 span{display:inline}
-#works .worksHeader p{position:static;width:auto;max-width:38ch;margin:0 0 .35em auto;font-size:clamp(14px,1.05vw,17px)}
-.workFilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(18px,2vw,28px)}
-.workFilters button{font:inherit;font-size:14px;font-weight:650;padding:9px 16px;border:1px solid #34292355;border-radius:999px;background:rgba(255,253,248,.66);color:inherit;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.workFilters button sup{margin-left:6px;font-size:11px;color:#b01810}
-.workFilters button:hover{border-color:#181715}
-.workFilters button.active{background:#181715;color:#faf8f3;border-color:#181715}
-.workFilters button.active sup{color:#ff8a7a}
-.featuredWork{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
-.featuredWork button{font:inherit;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;display:flex;flex-direction:column;min-width:0}
-.featuredWork .mount{flex:0 0 auto}
-.featuredCaption{display:block;margin-top:14px}
-.featuredCaption small{display:block}
-.featuredCaption strong{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(21px,1.9vw,32px);letter-spacing:-.04em;line-height:1.12;margin-top:5px}
-.featuredCaption i{font-style:normal;transition:transform .3s}
-.featuredWork button:is(:hover,:focus-visible) i{color:#c52017;transform:translate(3px,-3px)}
-.featuredWork button:is(:hover,:focus-visible) .mount{transform:translateY(-6px);box-shadow:2px 6px 8px #28190933,14px 22px 28px #381f0f30,inset 1px 2px 4px #26170a44}
-.catalogLayout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.5vw,56px);margin-top:clamp(30px,3.4vw,52px);align-items:start}
-.catalogLabel{display:flex;justify-content:space-between;gap:16px;margin:0;padding-bottom:12px;border-bottom:2px solid #181715;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.catalogLabel span:last-child{color:#6f675c;letter-spacing:.06em;text-align:right}
-.catalogIndex button{width:100%;display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr) 28px;align-items:center;gap:14px;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #34292333;padding:15px 10px;cursor:pointer;transition:background .22s,padding-left .22s}
-.catalogIndex button small{font-variant-numeric:tabular-nums;color:#6f675c}
-.catalogIndex button strong{font-size:clamp(18px,1.55vw,25px);letter-spacing:-.03em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.catalogIndex button>span{font-size:14px;color:#55524c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.catalogIndex button i{font-style:normal;text-align:right;transition:transform .25s}
-.catalogIndex button:is(:hover,:focus-visible),.catalogIndex button.active{background:rgba(255,253,248,.75);padding-left:18px}
-.catalogIndex button.active{box-shadow:inset 3px 0 0 #cd2119}
-.catalogIndex button:is(:hover,:focus-visible) i,.catalogIndex button.active i{color:#c52017;transform:translate(2px,-2px)}
-.catalogPreview{position:sticky;top:84px}
-.catalogPreview>button{width:100%;font:inherit;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;display:block}
-.previewCaption{display:block;margin-top:16px}
-.previewCaption small{display:block}
-.previewCaption strong{display:block;font-size:clamp(24px,2.2vw,38px);letter-spacing:-.04em;line-height:1.1;margin:6px 0 8px}
-.previewCaption>span{display:block;font-size:clamp(14px,1.05vw,17px);line-height:1.55;color:#47443f;max-width:52ch}
-.previewCaption em{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;border-bottom:2px solid #cd2119;padding-bottom:2px}
-.catalogPreview>button:is(:hover,:focus-visible) em{color:#b01810}
-@keyframes previewIn{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
-.catalogPreview>button{animation:previewIn .38s cubic-bezier(.2,.8,.25,1)}
-#works .moreBuilds{margin-top:clamp(26px,3vw,44px)}
-@media(prefers-reduced-motion:reduce){.catalogPreview>button{animation:none}.catalogIndex button{transition:none}}
-@media(max-width:900px){
- #works .worksHeader{display:block;margin-top:2em}
- #works h2{white-space:normal}
- #works .worksHeader p{margin:16px 0 0}
- .workFilters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
- .workFilters::-webkit-scrollbar{display:none}
- .workFilters button{flex:0 0 auto}
- .featuredWork{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
- .featuredWork::-webkit-scrollbar{display:none}
- .featuredWork button{flex:0 0 78%;scroll-snap-align:start}
- .catalogLayout{grid-template-columns:1fr;gap:22px}
- .catalogPreview{position:static;order:-1}
- .catalogIndex button{grid-template-columns:36px minmax(0,1fr) 24px;padding:14px 6px}
- .catalogIndex button>span{display:none}
- .catalogIndex button strong{white-space:normal}
+/* Selected Works */
+#works {--gap:clamp(18px,2.45vw,54px);padding-block:clamp(44px,4.4vw,90px)}
+#works button,.exhibit button {appearance:none;color:inherit;font:inherit;padding:0;background:none;border:0;text-align:left;cursor:pointer;float:none}
+#works header {display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 24px;margin-bottom:clamp(22px,2.75vw,54px)}
+#works header small {grid-column:1/-1}
+#works h2 {font-size:clamp(45px,6.35vw,146px);margin:0 0 0 -.05em;line-height:1.08}
+#works h2 span {display:inline}
+#works header p {position:static;width:auto;max-width:35ch;margin:0 0 .3em;color:#49433e}
+.featuredWork {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--gap)}
+#works .mount {width:100%;aspect-ratio:4/3;padding:0;border:clamp(2px,.19vw,4px) solid #1b1918;
+ box-shadow:0 2px 3px #30221530,4px 8px 12px -4px #30221542;background:#fffdf7}
+#works .mount svg {position:absolute;inset:2.6%;width:94.8%;height:94.8%;overflow:hidden}
+#works .mount:after {content:"";position:absolute;inset:2.6%;pointer-events:none;opacity:.115;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h156v156H0z'/%3E%3C/svg%3E")}
+.featuredCaption {display:block;padding:clamp(13px,1.2vw,22px) 0 0}
+#works .featuredCaption small {display:block;color:#554f46;font-size:clamp(11px,.82vw,15px);letter-spacing:.095em}
+.featuredCaption strong {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px;font-size:clamp(20px,2vw,40px);line-height:1.12;letter-spacing:-.05em}
+#works i {font-style:normal;letter-spacing:normal;font-size:.95em}
+#works button:is(:hover,:focus-visible) i,.exhibit :is(button,a):hover,#works .viewAll:hover {color:#b52016}
+.collectionHead,.railControls,.filmNav,.transport {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.collectionHead {margin:clamp(32px,3.4vw,68px) 0 0;border-top:var(--rule);padding-top:clamp(18px,1.8vw,38px)}
+#works .collectionHead h3 {font-size:clamp(23px,2.3vw,50px)}
+.railCounter,.transport,.filmNav span {font-variant-numeric:tabular-nums;font-size:13px}
+.railCounter {margin-right:8px;white-space:nowrap}
+#works .railControls button {border:1px solid;border-radius:50%;text-align:center;width:44px;height:44px;font-size:20px}
+#works .railControls button:disabled {opacity:.32;cursor:default}
+#works .railControls button:enabled:hover {background:#171514;color:#fffdf7}
+.rail {position:relative;display:flex;align-items:flex-start;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;
+ padding:24px 0;scrollbar-width:none;scroll-snap-type:x mandatory;user-select:none;-webkit-user-select:none}
+.rail::-webkit-scrollbar,.featuredWork::-webkit-scrollbar {display:none}
+.railCard {scroll-snap-align:start;flex:0 0 calc((100% - 3 * var(--gap))/3.4);min-width:0}
+.railCard .featuredCaption strong {font-size:clamp(18px,1.5vw,34px)}
+#works .railCard:active {cursor:grabbing}
+#works .railCard:focus-visible,.featuredWork button:focus-visible {outline:none}
+#works button:focus-visible .mount {outline:3px solid #b52016;outline-offset:-6px}
+.railProgress {height:2px;background:#1e191326}
+.railProgress span {display:block;height:100%;background:#a32016;transform:scaleX(var(--progress,.35));transform-origin:left}
+#works .viewAll {display:block;min-height:44px;margin:16px auto 0;font-size:15px}
+.viewAll span {margin-left:10px}
+.allIndex {margin-top:20px}
+#works .allIndex>* {display:grid;grid-template-columns:36px 1fr 36% auto;gap:12px;align-items:center;border-top:var(--rule);width:100%;padding:17px 0;text-decoration:none}
+.allIndex strong {font-size:clamp(17px,1.6vw,30px);letter-spacing:-.04em}
+.allIndex span {font-size:14px;color:#554f46}
+#works .allIndex>button:hover {color:#b52016}
+html:has(.exhibit[open]) {overflow:hidden}
+.exhibit>div {padding-bottom:14px}
+.exhibitBar small {letter-spacing:.04em}
+.exhibitBar button,.filmNav button {min-height:44px}
+.cinema {position:relative;aspect-ratio:4/3;margin-bottom:50px;isolation:isolate}
+.cinema svg {display:block;width:100%;height:100%}
+.cinema .reel svg svg {width:480px;height:360px;overflow:hidden}
+.transport,.exhibit .playOnce {position:absolute;top:100%;left:0;height:48px;width:100%;z-index:2;font-size:14px}
+.transport input {flex:1;width:0;min-width:0;accent-color:#ae2118;cursor:pointer;height:36px}
+.transport button {min-width:52px;height:44px}
+.transport span {min-width:65px;text-align:right}
+.exhibit .projectText p {font-size:clamp(15px,1.08vw,17px);line-height:1.52;margin:0 0 14px}
+.exhibit .projectText p+p {color:#524c46}
+.projectText small {display:block;border-top:1px solid #23190136;padding:14px 0 0;font-size:14px;line-height:1.6}
+.projectText a {margin-right:16px;font-size:15px;font-weight:600}
+.filmNav {margin-top:20px;padding-top:10px;border-top:1px solid #23190136;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .featuredCaption i,#works .mount {transition:translate .4s cubic-bezier(.2,.75,.2,1),box-shadow .4s}
+ #works button:is(:hover,:focus-visible) .mount {translate:0 -5px;box-shadow:0 3px 4px #2716092b,5px 14px 16px -5px #27160940}
+ #works button:is(:hover,:focus-visible) .featuredCaption i {translate:2px -2px}
+ .exhibitBody,.allIndex {animation:unveil .42s cubic-bezier(.16,.8,.24,1)}
+ @keyframes unveil {from {opacity:.35;transform:translateY(10px)}}
 }
-
-/* Catalogue compaction pass */
-.featuredWork .mount{aspect-ratio:16/10}
-.featuredWork .workPrint svg{transform:scale(1.16)}
-.catalogIndex button{padding-top:12px;padding-bottom:12px}
-.previewCaption>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:900px){
- .catalogPreview{display:none}
- .featuredWork button{flex-basis:72%}
+@media(max-width:1000px){
+ #works header p {display:none}
+ .railCard {flex-basis:calc((100% - 2 * var(--gap))/2.4)}
 }
-#works h2{font-size:clamp(48px,5vw,76px)}
-.featuredCaption{display:flex;align-items:baseline;gap:14px;margin-top:12px}
-.featuredCaption strong{flex:1;margin-top:0}
-.catalogLayout{margin-top:clamp(24px,2.6vw,40px)}
-@media(max-width:900px){.featuredCaption{display:block}}
-.featuredCaption strong{white-space:nowrap;font-size:clamp(20px,1.75vw,28px)}
-.featuredCaption small{white-space:nowrap}
-@media(max-width:900px){.featuredCaption strong{white-space:normal}}
-
-/* Interactive Horizontal Exhibition: featured three, then a native
-   horizontal collection. No scroll hijack, no marquee; full motion
-   only inside the project dialog. */
-.featuredWork .mount{aspect-ratio:4/3}
-.featuredWork .workPrint svg{transform:none}
-.collectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
- margin:clamp(30px,3.4vw,52px) 0 16px}
-.collectionHead p{margin:0;display:grid;gap:4px}
-.collectionHead p span:first-child{font-size:clamp(24px,2.4vw,38px);font-weight:900;letter-spacing:-.04em}
-.collectionHead p span:last-child{font-size:12px;font-weight:800;letter-spacing:.14em;
- text-transform:uppercase;color:#6f675c}
-.railControls{display:flex;align-items:center;gap:10px}
-.railCounter{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.08em;margin-right:4px}
-.railControls button{width:44px;height:44px;border-radius:50%;border:1.5px solid #181715;
- background:transparent;color:inherit;font-size:18px;cursor:pointer;
- transition:background .25s,color .25s,opacity .25s}
-.railControls button:is(:hover,:focus-visible):not(:disabled){background:#181715;color:#faf8f3}
-.railControls button:disabled{opacity:.28;cursor:default}
-.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x proximity;
- padding:6px 2px 14px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}
-.rail:active{cursor:grabbing}
-.rail:focus-visible{outline:2.5px solid #cd2119;outline-offset:4px}
-.railCard{flex:0 0 calc((100% - 2.5*24px)/3.5);scroll-snap-align:start;
- font:inherit;text-align:left;background:none;border:0;padding:0;color:inherit;
- cursor:pointer;display:flex;flex-direction:column;min-width:0;user-select:none}
-.railCard .mount{aspect-ratio:4/3;transition:transform .4s cubic-bezier(.2,.8,.25,1),box-shadow .4s}
-.railCard .workPrint svg{transform:none;pointer-events:none}
-.railCard:is(:hover,:focus-visible) .mount{transform:translateY(-5px);
- box-shadow:2px 6px 8px #28190933,14px 22px 28px #381f0f30,inset 1px 2px 4px #26170a44}
-.railCard:is(:hover,:focus-visible) i{color:#c52017;transform:translate(3px,-3px)}
-.railProgress{height:3px;background:#34292326;margin-top:2px;overflow:hidden}
-.railProgress span{display:block;height:100%;background:#cd2119;transform-origin:left;
- transition:transform .18s ease-out}
-.viewAll{margin-top:22px;font:inherit;font-weight:850;background:none;border:0;
- border-bottom:2.5px solid #cd2119;padding:2px 0;cursor:pointer;color:inherit}
-.allIndex{margin-top:18px;border-top:2px solid #181715}
-.allIndex button,.allIndex a{width:100%;display:grid;
- grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr) 28px;align-items:center;gap:14px;
- text-align:left;font:inherit;color:inherit;background:none;border:0;
- border-bottom:1px solid #34292333;padding:11px 10px;cursor:pointer;text-decoration:none;
- transition:background .22s,padding-left .22s}
-.allIndex small{font-variant-numeric:tabular-nums;color:#6f675c}
-.allIndex strong{font-size:clamp(17px,1.4vw,22px);letter-spacing:-.03em;white-space:nowrap;
- overflow:hidden;text-overflow:ellipsis}
-.allIndex span{font-size:13.5px;color:#55524c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.allIndex i{font-style:normal;text-align:right}
-.allIndex :is(button,a):is(:hover,:focus-visible){background:rgba(255,253,248,.75);padding-left:18px}
-@media(max-width:900px){
- .railCard{flex-basis:calc((100% - .2*16px)/1.2)}
- .rail{gap:16px}
- .collectionHead{align-items:center}
- .featuredWork button{flex-basis:82%}
- .allIndex button,.allIndex a{grid-template-columns:36px minmax(0,1fr) 24px}
- .allIndex span{display:none}
+@media(max-width:720px){
+ #works header {display:block;margin-bottom:8px}
+ #works h2 {margin-top:14px;font-size:11.45vw}
+ .featuredWork {display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:17px 0}
+ .featuredWork button {flex:0 0 84%;scroll-snap-align:start}
+ .featuredCaption strong {font-size:23px}
+ .collectionHead {margin-top:16px}
+ .railControls {gap:5px}
+ .railCounter {margin-right:4px;font-size:12px}
+ .railCard {flex-basis:75%}
+ #works .allIndex>* {grid-template-columns:22px 1fr auto;gap:6px}
+ .allIndex span {grid-column:2}
+ .allIndex i {grid-area:1/3}
+ .exhibitBar,.filmNav {font-size:13px}
+ .filmNav {gap:3px;flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){
- .rail{scroll-behavior:auto}
- .railCard .mount,.railProgress span{transition:none}
+@media(max-width:375px){.railCounter {display:none}.filmNav span {display:none}}
+#works h2 {letter-spacing:-.055em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #works .mount svg>g>circle,#works .print-02>g>path,#works .print-03 .eye,#works .railCard svg>g>g {transition:translate .65s cubic-bezier(.16,.7,.3,1),rotate .7s,scale .6s}
+ #works .print-02>g>path,#works .print-03 .eye {transform-origin:center;transform-box:fill-box}
+ #works button:hover .print-01>g>circle {translate:0 -16px}
+ #works button:hover .print-02>g>path {scale:1.055 1}
+ #works button:hover .print-03 .eye {animation:blink .45s .18s}
+ #works .railCard:hover svg>g>g {translate:0 -7px}
+ #works .railCard:hover .print-09>g {rotate:45deg}
+ #works .print-09>g {transform-origin:center;transition:rotate .7s}
+ #works .railCard:hover .print-09>g>g {translate:none}
+ @keyframes blink {0%,100%{scale:1 1}50%{scale:1 .08}}
 }
-.featuredCaption{display:block}
-.featuredCaption strong{margin-top:4px}
+#works button[data-peek]:not(:focus-visible) .featuredCaption {opacity:0}
+.cinema:has(.reel svg)>svg {visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .featuredCaption {transition:opacity .18s ease}
+}

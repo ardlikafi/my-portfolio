@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import {projects} from './projects'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { workArt } from './WorkArt'
 import { signature } from './Prints'
 import { projectPhotos } from './projectPhotos'
@@ -31,82 +32,6 @@ function useMotionLayer(){
  },[])
  return layer
 }
-
-const projects = [
-  {
-    n:'01', title:'Calm Trading', meta:'Client website',
-    body:'A stock investing community website with live market updates, member stories and LCC Mentorship.',
-    detail:'Giant floor typography opens the story, live IDX prices refresh every minute, member stories swipe through a carousel, and LCC Mentorship turns interest into five guided sessions.',
-    url:'https://web-masjo.vercel.app/'
-  },
-  {
-    n:'02', title:'King Ardli Room', meta:'Personal workspace',
-    body:'A workspace I built to track opportunities, keep notes and plan my day.',
-    detail:'Opportunities, AI notes and the daily planner share a workspace with real-time updates through Supabase.',
-    url:'https://self-management-website.vercel.app/'
-  },
-  {
-    n:'03', title:'StressSight', meta:'Mobile research app',
-    body:'My final-year project explores contactless stress estimation using a phone camera.',
-    detail:'The Flutter app combines pulse signals from rPPG using CHROM with blink measurements from Eye Aspect Ratio. The estimates are for research, not medical diagnosis.'
-  },
-  {
-    n:'04', title:'Predictive SalesLead', meta:'Full-stack ML capstone',
-    body:'A banking sales portal that ranks 41,188 customers by deposit probability, so teams call the hottest leads first.',
-    detail:'Capstone tim A25-CS083. Saya mengerjakan pemodelan data: UCI Bank Marketing, 20 atribut, duration dibuang untuk mencegah leakage, Random Forest 100 trees class_weight balanced, ROC AUC 0.7817 dan accuracy 89.57%. Produk lengkapnya Next.js, Express, PostgreSQL, Redis, FastAPI ML service, JWT role access, call logs, bulk assignment, dan Gemini conversation guides.',
-    url:'https://github.com/Yogapmana/SalesLead', linkLabel:'View SalesLead repository ↗'
-  },
-  {
-    n:'05', title:'J-Cash', meta:'Flutter finance app',
-    body:'A personal finance app with realtime Firestore sync, automatic balance, dynamic categories and statistics.',
-    detail:'Flutter 3.x dengan Firebase Auth, Google Sign-In, Firestore realtime, Provider, fl_chart, notifikasi, catatan transaksi, tabungan, filter statistik, dan pull-to-refresh.',
-    url:'https://github.com/ardlikafi/J-cash', linkLabel:'View J-Cash repository ↗'
-  },
-  {
-    n:'06', title:'Sentient Chess', meta:'Flutter community app',
-    body:'A modern chess community app with events, courses, articles, shop and a personal player profile.',
-    detail:'Flutter 3.x dan Dart dengan Firebase Auth, Firestore, Google Sign-In, Provider, image picker, YouTube player untuk course, serta layar event, course, article, shop, subscription dan profil. Dibangun sebagai aplikasi komunitas catur, bukan sekadar papan permainan.',
-    url:'https://github.com/ardlikafi/Sentient-Apps-New', linkLabel:'View Sentient repository ↗'
-  },
-  {
-    n:'07', title:'PASA', meta:'Skill & services platform',
-    body:'A web platform connecting skills, professional services, companies and job vacancies in one place.',
-    detail:'Website Platform Skill dan Jasa dengan halaman beranda, lowongan berfilter lokasi dan kisaran gaji, lihat perusahaan, tentang kami, login dan register. Dibangun dengan HTML, CSS dan JavaScript.',
-    url:'https://github.com/ardlikafi/PASA', linkLabel:'View PASA repository ↗'
-  },
-  {
-    n:'08', title:'SINTA Journal Scrapper', meta:'Streamlit data tool',
-    body:'A Streamlit app that scrapes SINTA journals, extracts editor contacts and APC fees, then prepares outreach email.',
-    detail:'Python dengan Streamlit, Requests, BeautifulSoup, Pandas dan lxml. Hasil scraping dibersihkan jadi tabel kontak dan biaya APC, lalu mailer SMTP Gmail membantu menghubungi redaksi jurnal. Panduan deploy Streamlit Community Cloud disertakan di repo.',
-    url:'https://github.com/ardlikafi/Sinta-Journal-Scrapper', linkLabel:'View SINTA repository ↗'
-  },
-  {
-    n:'09', title:'Metadata Extension', meta:'Chrome extension',
-    body:'A browser extension that auto-generates stock metadata for Shutterstock, Adobe Stock and similar platforms.',
-    detail:'Ekstensi Chrome JavaScript dengan popup, content script dan background script untuk mengisi title, description dan keywords aset microstock, supaya upload lebih cepat dan konsisten.',
-    url:'https://github.com/ardlikafi/metadata_extension', linkLabel:'View extension repository ↗'
-  },
-  {
-    n:'10', title:'ConstrAAReports', meta:'Construction reports + redirect page',
-    body:'Structured construction project reporting with daily logs and S-curve analysis, plus its Supabase auth redirect page.',
-    detail:'Sistem manajemen dan pencatatan proyek konstruksi sipil untuk mahasiswa teknik sipil, kontraktor dan praktisi lapangan: laporan harian progres, cuaca, kendala dan material, analisis Kurva-S rencana vs realisasi, data tersimpan aman. Redirect page Next.js dan Supabase menangani callback, konfirmasi email dan reset password aplikasi mobile.',
-    url:'https://github.com/ardlikafi/Redirect-Page-ConstrAAReport', linkLabel:'View ConstrAA repository ↗'
-  },
-  {
-    n:'11', title:'Web Arcade Fasil', meta:'Facilitator portal',
-    body:'My facilitator portal for Google Cloud Arcade x Dicoding: how to play, points, strategy, swag gallery and QnA.',
-    detail:'Portal informasi mandiri sebagai fasilitator: tentang program, cara main, cek poin dan papan skor, strategi poin, tutorial lab, galeri swag, QnA, komunitas, panduan Skills Google dan GEAR, plus chatbot interaktif. Bukan website resmi Google Cloud atau Dicoding.',
-    url:'https://web-arcade-fasil-ardli.vercel.app/', linkLabel:'Visit live website ↗'
-  }
-]
-
-const projectCats={
- '01':['web'],'02':['web'],'03':['mobile'],'04':['web','data'],'05':['mobile'],
- '06':['mobile'],'07':['web'],'08':['data','tools'],'09':['tools'],'10':['web','tools'],'11':['web']
-}
-const workFilters=[
- ['all','All work'],['web','Web'],['mobile','Mobile'],['data','Data & ML'],['tools','Tools']
-]
 
 const phases = [
  ['Discover','What should someone be able to do on their first visit? For Calm Trading, that means finding the market view and understanding the mentorship offer.','Research / scope'],
@@ -152,7 +77,9 @@ function renderRoleMeta(period,place,year){
 export default function App(){
  const [selected,setSelected]=useState(null)
  const Motion=useMotionLayer()
- const [replay,setReplay]=useState(0)
+ const [manual,setManual]=useState(null)
+ const [unavailable,setUnavailable]=useState(false)
+ const Movie=Motion||manual
 
  useEffect(()=>{
    const screens = [...document.querySelectorAll('main > section')]
@@ -169,7 +96,7 @@ export default function App(){
    if(reduced) return ()=>window.removeEventListener('scroll',current)
    gsap.registerPlugin(ScrollTrigger)
    ScrollTrigger.config({ ignoreMobileResize:true })
-   const lenis = new Lenis({ duration:1.05, smoothWheel:true })
+   const lenis = new Lenis({ virtualScroll:({deltaX,deltaY,event})=>!(Math.abs(deltaX)>Math.abs(deltaY)&&event.target.closest?.(".rail,.featuredWork")), duration:1.05, smoothWheel:true })
    lenis.on('scroll', ScrollTrigger.update)
    const tick = time => lenis.raf(time*1000)
    gsap.ticker.add(tick)
@@ -199,11 +126,11 @@ export default function App(){
      document.querySelectorAll('.roomWall header').forEach(header=>{
        gsap.from(header,{y:28,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:header,start:'top 86%',once:true}})
      })
-     // Works frames rise once; captions are never animated separately.
-     document.querySelectorAll('.featuredWork button').forEach((piece,i)=>{
-       gsap.from(piece,{y:30,duration:.85,delay:i*.08,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:piece,start:'top 90%',once:true}})
-     })
-     gsap.from('.moreBuilds',{y:20,duration:.7,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:'.moreBuilds',start:'top 94%',once:true}})
+     const covers=gsap.utils.toArray('.featuredWork .mount svg')
+     gsap.from(covers,{scale:1.14,transformOrigin:'50% 50%',duration:1.15,stagger:.11,ease:'power3.out',
+       clearProps:'transform',scrollTrigger:{trigger:'.featuredWork',start:'top 88%',once:true}})
+     gsap.from('.railCard .mount',{x:28,duration:.8,stagger:.045,ease:'power3.out',clearProps:'transform',
+       scrollTrigger:{trigger:'.rail',start:'top 93%',once:true}})
      // Process cards are deliberately not tweened: Discover, Design, Build and
      // Refine must render by default and survive scrolling up and down.
      // About and Experience rise once as whole blocks, no clipped or faded layers.
@@ -231,75 +158,101 @@ export default function App(){
    }
  },[])
  const ref = useRef(null)
- const dismiss = () => setSelected(null)
+ const dismiss = () => {ref.current?.close();setSelected(null);setManual(null)}
+ const stepProject=dir=>{
+   setSelected(projects[(Number(selected.n)-1+dir+projects.length)%projects.length])
+   setManual(null)
+   ref.current.scrollTop=0
+ }
+ const open=!!selected
  useEffect(() => {
-   if (!selected) return
+   if (!open) return
    const node = ref.current
    node.showModal()
    return () => node.close()
- }, [selected])
+ }, [open])
  const [menu, setMenu] = useState(false)
  const featuredProjects=projects.slice(0,3)
  const collectionProjects=projects.slice(3)
  const [showAll,setShowAll]=useState(false)
- const [railIndex,setRailIndex]=useState(0)
- const [railProgress,setRailProgress]=useState(0)
+ const featureRef=useRef(null)
+ const [range,setRange]=useState([1,3])
  const railRef=useRef(null)
  const dragRef=useRef(null)
- const cardStep=()=>{
-   const rail=railRef.current, card=rail?.querySelector('.railCard')
-   return card?card.offsetWidth+24:320
- }
- const syncRail=()=>{
-   const rail=railRef.current; if(!rail) return
+ const [edges,setEdges]=useState([true,false])
+ const syncRail=useCallback(()=>{
+   const rail=railRef.current
    const max=rail.scrollWidth-rail.clientWidth
-   setRailProgress(max>0?rail.scrollLeft/max:0)
-   setRailIndex(Math.max(0,Math.min(collectionProjects.length-1,
-     Math.round(rail.scrollLeft/cardStep()))))
- }
+   const left=rail.getBoundingClientRect().left
+   const visible=Array.from(rail.children,el=>el.getBoundingClientRect())
+    .map((r,i)=>Math.min(left+rail.clientWidth,r.right)-Math.max(left,r.left)>r.width*.8?i+1:0).filter(Boolean)
+   if(visible.length)setRange(prev=>prev[0]===visible[0]&&prev[1]===visible.at(-1)?prev:[visible[0],visible.at(-1)])
+   rail.nextElementSibling.style.setProperty('--progress',Math.min(1,(rail.scrollLeft+rail.clientWidth)/rail.scrollWidth))
+   const start=rail.scrollLeft<=1,end=rail.scrollLeft>=max-1
+   setEdges(prev=>prev[0]===start&&prev[1]===end?prev:[start,end])
+ },[])
+ useEffect(()=>{
+   const resize=new ResizeObserver(syncRail)
+   resize.observe(railRef.current)
+   // Leave a sliver of the next print in view, without fragments of its title.
+   const crops=[featureRef.current,railRef.current].map(root=>{
+     const crop=new IntersectionObserver(entries=>{
+       entries.forEach(({target,intersectionRatio})=>target.toggleAttribute('data-peek',intersectionRatio<.94))
+     },{root,threshold:.94})
+     Array.from(root.children).forEach(card=>crop.observe(card))
+     return crop
+   })
+   return ()=>{resize.disconnect();crops.forEach(crop=>crop.disconnect())}
+ },[syncRail])
  const moveRail=dir=>{
-   const rail=railRef.current; if(!rail) return
-   rail.scrollBy({left:dir*cardStep(),behavior:'smooth'})
+   const rail=railRef.current
+   const positions=Array.from(rail.children,card=>Math.min(rail.scrollWidth-rail.clientWidth,card.offsetLeft-rail.firstChild.offsetLeft))
+   const x=rail.scrollLeft
+   const left=dir>0?positions.find(p=>p>x+2):positions.reverse().find(p=>p<x-2)
+   if(left!=null)rail.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
  const railKey=e=>{
-   if(e.key==='ArrowRight'){e.preventDefault();moveRail(1)}
-   if(e.key==='ArrowLeft'){e.preventDefault();moveRail(-1)}
+   if(!['ArrowRight','ArrowLeft'].includes(e.key))return
+   e.preventDefault()
+   const next=e.key==='ArrowRight'
+   const sibling=next?e.target.nextElementSibling:e.target.previousElementSibling
+   if(sibling?.matches('.railCard'))sibling.focus()
+   else if(e.target===railRef.current)moveRail(next?1:-1)
  }
- // Pointer drag with momentum; native touch scrolling stays untouched.
  const railDown=e=>{
-   if(e.pointerType!=='mouse') return
+   if(e.pointerType!=='mouse'||e.button!==0)return
    const rail=railRef.current
-   dragRef.current={x:e.clientX,left:rail.scrollLeft,v:0,t:performance.now(),moved:false}
-   rail.setPointerCapture(e.pointerId)
+   rail.dataset.dragged=''
+   dragRef.current={x:e.clientX,left:rail.scrollLeft}
  }
  const railMove=e=>{
-   const d=dragRef.current, rail=railRef.current
-   if(!d||!rail) return
+   const d=dragRef.current,rail=railRef.current
+   if(!d||!e.buttons)return
    const dx=e.clientX-d.x
-   if(Math.abs(dx)>6){d.moved=true;rail.dataset.dragged='1'}
-   const now=performance.now()
-   d.v=(rail.scrollLeft-(d.left-dx))/Math.max(1,now-d.t)
-   d.t=now
-   rail.scrollLeft=d.left-dx
+   if(!d.moved&&Math.abs(dx)>6){
+    d.moved=true
+    rail.dataset.dragged='1'
+    rail.setPointerCapture(e.pointerId)
+    rail.style.scrollSnapType='none'
+   }
+   if(d.moved)rail.scrollLeft=d.left-dx
  }
  const railUp=()=>{
-   const d=dragRef.current, rail=railRef.current
    dragRef.current=null
-   if(!d||!rail||!d.moved) return
-   let v=d.v*16
-   const glide=()=>{
-     if(Math.abs(v)<0.6) return
-     rail.scrollLeft+=v; v*=.94; requestAnimationFrame(glide)
-   }
-   requestAnimationFrame(glide)
+   railRef.current.style.scrollSnapType=''
  }
  const railClickCapture=e=>{
-   // A drag must not open the project under the pointer.
-   if(railRef.current?.dataset.dragged==='1'){
-     e.preventDefault(); e.stopPropagation()
-     railRef.current.dataset.dragged=''
+   if(e.detail&&railRef.current.dataset.dragged==='1'){
+    e.stopPropagation()
+    railRef.current.dataset.dragged=''
    }
  }
+ const renderPrint=(p,className)=><button key={p.n} type="button" className={className}
+    aria-haspopup="dialog" draggable={false} onClick={()=>setSelected(p)}>
+   <span className="mount workPrint">{workArt(p.n)}</span>
+   <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
+    <strong>{p.title}<i aria-hidden="true">↗</i></strong></span>
+ </button>
  const menuButton = useRef(null)
  return <main>
  <nav className="mast" aria-label="Main" onKeyDown={e=>{
@@ -308,7 +261,7 @@ export default function App(){
   <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
   <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?'Close ×':'Menu ☰'}</button>
   <div id="links" className={menu?'visible':''}>
-   <a href="#works">Work <sup>11</sup></a>
+   <a href="#works">Work <sup>{projects.length}</sup></a>
    <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </div>
   <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open for job</span><span className="availabilityPlace">Surabaya, ID</span></p>
@@ -335,25 +288,20 @@ export default function App(){
  <section id="works" className="roomWall">
   <header className="worksHeader" data-enter><small>01&ensp;/&ensp;Project gallery</small>
    <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Three featured pieces first. Then walk the collection sideways — drag, swipe, or use the arrows. Full motion lives inside each project.</p>
+   <p>Open a print to watch a short walkthrough of the project.</p>
   </header>
-  <div className="featuredWork" aria-label="Featured projects">
-   {featuredProjects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
-     onClick={()=>setSelected(p)}>
-    <span className="mount workPrint">{workArt(p.n)}</span>
-    <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
-      <strong>{p.title}<i aria-hidden="true">↗</i></strong></span>
-   </button>)}
+  <div ref={featureRef} className="featuredWork" aria-label="Featured projects">
+   {featuredProjects.map(p=>renderPrint(p))}
   </div>
   <div className="collectionHead">
-   <p><span>Explore the collection</span><span>08 more builds — horizontal gallery</span></p>
+   <h3>More projects</h3>
    <div className="railControls">
     <span className="railCounter" aria-live="polite">
-      {String(railIndex+1).padStart(2,'0')} / {String(collectionProjects.length).padStart(2,'0')}</span>
+      {range[0]===range[1]?range[0]:range.join('–')} / {collectionProjects.length}</span>
     <button type="button" aria-label="Previous projects" onClick={()=>moveRail(-1)}
-      disabled={railIndex===0}>←</button>
+      disabled={edges[0]}>←</button>
     <button type="button" aria-label="Next projects" onClick={()=>moveRail(1)}
-      disabled={railIndex>=collectionProjects.length-1}>→</button>
+      disabled={edges[1]}>→</button>
    </div>
   </div>
   <div className="rail" ref={railRef} tabIndex={0} role="region"
@@ -362,15 +310,10 @@ export default function App(){
     onPointerDown={railDown} onPointerMove={railMove}
     onPointerUp={railUp} onPointerCancel={railUp}
     onClickCapture={railClickCapture}>
-   {collectionProjects.map(p=><button key={p.n} type="button" className="railCard"
-     aria-haspopup="dialog" draggable={false} onClick={()=>setSelected(p)}>
-    <span className="mount workPrint">{workArt(p.n)}</span>
-    <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
-      <strong>{p.title}<i aria-hidden="true">↗</i></strong></span>
-   </button>)}
+   {collectionProjects.map(p=>renderPrint(p,"railCard"))}
   </div>
   <div className="railProgress" aria-hidden="true">
-   <span style={{transform:`scaleX(${0.08+railProgress*0.92})`}}/></div>
+   <span /></div>
   <button type="button" className="viewAll" aria-expanded={showAll}
     onClick={()=>setShowAll(v=>!v)}>
     {showAll?'Hide project index':'View all projects'} <span aria-hidden="true">{showAll?'↑':'↓'}</span>
@@ -380,9 +323,9 @@ export default function App(){
      onClick={()=>setSelected(p)}>
     <small>{p.n}</small><strong>{p.title}</strong><span>{p.meta}</span><i aria-hidden="true">↗</i>
    </button>)}
-   <a href="https://github.com/ardlikafi/web-automation-puskesmas" target="_blank" rel="noreferrer">
+   <div>
     <small>+</small><strong>Puskesmas Reminder</strong>
-    <span>WhatsApp automation · Node.js, Baileys, SQLite, cron</span><i aria-hidden="true">↗</i></a>
+    <span>WhatsApp automation · Node.js, Baileys, SQLite, cron · Private project</span></div>
   </div>}
  </section>
  <section id="process" className="roomWall">
@@ -441,22 +384,31 @@ export default function App(){
   <footer><span>© 2026 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">Back to top&ensp;↑</a></footer>
  </section>
  {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name"
-    onCancel={dismiss} onClick={e => {if(e.target === ref.current) dismiss()}}>
+    onCancel={e=>{e.preventDefault();dismiss()}} onClick={e => {if(e.target === ref.current) dismiss()}}>
     <div data-lenis-prevent="">
      <div className="exhibitBar">
       <small>{selected.n} / {selected.meta}</small>
       <button autoFocus onClick={dismiss}>Close ×</button>
      </div>
-     <div className="exhibitBody">
-      <div>
-       <div className="workPrint">{workArt(selected.n)}{Motion && <Motion key={replay} project={selected.n}/>}</div>
-       {Motion && <button type="button" className="replay" onClick={()=>setReplay(r=>r+1)}>↻ &nbsp; Replay overview</button>}
+     <div className="exhibitBody" key={selected.n}>
+      <div className="cinema">
+       {workArt(selected.n)}
+       {Movie ? <Movie project={selected.n}/> :
+        <button className="playOnce" onClick={()=>import('./GalleryMotion').then(m=>setManual(()=>m.default)).catch(()=>setUnavailable(true))}>
+          {unavailable?'Preview unavailable · Retry':'▷  Play overview'}</button>}
       </div>
-      <div>
+      <div className="projectText">
        <h2 id="exhibit-name">{selected.title}</h2>
        <p>{selected.body}</p><p>{selected.detail}</p>
-       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.linkLabel || 'Visit live website ↗'}</a>}
+       <small>{selected.stack}</small>
+       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.linkLabel} ↗</a>}
+       {selected.n==='04' && <a href="https://github.com/ardlikafi/predictive-lead-scoring-for-banking-sales-machine-learning" target="_blank" rel="noreferrer">Model ↗</a>}
       </div>
+     </div>
+     <div className="filmNav">
+      <button onClick={()=>stepProject(-1)}>← Previous</button>
+      <span>{selected.n} / {projects.length}</span>
+      <button onClick={()=>stepProject(1)}>Next project →</button>
      </div>
     </div>
   </dialog>}
