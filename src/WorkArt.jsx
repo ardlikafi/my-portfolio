@@ -69,74 +69,86 @@ function files(step,u){
 // A single moving portrait keeps the two signals tied to their source.
 // The traces are schematic, with no simulated readings or diagnostic score.
 function stressPrint(frame){
- const poster=frame==null
- const f=poster?0:frame
- const slide=ease((f-49)/28)
- const vanish=ease((f-149)/16)
- const blink=Math.max(0,1-Math.abs(f-109)/6)
- const lock=poster?1:ease(f/28)
- const ink='#18152c',paper='#b8a7ff',lime='#d3ff5d'
- const cuts=[0,66,165,248]
- const chapter=cuts.findLastIndex(start=>start<=f),t=f-cuts[chapter]
+ const poster=frame==null, f=poster?300:frame
+ const ink='#171512',paper='#f4efe4',red='#d63a22',sage='#8fae9b',gold='#c9a227',muted='#6f6a5f'
+ const cuts=[0,72,168,252], chapter=cuts.findLastIndex(x=>x<=f), t=f-cuts[chapter]
  const [title,detail]=stories['03'].steps[chapter]
- const show=ease(t/12)*(chapter===3?1:ease((cuts[chapter+1]-f)/10))
- const trace=(d,start,color)=> <path d={d} fill="none" stroke={color} strokeWidth="4"
-  strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-Math.min(1,Math.max(0,(f-start)/42))}/>
+ const show=poster?1:ease(t/14)*(chapter===3?1:ease((cuts[chapter+1]-f)/12))
+ const blink=poster?0:Math.max(0,1-Math.abs((f%54)-27)/5)
+ const scan=poster?0:(f%72)/72
+ const pulse=72+Math.round(Math.sin(f/9)*2)
+ const trace=(d,start,color,w=3)=> <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-Math.min(1,Math.max(0,(f-start)/46))}/>
+ const face=(x,y,scale,opacity=1)=><g opacity={opacity} transform={`translate(${x} ${y}) scale(${scale})`}>
+  <ellipse cx="0" cy="0" rx="62" ry="78" fill="#fffaf0" stroke={ink} strokeWidth="3"/>
+  <path d="M-62-18Q-58-82 0-80Q58-82 62-18Q34-48 0-42Q-34-48-62-18Z" fill={ink}/>
+  <rect x="-34" y="-38" width="68" height="24" fill="none" stroke={red} strokeWidth="2.5" strokeDasharray="5 4"/>
+  <text x="0" y="-44" textAnchor="middle" fontSize="10" fontWeight="700" letterSpacing="1.5" fill={red}>FOREHEAD ROI</text>
+  {[-22,22].map(cx=><g key={cx}><path d={`M${cx-14} 8Q${cx} ${8-13*(1-blink)} ${cx+14} 8Q${cx} ${8+11*(1-blink)} ${cx-14} 8`} fill="none" stroke={ink} strokeWidth="3"/><circle cx={cx} cy="8" r={4*(1-blink)} fill={ink}/></g>)}
+  <path d="M0 14v22q-5 7 4 8M-16 58q16 10 32 0" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round"/>
+  {[-48,-30,30,48].map(cx=><circle key={cx} cx={cx} cy={34+Math.abs(cx)/4} r="2.5" fill={sage}/>)}
+  <path d={`M-72 ${-66+scan*132}H72`} stroke={red} strokeWidth="2" opacity={chapter===0?.75:0}/>
+  <path d="M-78-58v-18h18M60-76h18v18M78 58v18H60M-60 76H-78V58" fill="none" stroke={ink} strokeWidth="3"/>
+ </g>
  return <svg viewBox="0 0 480 360" aria-hidden="true" fontFamily="Inter,Arial,sans-serif" fill={ink}>
-  <rect width="480" height="360" fill={paper}/>
+  <defs><linearGradient id="stressPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f8f3e8"/><stop offset="1" stopColor="#e9e0cf"/></linearGradient></defs>
+  <rect width="480" height="360" fill="url(#stressPaper)"/>
+  {Array.from({length:9},(_,i)=><path key={i} d={`M${i*60} 0V360M0 ${i*45}H480`} stroke="#171512" strokeOpacity=".045"/>)}
+  <rect x="18" y="16" width="444" height="328" fill="none" stroke={ink} strokeWidth="1.5"/>
+  <text x="34" y="42" fontSize="11" fontWeight="800" letterSpacing="2.4">STRESSSIGHT</text>
+  <text x="446" y="42" textAnchor="end" fontSize="10" letterSpacing="1.8" fill={muted}>CONTACTLESS ESTIMATION</text>
+  <path d="M34 54H446" stroke={red} strokeWidth="2"/>
   <g className="printSubject">
-   <g opacity={1-vanish} transform={poster?'translate(-10 0)':`translate(${104-slide*116} 4) scale(.56)`}>
-    <path fill="#fff9eb" d="M125 360L173 284L163 159Q172 54 282 61Q338 77 337 146L365 197Q368 204 345 207L345 220L337 225L343 232L337 243Q343 274 319 274L273 271L291 360Z"/>
-    <path d="M273 271Q241 266 216 245L281 310Z"/>
-    <path d="M40 360Q65 307 157 291Q79 262 88 146C93 55 159 16 234 22Q310 23 338 95Q291 112 227 96Q251 133 213 182C182 136 143 184 180 215Q206 231 214 210Q210 288 148 327L281 310L298 360Z"/>
-    <path fill="none" stroke={ink} strokeWidth="5" d="M177 189q13-18 24 9M345 220l-26 4 18 2"/>
-    <path d="M261 136Q300 112 326 135L324 141Q292 132 261 145Z"/>
-    <g transform={`translate(0 158) scale(1 ${1-blink})`}>
-     <path d="M275 0Q297-21 321 0Q296 21 275 0"/>
-     <circle cx="303" r="6" fill="#fff9eb"/>
-    </g>
-    <path d={`M275 158Q297 ${137+34*blink} 321 158`} fill="none" stroke={ink} strokeWidth="4"/>
-    <path stroke={ink} strokeWidth="5" fill="none" opacity={lock} transform={`translate(240 170) scale(${1.15-.15*lock}) translate(-240 -170)`}
-     d="M62 103V52H113M366 52H417V103M417 237V288H366M113 288H62V237"/>
-    <path d="M-10 191H96Q105 191 111 163T124 191T137 191Q144 175 151 191H161" fill="none" stroke={lime} strokeWidth="6" opacity={poster?1:slide}/>
-    {!poster && f<50 && <path stroke={lime} strokeWidth="5" opacity={Math.sin(f*Math.PI/50)} d={`M65 ${52+f*4.7}H414`}/>}
-   </g>
-   {!poster && f<165 && <g opacity={slide*ease((165-f)/12)}>
-    <text x="242" y="36" fontSize="20" fontWeight="700">rPPG CHROM</text>
-    {trace('M242 76q8 0 12-18t14 6q3 7 8 4t15 8q8 0 12-18t14 6q3 7 8 4t15 8q8 0 12-18t14 6q3 7 8 4t16 8H444',63,ink)}
-    <text x="242" y="103" fontSize="17" opacity={ease((f-84)/16)}>72 BPM · Demo</text>
-    <text x="242" y="144" fontSize="20" fontWeight="700">Eye Aspect Ratio</text>
-    {trace('M242 161H307C317 161 315 183 326 183S335 161 347 161H444',92,ink)}
-    <text x="242" y="207" fontSize="17" opacity={ease((f-120)/16)}>16 blinks/min · Demo</text>
-   </g>}
-   {!poster && f>=165 && <g opacity={ease((f-165)/14)}>
-    {['O1','O2','O3'].map((label,i)=><text key={label} x={89+i*52} y="32" textAnchor="middle" fontSize="16" fontWeight="700">{label}</text>)}
-    {['C1','C2','C3'].map((label,row)=><g key={label} transform={`translate(0 ${43+row*52})`}>
-     <text x="26" y="29" fontSize="16" fontWeight="700">{label}</text>
-     {[0,1,2].map(col=>{
-      const hit=row===1&&col===0
-      return <rect key={col} x={66+col*52} width="46" height="46" rx="3"
-       opacity={ease((f-166-row*4-col*3)/14)}
-       fill={hit&&f>=227?lime:row===1&&f>=194||col===0&&f>=211?'#f6f2ff':'#9482dc'}/>
-     })}
+   {chapter<2 && <>
+    {face(chapter===0?240:118,142,chapter===0?1:.82,1)}
+    {chapter===1 && <g opacity={ease(t/16)}>
+     <text x="220" y="82" fontSize="13" fontWeight="800" letterSpacing="1.6">rPPG · CHROM</text>
+     <path d="M220 112H446" stroke={ink} strokeOpacity=".18"/>
+     {trace('M220 118q10 0 14-20t16 8q4 8 10 4t16 10q10 0 14-22t16 8q4 8 10 4t16 10q10 0 14-22t16 8q4 8 10 4t16 10h36',76,red,3.5)}
+     <text x="220" y="142" fontSize="22" fontWeight="800">{pulse} BPM</text><text x="312" y="142" fontSize="12" fill={muted}>demo pulse</text>
+     <text x="220" y="178" fontSize="13" fontWeight="800" letterSpacing="1.6">EYE ASPECT RATIO</text>
+     <path d="M220 204H446" stroke={ink} strokeOpacity=".18"/>
+     {trace('M220 204h62c12 0 10 24 22 24s10-24 24-24h54c12 0 10 24 22 24s10-24 24-24h18',104,sage,3.5)}
+     <text x="220" y="252" fontSize="22" fontWeight="800">16 / min</text><text x="306" y="252" fontSize="12" fill={muted}>demo blinks · no microsleep</text>
+    </g>}
+    {chapter===0 && <g opacity={ease(t/16)} fontSize="11" letterSpacing="1.4" fill={muted}>
+     <text x="62" y="92">FACE MESH</text><text x="446" y="92" textAnchor="end">468 LANDMARKS</text>
+     <text x="62" y="226">FRONT CAMERA</text><text x="446" y="226" textAnchor="end">ON DEVICE</text>
+    </g>}
+   </>}
+   {chapter===2 && <g opacity={ease(t/14)}>
+    {['O1','O2','O3'].map((label,i)=><text key={label} x={104+i*58} y="82" textAnchor="middle" fontSize="14" fontWeight="800" fill={i===0?red:muted}>{label}</text>)}
+    {['C1','C2','C3'].map((label,row)=><g key={label}>
+     <text x="48" y={125+row*58} fontSize="14" fontWeight="800" fill={row===1?red:muted}>{label}</text>
+     {[0,1,2].map(col=>{const hit=row===1&&col===0;return <g key={col}>
+      <rect x={76+col*58} y={94+row*58} width="50" height="50" fill={hit&&t>48?red:row===1||col===0?'#e7ddc9':'#fffaf0'} stroke={hit?red:ink} strokeOpacity={hit?1:.35} strokeWidth={hit?2.5:1}/>
+      {hit&&t>48&&<path d="M90 177l8 8 16-18" fill="none" stroke="#fffaf0" strokeWidth="4" strokeLinecap="round"/>}
+     </g>})}
     </g>)}
-    <path d="M78 118l8 8 15-17" stroke={ink} fill="none" strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease((f-227)/14)}/>
-    <g transform="translate(241 0)">
-     <text y="48" fontWeight="700" fontSize="15" letterSpacing="2">DEMO INPUT</text>
-     <text y="86" fontSize="20" fontWeight="700">72 BPM</text>
-     <text y="110" fontSize="17">Pulse → C2</text>
-     <text y="148" fontSize="20" fontWeight="700">16 blinks/min</text>
-     <text y="173" fontSize="17">No microsleep → O1</text>
+    <g transform="translate(286 92)">
+     <text fontSize="11" fontWeight="800" letterSpacing="2" fill={muted}>DEMO INPUT</text>
+     <text y="38" fontSize="24" fontWeight="800">72 BPM</text><text y="62" fontSize="14" fill={muted}>Pulse class → C2</text>
+     <text y="104" fontSize="24" fontWeight="800">16 blinks/min</text><text y="128" fontSize="14" fill={muted}>Eye class → O1</text>
+     <path d="M0 148h150" stroke={gold} strokeWidth="3"/>
+     <text y="172" fontSize="13" fontWeight="700">Intersection C2 × O1</text>
     </g>
+   </g>}
+   {chapter===3 && <g opacity={ease(t/16)}>
+    {face(112,148,.72,.95)}
+    <text x="220" y="92" fontSize="11" fontWeight="800" letterSpacing="2.2" fill={muted}>DEMO ESTIMATE</text>
+    <text x="216" y="166" fontSize="76" fontWeight="900" letterSpacing="-4">15%</text>
+    <text x="220" y="196" fontSize="17" fontWeight="700">Low stress indication</text>
+    <path d="M220 216h210" stroke="#171512" strokeOpacity=".18" strokeWidth="6"/><path d={`M220 216h${210*.15*ease(t/34)}`} stroke={sage} strokeWidth="6"/>
+    <text x="220" y="246" fontSize="13" fill={muted}>Research screening only</text>
+    <text x="220" y="266" fontSize="13" fontWeight="700" fill={red}>Not a medical diagnosis</text>
    </g>}
   </g>
   {!poster && <>
-   <g opacity={show} transform={`translate(0 ${(1-show)*10})`}>
-    <text x="24" y="260" fontSize="33" fontWeight="700" letterSpacing="-1.1">{title}</text>
-    <text x="26" y="298" fontSize="19">{detail}</text>
+   <g opacity={show} transform={`translate(0 ${(1-show)*8})`}>
+    <text x="34" y="306" fontSize="27" fontWeight="850" letterSpacing="-.8">{title}</text>
+    <text x="34" y="330" fontSize="15" fill={muted}>{detail}</text>
    </g>
-   <path d="M26 334H454" opacity=".25" stroke={ink} strokeWidth="3"/>
-   <path d={`M26 334h${428*f/(stressFrames-1)}`} stroke={ink} strokeWidth="3"/>
+   <path d="M34 342H446" stroke={ink} strokeOpacity=".18" strokeWidth="2"/>
+   <path d={`M34 342h${412*f/(stressFrames-1)}`} stroke={red} strokeWidth="2"/>
   </>}
  </svg>
 }
