@@ -197,8 +197,6 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
  .exhibit .exhibitBody h2 {margin-top:24px}
  .exhibitBody .workPrint {max-width:440px;margin:auto}
 }
-.exhibit .replay {float:none;display:block;font-size:14px;min-height:44px;padding:0 4px}
-.exhibit .replay:hover {text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
  .pieces .printSubject {transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-origin:center}
  .pieces button:is(:hover,:focus-visible) .printSubject {transform:scale(1.055)}
@@ -244,10 +242,10 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
 .featuredCaption strong {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px;font-size:clamp(20px,2vw,40px);line-height:1.12;letter-spacing:-.05em}
 #works i {font-style:normal;letter-spacing:normal;font-size:.95em}
 #works button:is(:hover,:focus-visible) i,.exhibit :is(button,a):hover,#works .viewAll:hover {color:#b52016}
-.collectionHead,.railControls,.filmNav,.transport {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.collectionHead,.railControls,.filmNav {display:flex;justify-content:space-between;align-items:center;gap:10px}
 .collectionHead {margin:clamp(32px,3.4vw,68px) 0 0;border-top:var(--rule);padding-top:clamp(18px,1.8vw,38px)}
 #works .collectionHead h3 {font-size:clamp(23px,2.3vw,50px)}
-.railCounter,.transport,.filmNav span {font-variant-numeric:tabular-nums;font-size:13px}
+.railCounter,.filmNav span {font-variant-numeric:tabular-nums;font-size:13px}
 .railCounter {margin-right:8px;white-space:nowrap}
 #works .railControls button {border:1px solid;border-radius:50%;text-align:center;width:44px;height:44px;font-size:20px}
 #works .railControls button:disabled {opacity:.32;cursor:default}
@@ -258,8 +256,12 @@ dialog.exhibit {width:min(94vw,1080px);max-height:90svh;overscroll-behavior:cont
 .railCard {scroll-snap-align:start;flex:0 0 calc((100% - 3 * var(--gap))/3.4);min-width:0}
 .railCard .featuredCaption strong {font-size:clamp(18px,1.5vw,34px)}
 #works .railCard:active {cursor:grabbing}
-#works .railCard:focus-visible,.featuredWork button:focus-visible {outline:none}
-#works button:focus-visible .mount {outline:3px solid #b52016;outline-offset:-6px}
+/* A focused collection highlights its track, not the entire scroll area. */
+#works .rail:focus {outline:none}
+#works .rail:focus-visible + .railProgress {background:#aea69a}
+#works .rail:focus-visible + .railProgress span {background:#181715;transform-origin:left;scale:1 2}
+#works :is(.railCard,.featuredWork button):focus-visible,.exhibitBar button:focus-visible {outline:none}
+#works button:focus-visible .featuredCaption strong,.exhibitBar button:focus-visible {text-decoration:underline;text-underline-offset:.2em}
 .railProgress {height:2px;background:#1e191326}
 .railProgress span {display:block;height:100%;background:#a32016;transform:scaleX(var(--progress,.35));transform-origin:left}
 #works .viewAll {display:block;min-height:44px;margin:16px auto 0;font-size:15px}
@@ -273,13 +275,7 @@ html:has(.exhibit[open]) {overflow:hidden}
 .exhibit>div {padding-bottom:14px}
 .exhibitBar small {letter-spacing:.04em}
 .exhibitBar button,.filmNav button {min-height:44px}
-.cinema {position:relative;aspect-ratio:4/3;margin-bottom:50px;isolation:isolate}
-
-
-.transport,.exhibit .playOnce {position:absolute;top:100%;left:0;height:48px;width:100%;z-index:2;font-size:14px}
-.transport input {flex:1;width:0;min-width:0;accent-color:#ae2118;cursor:pointer;height:36px}
-.transport button {min-width:52px;height:44px}
-.transport span {min-width:65px;text-align:right}
+.cinema {position:relative;aspect-ratio:4/3;isolation:isolate}
 .exhibit .projectText p {font-size:clamp(15px,1.08vw,17px);line-height:1.52;margin:0 0 14px}
 .exhibit .projectText p+p {color:#524c46}
 .projectText small {display:block;border-top:1px solid #23190136;padding:14px 0 0;font-size:14px;line-height:1.6}
@@ -315,7 +311,6 @@ html:has(.exhibit[open]) {overflow:hidden}
 @media(max-width:375px){.railCounter {display:none}.filmNav span {display:none}}
 #works h2 {letter-spacing:-.055em}
 #works button[data-peek]:not(:focus-visible) .featuredCaption {opacity:0}
-.cinema:has(.reel svg)>svg {visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
  .featuredCaption {transition:opacity .18s ease}
 }

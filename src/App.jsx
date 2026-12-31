@@ -13,25 +13,35 @@ import './gallery.css'
 import './studio.css'
 
 // Keep the static gallery intact if the optional player cannot load.
-function useMotionLayer(){
+function useMotionLayer(projectOpen){
  const [layer,setLayer]=useState(null)
+ const [lightHero,setLightHero]=useState(false)
  useEffect(()=>{
    const media=matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)')
+   const projectMedia=matchMedia('(prefers-reduced-motion: no-preference)')
    const connection=navigator.connection
    let live=true
-   const enabled=()=>media.matches && !connection?.saveData && !['slow-2g','2g','3g'].includes(connection?.effectiveType)
+   const heroEnabled=()=>media.matches && !connection?.saveData && !['slow-2g','2g','3g'].includes(connection?.effectiveType)
+   const enabled=()=>heroEnabled() || (projectOpen && projectMedia.matches)
    const sync=()=>{
+     setLightHero(heroEnabled())
      if(!enabled()){setLayer(null);return}
      import('./GalleryMotion').then(module=>{
        if(live && enabled()) setLayer(()=>module.default)
      }).catch(()=>{})
    }
    sync()
+   projectMedia.addEventListener('change',sync)
    media.addEventListener('change',sync)
    connection?.addEventListener('change',sync)
-   return ()=>{live=false;media.removeEventListener('change',sync);connection?.removeEventListener('change',sync)}
- },[])
- return layer
+   return ()=>{
+     live=false
+     projectMedia.removeEventListener('change',sync)
+     media.removeEventListener('change',sync)
+     connection?.removeEventListener('change',sync)
+   }
+ },[projectOpen])
+ return {Motion:layer,lightHero}
 }
 
 const phases = [
@@ -77,10 +87,8 @@ function renderRoleMeta(period,place,year){
 }
 export default function App(){
  const [selected,setSelected]=useState(null)
- const Motion=useMotionLayer()
- const [manual,setManual]=useState(null)
- const [unavailable,setUnavailable]=useState(false)
- const Movie=Motion||manual
+ const open=!!selected
+ const {Motion,lightHero}=useMotionLayer(open)
 
  useEffect(()=>{
    const screens = [...document.querySelectorAll('main > section')]
@@ -159,13 +167,11 @@ export default function App(){
    }
  },[])
  const ref = useRef(null)
- const dismiss = () => {ref.current?.close();setSelected(null);setManual(null)}
+ const dismiss = () => {ref.current?.close();setSelected(null)}
  const stepProject=dir=>{
    setSelected(projects[(Number(selected.n)-1+dir+projects.length)%projects.length])
-   setManual(null)
    ref.current.scrollTop=0
  }
- const open=!!selected
  useEffect(() => {
    if (!open) return
    const node = ref.current
@@ -281,7 +287,7 @@ export default function App(){
        <span className="hallFrame">{i===0?<img src={projectPhotos[i].src} alt={projectPhotos[i].alt}/>:workArt(p.n,null,true)}</span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
-     {Motion && <Motion/>}
+     {lightHero && Motion && <Motion/>}
    </div>
    <div className="hallIndex" aria-hidden="true"><span>Exhibition — No. 01</span><span>UI / Frontend / Interaction</span><span>Scroll ↓</span></div>
    <div className="hallNote" aria-hidden="true">03 works on view — Hall A</div>
@@ -397,9 +403,7 @@ export default function App(){
      <div className="exhibitBody" key={selected.n}>
       <div className="cinema">
        {workArt(selected.n)}
-       {Movie ? <Movie project={selected.n}/> :
-        <button className="playOnce" onClick={()=>import('./GalleryMotion').then(m=>setManual(()=>m.default)).catch(()=>setUnavailable(true))}>
-          {unavailable?'Preview unavailable · Retry':'▷  Play overview'}</button>}
+       {Motion && <Motion project={selected.n}/>}
       </div>
       <div className="projectText">
        <h2 id="exhibit-name">{selected.title}</h2>
