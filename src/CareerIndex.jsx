@@ -75,7 +75,7 @@ export default function CareerIndex(){
           <h3 className="credentials">{t('Certification & training','Sertifikasi dan pelatihan')}</h3>
           <div className="certificate">
             <span className="archiveMark"><img src="/organizations/aws.webp" width="60" height="60" alt="" loading="lazy"/></span>
-            <span className="careerOrg">AWS Certified AI Practitioner</span>
+            <span className="careerOrg">AWS Certified AI Practitioner <a href="https://www.credly.com/users/ardli-kafi-murobby" target="_blank" rel="noreferrer" style={{color:"#b42318",fontSize:".55em",textDecoration:"underline",textUnderlineOffset:3}}>{t("View credential","Lihat kredensial")}</a></span>
             <span className="jobDate">2026</span>
           </div>
         </>}
