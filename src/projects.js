@@ -29,7 +29,7 @@ const english=[
   'JavaScript · OpenAI API · GPT-4o mini · Chrome Manifest V3'],
  ['ConstrAAReports','Field reporting',"Keep labor, materials and site photos in one daily record.","Site teams can review a day of work without piecing together separate notes and photos.",
   "I grouped crew details, materials, safety checks and photos in a mobile diary. I also built the web handoff for email verification and password resets.",
-  'Flutter · Dart · Supabase · Next.js',github+'Redirect-Page-ConstrAAReport','View redirect code'],
+  'Flutter · Dart · Supabase · Next.js'],
  ['Web Arcade Fasil','Facilitator portal',"Connect lab instructions with points and rewards.","Participants can follow a lab, check how points work and explore rewards from past seasons.",
   "As a facilitator, I turned recurring questions into a self-service guide for the Google Cloud Arcade × Dicoding program. The site pairs tutorials with program rules and FAQs.",
   'HTML · CSS · JavaScript · Vercel Serverless','https://web-arcade-fasil-ardli.vercel.app/']
@@ -66,7 +66,7 @@ const cases=[
 export function catalog(id){
  return english.map((p,i)=>{
   const [slug,challenge,result,meta,value,problem,decision,outcome]=cases[i]
-  const linkLabel=({4:'Repositori tim',10:'Kode halaman web'})[Number(p.n)] || (p.url?.includes('github.com')?'Lihat kode':'Kunjungi situs')
+  const linkLabel=({4:'Repositori tim'})[Number(p.n)] || (p.url?.includes('github.com')?'Lihat kode':'Kunjungi situs')
   const detail=i===3?p.detail.split(' ROC AUC')[0]:i===8?p.body+' '+p.detail:p.detail
   return {...p,slug,challenge,result,detail,path:(id?'/id':'')+'/work/'+slug,
     ...(id?{challenge:problem,meta,value,detail:decision,result:outcome,linkLabel}:{})}
