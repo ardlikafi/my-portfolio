@@ -70,3 +70,9 @@
 .exhibit .sample10 .constraaCta{transition:transform .25s,box-shadow .25s}.exhibit .sample10 .constraaCta:hover{transform:translateY(-2px);box-shadow:0 14px 30px #f9731640}
 .exhibit .sample10 .constraaShutter{animation:constraaPulse 2.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.constraaScreen,.constraaSplash,.constraaSplash h3,.constraaSplash p,.constraaSplash:after,.exhibit .sample10 .constraaShutter{animation:none}}
+
+.constraaDemo{border:10px solid #111;border-radius:38px;padding:18px;background:#fff;box-shadow:0 30px 70px #1118272b;position:relative}
+.constraaDemo:before{content:'01 / SPLASH · SIGN UP · TODAY · CAPTURE · HANDOFF';position:absolute;top:-28px;left:8px;font-size:10px;font-weight:900;letter-spacing:.14em;color:#6b7280}
+.constraaLogo{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:900;letter-spacing:-.04em;color:#111}.constraaLogo svg{width:42px;height:32px}.constraaLogo b{color:#f97316}.constraaSplash .constraaLogo{color:#fff}
+.constraaDivider{display:flex;align-items:center;gap:12px;color:#6b7280;font-size:12px;margin:18px 0 10px}.constraaDivider:before,.constraaDivider:after{content:'';height:1px;background:#e5e7eb;flex:1}
+.exhibit .sample10 .constraaGoogle{width:100%;background:#fff;color:#111;border:1px solid #d1d5db;border-radius:14px;padding:14px;font-weight:800}.constraaGoogle b{color:#4285f4;font-size:20px;margin-right:8px}
