@@ -12,11 +12,11 @@ for(const id of [false,true]){
  mkdirSync('dist/'+(id?'id/':'')+'work',{recursive:true})
  for(const p of [null,...list]){
   const path=p?.path||home,url=origin+path
-  const title=p?p.title+' — Ardli Kafi Murobby':'Ardli Kafi Murobby — Frontend & UI Engineer'
-  const desc=p?p.value+' '+p.stack:(id?'Portofolio Ardli Kafi Murobby, frontend engineer di Surabaya. Coba 11 demo interaktif, pelajari keputusan teknis, dan minta CV.':'Web and mobile work by Ardli Kafi Murobby, a frontend engineer in Surabaya. Try 11 interactive demos, explore engineering decisions and request a CV.')
+  const title=p?p.title+' — Ardli Kafi Murobby':'Ardli Kafi Murobby — Web & Mobile Developer'
+  const desc=p?p.value+' '+p.stack:(id?'Portofolio Ardli Kafi Murobby, pengembang web dan aplikasi seluler di Surabaya. Coba 11 demo interaktif, pelajari keputusan teknis, dan minta CV.':'Ardli Kafi Murobby, web and mobile developer in Surabaya. Try 11 interactive demos, explore engineering decisions and request a CV.')
   const image=origin+'/social/'+(p?.slug||'gallery')+'.jpg'
   const en=p?'/work/'+p.slug:'/',indo=p?'/id'+en:'/id'
-  const author={'@type':'Person',name:'Ardli Kafi Murobby',jobTitle:'Frontend & UI Engineer',url:origin+home,sameAs:['https://github.com/ardlikafi','https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b']}
+  const author={'@type':'Person',name:'Ardli Kafi Murobby',jobTitle:'Web & Mobile Developer',url:origin+home,sameAs:['https://github.com/ardlikafi','https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b']}
   const json={'@context':'https://schema.org','@type':p?'CreativeWork':'ProfilePage',url,inLanguage:lang,description:desc,name:title,image,...(p?{author}:{mainEntity:author})}
   const tags=`<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">

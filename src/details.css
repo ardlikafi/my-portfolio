@@ -1,0 +1,119 @@
+#top .intro h1{letter-spacing:-.052em;line-height:.925}
+#top .eyebrow{text-transform:uppercase}
+#top .bio{font-size:clamp(15px,1.12vw,22px);max-width:41ch;text-wrap:pretty}
+#top .actions{gap:clamp(20px,2vw,35px);font-size:clamp(14px,1.02vw,20px);margin-top:clamp(16px,1.6vw,32px)}
+#top .actions a{display:inline-flex;align-items:center;gap:.75em;font-weight:550;min-height:44px}
+#top .actions a:first-child{background:#191815;color:#fffdf8;padding:.9em 1.35em;border:none;border-radius:4px;box-shadow:0 3px 6px #3824111f,inset 0 1px #ffffff38}
+#top .actions a:last-child{color:#211d18;border-bottom:1px solid #84796a;min-height:0}
+#top .actions a:hover{color:#ac2114}
+#top .actions a:first-child:hover{background:#39342e;color:white}
+@media(min-width:901px){
+ #top{padding-bottom:calc(var(--floor) + 3.7vw)}
+ #top .hall{padding-top:10vw;align-content:center}
+ #top .hall button{justify-content:end}
+ #top .hallCaption{min-height:3em;justify-content:start}
+ #top .intro h1{font-size:8.5vw;margin-block:2.2vw 2vw}
+ #top .intro{padding-top:1vw}
+}
+
+/* Use the same stroke and direction for equivalent actions. */
+:is(.actions,.identity,.careerStory,.closeout,footer,.mast button,.exhibit,.railControls,.viewAll,.skillSample,.skillList,.featuredCaption,.allIndex) svg[aria-hidden=true]:not(.studio *){vertical-align:middle}
+#works .railControls button{display:grid;place-items:center}
+#works .viewAll svg{margin-left:6px;transition:rotate .4s}
+#works .viewAll[aria-expanded=true] svg{rotate:180deg}
+#works .featuredCaption strong{align-items:center}
+#works .featuredCaption i,#works .allIndex i{display:grid;place-items:center;font-size:.8em}
+#works button:is(:hover,:focus-visible) .featuredCaption i{translate:none;rotate:90deg}
+#works .featuredCaption i{transition:rotate .45s,color .25s}
+#about .identity a,#contact .invite,.careerStory a{display:inline-flex;align-items:center;gap:.55em;border-bottom-color:#948879}
+#about .identity a svg,#contact .invite svg{color:#ac2114;flex-shrink:0}
+#about .bioNote p:last-child{margin-bottom:0}
+#contact .pass a span svg{margin:0}
+.careerStory a svg,.pass a span svg,.actions svg{transition:translate .3s}
+.careerStory a:hover svg,.pass a:hover span svg{translate:2px -2px}
+.actions a:hover svg{translate:0 3px}
+#experience .careerStory .recognition{font-size:clamp(19px,1.56vw,36px);line-height:1.28;font-weight:540;letter-spacing:-.03em;color:#221f1b;margin:0}
+#experience .careerStory dl{justify-content:space-between;gap:1vw}
+#experience .careerStory dt{text-wrap:balance}
+#experience .careerStory dd{font-variant-numeric:tabular-nums}
+#experience .credentials{font-size:clamp(24px,2.3vw,48px);padding:clamp(42px,4vw,80px) 0 1em;border-bottom:var(--rule)}
+.jobToggle,.jobContent{display:grid;grid-template-columns:18% 36% 1fr auto;gap:1.8vw;align-items:center}
+.jobToggle{position:relative;background:transparent;border:none;width:100%;cursor:pointer;padding:clamp(18px,1.65vw,38px) 0;font:inherit;text-align:left;color:inherit}
+.jobToggle i{display:grid;place-items:center;border:1px solid #25160747;border-radius:50%;font-size:19px;width:38px;height:38px;transition:background .3s,color .3s,rotate .5s cubic-bezier(.21,.7,.25,1)}
+.jobToggle[aria-expanded=true] i{background:#241f1b;color:#fffaf4;rotate:180deg}
+.jobToggle:after{content:'';position:absolute;left:0;top:-1px;background:#ad2115;height:2px;width:100%;scale:0 1;transform-origin:left;transition:scale .56s cubic-bezier(.2,.7,.25,1)}
+.jobToggle[aria-expanded=true]:after{scale:1}
+.careerOrg{transition:color .3s}
+.jobToggle:is(:hover,:focus-visible) .careerOrg{color:#9c2319}
+.jobPanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.75,.18,1)}
+.jobPanel[aria-hidden=false]{grid-template-rows:1fr}
+.jobPanel>div{min-height:0;overflow:hidden}
+.jobContent{padding:4px 0 clamp(27px,2.6vw,44px)}
+.jobLocation{grid-column:2;display:flex;align-items:center;gap:14px}
+.jobLocation svg{font-size:clamp(23px,2vw,42px);color:#963a27;flex:none}
+.jobContent p{grid-column:3/-1;color:#443d36;max-width:54ch;margin:0;text-wrap:pretty}
+.jobContent>*{opacity:0;translate:0 12px;transition:opacity .14s,translate .26s}
+.jobPanel[aria-hidden=false] .jobContent>*{opacity:1;translate:0;transition:opacity .32s .06s,translate .49s cubic-bezier(.15,.68,.2,1) .06s}
+.jobPanel[aria-hidden=false] p{transition-delay:.11s}
+@media(max-width:760px){
+ .jobToggle{grid-template-columns:1fr auto;gap:5px 12px}
+ .jobToggle i{grid-column:2;grid-row:1/4}
+ .jobContent{display:block}
+ .jobLocation{margin:0 0 12px;gap:10px}
+ .careerRow time{font-size:12px}
+ #about .identity a{font-size:14px}
+ #experience .careerStory dl{gap:10px}
+ #experience .careerStory dt{font-size:12px}
+}
+
+/* Tie each entrance to the item's position. Fully visible at rest, including
+   fragment links, keyboard focus and browsers without view timelines. */
+html.lenis{scroll-behavior:auto}
+.roomWall{overflow:clip;scroll-margin-top:62px}
+.roomWall h2{overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) and (animation-range:entry 0% cover 30%){
+  @keyframes typeUnveil{
+   from{clip-path:inset(-15% -8% 94% -8%);translate:0 .36em}
+   to{clip-path:inset(-15% -8% -30% -8%);translate:0}
+  }
+  @keyframes ink{from{scale:0 1}to{scale:1 1}}
+  @keyframes hang{
+   from{translate:0 var(--rise,52px);scale:.94;rotate:var(--angle,-1deg)}
+   to{translate:0;scale:1;rotate:0deg}
+  }
+  @keyframes caption{from{translate:0 32px;opacity:.23}to{translate:0;opacity:1}}
+  @keyframes paperLight{from{translate:-80% 0}to{translate:95% 0}}
+  .roomWall :is(h2,.skillsRoom h3,.collectionHead h3),
+  .roomWall header small:before,.featuredWork .mount,.steps article,.skillFrame,
+  .profile figure,.awardPrint,.careerStory dl div,.bioNote p,.closeout .pass,.awardPaper:after{
+    animation:var(--effect,typeUnveil) linear both;
+    animation-timeline:view(block);
+    animation-range:entry 0% cover var(--finish,27%);
+  }
+  .roomWall header small:before{--effect:ink;transform-origin:left;--finish:22%}
+  .featuredWork .mount,.steps article,.skillFrame,.profile figure,.awardPrint,.closeout .pass{--effect:hang;--finish:36%}
+  .steps article:nth-child(even),.featuredWork button:nth-child(2) .mount,.closeout .pass{--angle:1.4deg;--rise:76px;--finish:42%}
+  .steps article:nth-child(3),.featuredWork button:nth-child(3) .mount{--rise:88px;--finish:46%}
+  .steps article:nth-child(4){--rise:99px;--finish:49%}
+  .careerStory dl div,.bioNote p{--effect:caption}
+  .careerStory dl div:nth-child(2){--finish:32%}
+  .careerStory dl div:nth-child(3){--finish:37%}
+  .awardPaper:after{content:'';position:absolute;inset:0;pointer-events:none;--effect:paperLight;--finish:78%;background:linear-gradient(117deg,transparent 30%,#fff3cf26 49%,#fff3cf05 55%,transparent 69%)}
+  .roomWall :is(button:focus-visible .mount,.pass:focus-within,.skillFrame:focus-within){animation:none}
+  @media(max-width:900px){
+   .featuredWork .mount{animation:none}
+   .featuredWork{animation:hang linear both;animation-timeline:view();animation-range:entry 0% cover 31%;--angle:0deg;--rise:32px}
+   .roomWall :is(.mount,.steps article,.careerFeature,.skillFrame){content-visibility:visible}
+   .roomWall :is(.steps article,.featuredWork .mount,.closeout .pass){--rise:32px;--finish:32%}
+  }
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #works button:is(:hover,:focus-visible) .featuredCaption i{rotate:none}
+}
+.jobToggle{scroll-margin-top:78px}
+.jobToggle:focus-visible{outline:none}
+.jobToggle:focus-visible i{outline:3px solid #ab2015;outline-offset:4px}
+.jobToggle:focus-visible .careerOrg{text-decoration:underline;text-underline-offset:.18em}

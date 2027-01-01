@@ -6,8 +6,6 @@
 #top .actions{display:flex;gap:6px clamp(14px,1.6vw,27px);flex-wrap:wrap;align-items:center}
 #top .actions a{white-space:nowrap}
 #top .actions a:last-child{font-weight:570;color:#a62218}
-.resumeLinks{display:flex;gap:15px;margin-top:18px}
-.resumeLinks a{font-size:14px}
 #contact .pass{transform:var(--tilt,rotate(-1deg));transition:transform .22s ease-out}
 #contact .pass:hover{transform:var(--tilt,rotate(0))}
 .pass:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffe2af44 45%,transparent 48%);background-size:180% 100%;background-position:var(--glint,100%) center}
@@ -63,8 +61,6 @@
  .lighting>span:nth-child(2):before,.lighting>span:nth-child(2):after{animation-delay:.22s}
  .lighting>span:last-child:before,.lighting>span:last-child:after{animation-delay:.44s}
  @keyframes lightsOn{from{opacity:0}}
- .bioNote p{animation:wordsIn both;animation-timeline:view();animation-range:entry 0% entry 80%}
- @keyframes wordsIn{from{transform:translateY(22px)}to{transform:translateY(0)}}
 }
 @media(max-width:1050px){
  .skillLayout{grid-template-columns:32fr 65fr;gap:3vw}
@@ -102,8 +98,6 @@
  #contact .pass>div{padding:6%}
  #contact .pass{grid-template-columns:minmax(0,1fr) 16%}
  #contact .pass aside{font-size:12px}
- .resumeLinks{gap:11px}
- .resumeLinks a{font-size:12px}
  html[lang=id] #experience h2{font-size:11.3vw}
 }
 @media(max-width:365px){
@@ -122,10 +116,6 @@
  .intro h1 span:nth-child(2){animation-delay:.08s}
  .intro h1 span:nth-child(3){animation-delay:.16s}
  @keyframes liftIntoView{from{transform:translateY(34%);opacity:.2}}
- @supports(animation-timeline:view()){
-  .roomWall header,.careerFeature,.skillFrame,.steps article,.profile,.closeout{animation:liftWall both;animation-timeline:view();animation-range:entry 0% entry 65%}
-  @keyframes liftWall{from{translate:0 25px} to{translate:0 0}}
- }
 }
 @media(max-width:900px){
  .roomWall .mount, .steps article, .careerFeature, .skillFrame {content-visibility:auto}

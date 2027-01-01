@@ -48,18 +48,8 @@
 .careerStory a {display:inline-block}
 .careerIndex {border-bottom:var(--rule)}
 .careerRow {border-top:var(--rule)}
-.careerRow summary {cursor:pointer;list-style:none;display:grid;grid-template-columns:18% 36% 1fr auto;gap:1.8vw;align-items:center;padding:clamp(18px,1.65vw,38px) 0}
-.careerRow summary::-webkit-details-marker {display:none}
 .careerRow time,.careerRole {font-size:clamp(14px,1.1vw,21px);color:#524c46}
 .careerOrg {font-size:clamp(21px,1.95vw,42px);letter-spacing:-.04em;font-weight:570}
-.careerRow summary i {display:grid;place-items:center;width:34px;height:34px;border:1px solid #211b1544;border-radius:50%;font:400 23px/1 Arial}
-.careerRow summary i:after {content:"+"}
-.careerRow[open] summary i:after {content:"−"}
-.careerRow summary:hover i,.careerRow[open] summary i {background:#1d1b18;color:white}
-.careerBody {display:flex;gap:3vw;align-items:center;padding:0 4vw 2vw 19.8%;max-width:100%}
-.careerBody>div:first-child:has([hidden]) {display:none}
-.careerBody .orgLogo {display:block;max-width:115px}
-.careerBody p {max-width:60ch;margin:.6em 0;color:#534d48}
 #contact .closeout {grid-template-columns:53fr 40fr;gap:6vw;align-items:center}
 #contact h2 {font-size:min(9.2vw,200px);line-height:.9;margin:0 0 2vw -.045em;letter-spacing:-.07em}
 #contact h2 em {color:#ac2517}
@@ -75,7 +65,7 @@
 .pass aside:after {bottom:-13px;clip-path:inset(0 0 50%)}
 #contact footer {margin-top:6vw}
 @media(prefers-reduced-motion:no-preference){
- #contact .pass,.careerRow summary i {transition:transform .5s,background-color .3s}
+ #contact .pass {transition:transform .5s,background-color .3s}
  #contact .pass:is(:hover,:focus-within) {transform:rotate(0) translateY(-5px)}
 }
 @media(max-width:900px){
@@ -103,11 +93,7 @@
  .careerStory dl {padding:14px 0;gap:10px;margin:18px 0}
  .careerStory dl div {flex:1}
  .careerStory dd {font-size:7.2vw}
- .careerRow summary {grid-template-columns:1fr auto;gap:5px}
- .careerRow summary i {grid-column:2;grid-row:1/4}
  .careerRow time {font-size:12px}
- .careerBody {padding:0 0 19px;display:block}
- .careerBody .orgLogo {margin:8px 0 16px}
  #contact .pass small {font-size:10px}
  #contact h2 {margin-bottom:24px}
 }
