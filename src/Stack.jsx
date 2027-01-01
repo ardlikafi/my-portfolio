@@ -1,8 +1,10 @@
+import {SiGreensock} from 'react-icons/si'
+import {FiPlay} from 'react-icons/fi'
 import { SiNodedotjs,SiSqlite,SiWhatsapp,SiGooglechrome,SiNextdotjs,SiTypescript,SiReact,SiSupabase,SiFlutter,SiDart,SiPython,SiScikitlearn,SiFirebase,SiHtml5,SiCss,SiJavascript,SiStreamlit,SiPandas } from 'react-icons/si'
 import { TbClock,TbBrandFramerMotion,TbBrandOpenai,TbBinaryTree2,TbChartHistogram,TbHierarchy,TbCode } from 'react-icons/tb'
 import { FcGoogle } from 'react-icons/fc'
 
-const marks={
+const marks={Remotion:[FiPlay,'#127ce6'],GSAP:[SiGreensock,'#357811'],
  'Node.js':[SiNodedotjs,'#388230'],Baileys:[SiWhatsapp,'#008859'],SQLite:[SiSqlite,'#1162a0'],cron:[TbClock,'#7445a8'],
  'Next.js':[SiNextdotjs,'#121212'],TypeScript:[SiTypescript,'#2871c1'],
  'Framer Motion':[TbBrandFramerMotion,'#752dc8'],React:[SiReact,'#087ca2'],

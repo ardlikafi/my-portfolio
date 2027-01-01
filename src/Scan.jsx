@@ -62,9 +62,24 @@ function draw(canvas,f){
  }
  ctx.putImageData(image,0,0)
 }
-export function Scan({frame=22}){
+// The hero and collection use the same pose. Rasterize it once after layout.
+let poster
+export function Scan({frame=22,still=false}){
  const ref=useRef(null)
- useLayoutEffect(()=>draw(ref.current,frame),[frame])
+ useLayoutEffect(()=>{
+  const canvas=ref.current
+  if(!still){draw(canvas,frame);return}
+  function paint(){
+   if(!poster){
+    poster=document.createElement('canvas')
+    poster.width=poster.height=size
+    draw(poster,27)
+   }
+   canvas.getContext('2d').drawImage(poster,0,0)
+  }
+  const timer=setTimeout(paint,0)
+  return ()=>clearTimeout(timer)
+ },[frame,still])
  return <canvas className="faceMesh" width={size} height={size} ref={ref}/>
 }
-Scan.propTypes={frame:()=>null}
+Scan.propTypes={frame:()=>null,still:()=>null}

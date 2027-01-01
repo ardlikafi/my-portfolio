@@ -1,0 +1,35 @@
+.sample {--h:153;--ink:#162420;background:radial-gradient(ellipse at 96% 30%,#fffa,transparent 45%),linear-gradient(140deg,hsl(var(--h) 30% 32%),hsl(var(--h) 52% 82%) 54%,hsl(var(--h) 32% 45%));padding:clamp(14px,3vw,42px);display:grid;align-items:center;min-height:300px;isolation:isolate;position:relative;overflow:hidden}
+.sample:before {content:'';position:absolute;inset:12% -10%;transform:rotate(-28deg);background:linear-gradient(transparent,#fff7 25%,transparent 26% 45%,#fff5 46%,transparent);z-index:-1}
+.sample02,.sample06,.sample09 {--h:252}
+.sample04,.sample08 {--h:24}
+.sample07,.sample10,.sample11 {--h:218}
+.sample03 {background:linear-gradient(138deg,#00434b,#60b7ac 58%,#071721)}
+.sampleGlass {padding:clamp(14px,2vw,30px);border-radius:21px;background:linear-gradient(135deg,#fffffff5,#fff9);color:var(--ink);box-shadow:0 13px 34px #17262744,inset 1px 1px 2px white;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);font-size:clamp(14px,1.15vw,18px);min-width:0}
+.sampleGlass small {font-size:11px;letter-spacing:.045em;text-transform:uppercase;line-height:1.45}
+.sampleGlass h3 {font-size:clamp(22px,2vw,36px);margin:12px 0 18px;line-height:1.12;letter-spacing:-.045em}
+.sampleGlass p {font-size:14px;margin:10px 0 0}
+.sampleGlass output,.sampleRow,.tickerDemo,.sampleGlass label {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:10px 0;border-top:1px solid #0002}
+.sampleGlass output {display:block;margin-top:14px;line-height:1.5}
+.sampleGlass label {justify-content:flex-start;cursor:pointer}
+.sampleGlass input {width:18px;height:18px;accent-color:#19614d}
+.sampleChoices {display:flex;gap:7px;flex-wrap:wrap;padding-bottom:8px}
+.exhibit .sample button {background:#172328;color:white;padding:10px 14px;border-radius:14px;font:550 14px/1.4 Inter,Arial,sans-serif;min-height:42px}
+.exhibit .sample button:is(:hover,:focus-visible,[aria-pressed=true]) {background:#fff;color:#132824;box-shadow:inset 0 0 0 1px #142e25}
+.exhibit .sample button:disabled {opacity:.55;cursor:default}
+.sample button svg {vertical-align:middle}
+.lineDemo {width:100%;color:#076245;margin:5px 0 14px}
+.sensor {display:flex;align-items:center;gap:6%;margin-bottom:12px;font-size:clamp(13px,1.15vw,17px);line-height:1.4}
+.sensor>div {width:47%}
+.sensor .pulse {display:block;width:100%;margin:8px 0}
+.meshView,.nine {border-radius:15%;background:#062429;aspect-ratio:1;overflow:hidden}
+.meshView canvas {width:100%;height:auto;display:block}
+.nine {display:grid;grid-template-columns:repeat(3,1fr);padding:6px;color:white}
+.nine span {display:grid;place-items:center}
+.nine .chosen {background:#87ffcd;color:#111;border-radius:30%}
+.ledgerMeter {background:#15332820;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.ledgerMeter i {display:block;background:#006354;height:10px;transition:width .28s}
+.miniBoard {display:grid;grid-template-columns:repeat(5,1fr);max-width:224px;margin:auto;box-shadow:0 6px 14px #2e0a2844}
+.exhibit .miniBoard button {border-radius:0;aspect-ratio:1;min-height:0;display:grid;place-items:center;padding:0;background:#52415a;color:#fff;font-size:24px}
+.exhibit .miniBoard button:nth-child(even) {background:#fff6df;color:#322035}
+.exhibit .miniBoard button:disabled {opacity:1}
+.exhibit .miniBoard button:enabled:hover {background:#d6b4ff;color:#221330}

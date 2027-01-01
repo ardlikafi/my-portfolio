@@ -1,5 +1,5 @@
 const github='https://github.com/ardlikafi/'
-export const projects=[
+const english=[
  ['Calm Trading','Client website',"Live market context with a direct path to mentorship.","Visitors can check the market and explore the community’s mentorship offer on the same page.",
   "I built an automatically refreshed market feed alongside the program details. Visitors can read at their own pace while prices update in place.",
   'Next.js · TypeScript · Framer Motion','https://web-masjo.vercel.app/'],
@@ -37,3 +37,38 @@ export const projects=[
  n:String(index+1).padStart(2,'0'),title,meta,value,body,detail,stack,url,
  linkLabel:linkLabel||(url?.includes('github.com')?'View repository':'Visit live website')
 }))
+
+// Each entry pairs the constraint with a result people can inspect in the demo.
+const cases=[
+ ['calm-trading','Market prices change faster than a visitor can read a program page.','The feed refreshes every minute without moving the reader away from the program or its sign-up link.',
+ 'Situs klien','Pantau pasar sambil menjelajahi program mentoring.','Harga saham berubah saat pengunjung masih membaca program mentoring.','Saya memisahkan pembaruan harga dari konten program agar posisi baca tetap terjaga.','Harga diperbarui tiap menit. Pengunjung tetap bisa membaca dan membuka pendaftaran tanpa memuat ulang halaman.'],
+ ['king-ardli-room','I kept finding opportunities, then losing track of when to follow up.','I can record a lead, add context and schedule time to follow up, even when switching devices.',
+ 'Ruang kerja pribadi','Ubah peluang yang disimpan menjadi agenda nyata.','Saya sering menyimpan peluang lalu lupa kapan harus menindaklanjutinya.','Saya menyatukan daftar peluang, catatan, dan agenda harian. Supabase Realtime meneruskan perubahan ke sesi lain yang terbuka.','Saya bisa menyimpan peluang, mencatat konteks, dan menjadwalkan tindak lanjut meski berpindah perangkat.'],
+ ['stresssight','Could a phone capture two signals for a research study without a wearable?','A researcher can trace each pair of inputs to one of nine cases and inspect separate stress and readiness scores. These are experimental outputs only.',
+ 'Riset seluler','Dua sinyal dari satu kamera tanpa perangkat tambahan.','Bisakah kamera ponsel menangkap dua sinyal untuk riset tanpa sensor tambahan?','Saya mengolah perubahan warna dahi dengan rPPG CHROM dan gerakan kelopak mata dengan Eye Aspect Ratio. Matriks 3 × 3 menggabungkan keduanya.','Peneliti dapat menelusuri satu dari sembilan kombinasi sinyal dan membandingkan skor stres serta kesiapan. Hasil ini hanya untuk riset.'],
+ ['predictive-saleslead','A sales team needs a call list before it knows how long each conversation will last.','The model achieved a ROC AUC of 0.7817 using information available before the call.',
+ 'Proyek tim ML','Urutkan prospek dengan data sebelum panggilan.','Tim penjualan membutuhkan urutan prospek sebelum tahu durasi percakapan.','Saya melatih Random Forest tanpa durasi panggilan untuk mencegah kebocoran data dari masa depan. Tim mengintegrasikan model ke portal perbankan.','Model mencapai ROC AUC 0,7817 dengan data yang tersedia sebelum panggilan.'],
+ ['j-cash','An updated balance alone does not explain where the money went.','One entry changes the balance and the category chart. Users can filter the chart and find the transaction behind it.',
+ 'Keuangan pribadi','Lihat dampak setiap transaksi pada saldo dan pengeluaran.','Saldo akhir saja tidak menjelaskan ke mana uang dibelanjakan.','Saya menghubungkan buku transaksi ke Firestore dan membuat grafik yang bisa disaring berdasarkan kategori buatan pengguna.','Satu transaksi memperbarui saldo dan grafik. Pengguna bisa menelusuri pengeluaran hingga ke transaksi asal.'],
+ ['sentient-chess','Players had to switch contexts between studying chess and finding a community to play with.','Players can watch a lesson and look up the next event in the same app.',
+ 'Komunitas catur','Belajar catur dan temukan acara komunitas dalam satu aplikasi.','Pemain harus berpindah tempat untuk belajar catur dan mencari teman bermain.','Saya mengintegrasikan pemutar video dengan pusat komunitas yang memuat artikel, acara, profil, dan item toko tersimpan.','Pemain dapat mengikuti kelas lalu mencari acara berikutnya dari aplikasi yang sama.'],
+ ['pasa','A promising job title can hide a location or salary that makes the role impractical.','Applicants can filter out unsuitable roles before spending time reviewing company profiles.',
+ 'Lowongan dan jasa','Saring pekerjaan berdasarkan lokasi dan gaji.','Judul pekerjaan yang menarik belum tentu sesuai lokasi atau kisaran gaji pelamar.','Saya memisahkan pencarian posisi dari filter kota dan gaji, lalu menautkan lowongan ke profil perusahaan dan jasa profesional.','Pelamar bisa menyisihkan lowongan yang tidak sesuai sebelum membaca profil perusahaan.'],
+ ['sinta-journal-scraper','Checking journal scope, fees and editor contacts one page at a time slows down a shortlist.','Researchers can compare candidates and review an inquiry before it goes to an editor.',
+ 'Riset jurnal','Bandingkan jurnal sebelum menghubungi editor.','Memeriksa cakupan, biaya publikasi, dan kontak editor satu per satu menyita waktu.','Saya mengotomatiskan pengumpulan informasi dengan Beautiful Soup dan pandas, lalu menyajikannya di Streamlit.','Peneliti dapat membandingkan jurnal dan memeriksa draf email sebelum menghubungi editor.'],
+ ['metadata-extension','A contributor submitting the same image to several marketplaces has to adapt the metadata each time.','One batch fills forms across four platforms. Contributors can stop the batch to review an entry.',
+ 'Ekstensi browser','Isi metadata otomatis di empat platform stok.','Kontributor perlu menyesuaikan metadata untuk setiap platform meski mengunggah gambar yang sama.','Saya memakai OpenAI API untuk membuat metadata dan memetakan hasilnya ke Shutterstock, Adobe Stock Contributor, Pond5, dan 123RF, termasuk kategori Adobe serta deskripsi Pond5.','Ekstensi mengisi formulir secara massal. Kontributor dapat menghentikan proses untuk memeriksa isian.'],
+ ['constraareports','A supervisor needs the photos, crew records and material counts for the same day in one place.','A daily report keeps labor, materials, safety checks and photos together for handoff.',
+ 'Laporan lapangan','Satukan data pekerja, material, dan foto dalam laporan harian.','Pengawas perlu mencocokkan foto lapangan dengan jumlah pekerja dan material pada hari yang sama.','Saya membuat jurnal seluler serta halaman web untuk verifikasi email dan pengaturan ulang kata sandi.','Laporan harian menyatukan pekerja, material, pemeriksaan keselamatan, dan foto untuk serah terima.'],
+ ['web-arcade-fasil','Learners kept asking where to start a lab and how points counted toward rewards.','Participants can find the next lab step or look up a rule without waiting for a facilitator to reply.',
+ 'Portal fasilitator','Hubungkan panduan praktik dengan aturan poin dan hadiah.','Peserta sering bertanya cara memulai praktik dan menghitung poin.','Sebagai fasilitator, saya menyusun tutorial, aturan Google Cloud Arcade × Dicoding, riwayat hadiah, dan jawaban atas pertanyaan yang sering muncul.','Peserta dapat mencari langkah berikutnya tanpa menunggu balasan fasilitator.']
+]
+export function catalog(id){
+ return english.map((p,i)=>{
+  const [slug,challenge,result,meta,value,problem,decision,outcome]=cases[i]
+  const linkLabel=({4:'Repositori tim',10:'Kode halaman web'})[Number(p.n)] || (p.url?.includes('github.com')?'Lihat kode':'Kunjungi situs')
+  const detail=i===3?p.detail.split(' ROC AUC')[0]:i===8?p.body+' '+p.detail:p.detail
+  return {...p,slug,challenge,result,detail,path:(id?'/id':'')+'/work/'+slug,
+    ...(id?{challenge:problem,meta,value,detail:decision,result:outcome,linkLabel}:{})}
+ })
+}

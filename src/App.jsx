@@ -1,53 +1,41 @@
-import {projects} from './projects'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {projects,phasesID,rolesID} from './locale'
+import {id,t,home,requestCV} from './language'
+import {Expertise,Ticket,ProjectBody} from './Extras'
+import {flushSync} from 'react-dom'
+import { useLayoutEffect, useCallback, useEffect, useRef, useState } from 'react'
 import { workArt } from './WorkArt'
 import { signature } from './Prints'
 import { projectPhotos } from './projectPhotos'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 import { FaReact, FaAws } from 'react-icons/fa'
 import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiThreedotjs, SiLaravel, SiPhp, SiMysql, SiGit } from 'react-icons/si'
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
 import './studio.css'
 import './finishing.css'
-import { stackLogos, stackIcons } from './Stack'
-import { FaLinkedin, FaGithub } from 'react-icons/fa'
+import { stackIcons } from './Stack'
+import './exhibition.css'
 
 // Keep the static gallery intact if the optional player cannot load.
 function useMotionLayer(projectOpen){
  const [layer,setLayer]=useState(null)
- const [lightHero,setLightHero]=useState(false)
  useEffect(()=>{
-   const media=matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)')
-   const projectMedia=matchMedia('(prefers-reduced-motion: no-preference)')
-   const connection=navigator.connection
+   if(!projectOpen)return
+   const media=matchMedia('(prefers-reduced-motion: reduce)')
    let live=true
-   const heroEnabled=()=>media.matches && !connection?.saveData && !['slow-2g','2g','3g'].includes(connection?.effectiveType)
-   const enabled=()=>heroEnabled() || (projectOpen && projectMedia.matches)
-   const sync=()=>{
-     setLightHero(heroEnabled())
-     if(!enabled()){setLayer(null);return}
+   function sync(){
+     if(media.matches||navigator.connection?.saveData){setLayer(null);return}
      import('./GalleryMotion').then(module=>{
-       if(live && enabled()) setLayer(()=>module.default)
+       if(live&&!media.matches)setLayer(()=>module.default)
      }).catch(()=>{})
    }
    sync()
-   projectMedia.addEventListener('change',sync)
    media.addEventListener('change',sync)
-   connection?.addEventListener('change',sync)
-   return ()=>{
-     live=false
-     projectMedia.removeEventListener('change',sync)
-     media.removeEventListener('change',sync)
-     connection?.removeEventListener('change',sync)
-   }
+   return ()=>{live=false;media.removeEventListener('change',sync)}
  },[projectOpen])
- return {Motion:layer,lightHero}
+ return layer
 }
 
-const phases = [
+const phases = id?phasesID:[
  ['Discover','What should someone be able to do on their first visit? For Calm Trading, that means finding the market view and understanding the mentorship offer.','Research / scope'],
  ['Design','I sketch the first screen and the next action together. For a camera scan, positioning the face comes before reading the results.','Layout / interaction'],
  ['Build','I connect each view to its data. In King Ardli Room, Supabase keeps the workspace in sync as records change.','Frontend / integration'],
@@ -84,14 +72,38 @@ function hideMissingLogo(event){
  event.currentTarget.closest('.orgLogo').hidden=true
 }
 export default function App(){
- const [selected,setSelected]=useState(null)
+ const readPath=()=>projects.find(p=>p.path===location.pathname.replace(/\/$/,''))||null
+ const [selected,show]=useState(readPath)
+ const [room,setRoom]=useState('')
+ const setSelected=(p,source)=>{
+   const frame=(source||document.activeElement)?.querySelector('.mount,.hallFrame')
+   if(!selected&&frame&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+     frame.style.viewTransitionName='artwork'
+     const transition=document.startViewTransition(()=>{
+       frame.style.removeProperty('view-transition-name')
+       flushSync(()=>show(p))
+     })
+     transition.ready.catch(()=>{})
+   }else show(p)
+   if(!selected)history.pushState({gallery:true},'',p.path)
+   else history.replaceState(history.state,'',p.path)
+ }
+ useEffect(()=>{
+   const sync=()=>show(readPath())
+   window.addEventListener('popstate',sync)
+   return ()=>window.removeEventListener('popstate',sync)
+ },[])
+ useEffect(()=>{
+   document.title=selected?selected.title+' — Ardli Kafi Murobby':'Ardli Kafi Murobby — Frontend & UI Engineer'
+ },[selected])
  const open=!!selected
- const {Motion,lightHero}=useMotionLayer(open)
+ const Motion=useMotionLayer(open)
 
  useEffect(()=>{
    const screens = [...document.querySelectorAll('main > section')]
    const current = () => {
      const active = screens.filter(s=>s.getBoundingClientRect().top <= innerHeight*.38).pop()
+     setRoom(active?.id==='top'||!active?'':active.id)
      document.querySelectorAll('#links a').forEach(link=>{
        if(link.hash === '#'+active?.id) link.setAttribute('aria-current','location')
        else link.removeAttribute('aria-current')
@@ -101,76 +113,35 @@ export default function App(){
    window.addEventListener('scroll',current,{passive:true})
    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
    if(reduced) return ()=>window.removeEventListener('scroll',current)
-   gsap.registerPlugin(ScrollTrigger)
-   ScrollTrigger.config({ ignoreMobileResize:true })
-   const lenis = new Lenis({ virtualScroll:({deltaX,deltaY,event})=>!(Math.abs(deltaX)>Math.abs(deltaY)&&event.target.closest?.(".rail,.featuredWork")), duration:1.05, smoothWheel:true })
-   lenis.on('scroll', ScrollTrigger.update)
-   const tick = time => lenis.raf(time*1000)
-   gsap.ticker.add(tick)
-   gsap.ticker.lagSmoothing(0)
-   const anchors = [...document.querySelectorAll('a[href^="#"]')]
-   const onAnchor = e => {
-     const id = e.currentTarget.getAttribute('href')
-     const target = id === '#top' ? 0 : document.querySelector(id)
-     if(target !== null && target !== undefined){ e.preventDefault(); lenis.scrollTo(target,{offset:id==='#top'?0:-58}) }
+   const media=matchMedia('(min-width:901px)')
+   let live=true,stop
+   function sync(){
+     if(!media.matches){stop?.();stop=undefined;return}
+     import('./desktopMotion').then(({startMotion})=>{
+       if(live&&media.matches&&!stop)stop=startMotion()
+     }).catch(()=>{})
    }
-   anchors.forEach(a=>a.addEventListener('click',onAnchor))
-   const mm = gsap.matchMedia()
-   const ctx = gsap.context(()=>{
-     const mobile = matchMedia('(max-width: 760px)').matches
-     const depth = mobile ? .3 : 1
-     // One entrance only. Content is visible by default; no opacity tween,
-     // no competing parallax on the same text or captions.
-     gsap.timeline({defaults:{ease:'power3.out'}})
-       .from('.intro .eyebrow',{y:14,duration:.6,clearProps:'transform'})
-       .from('h1 span',{yPercent:112,duration:.9,stagger:.1,clearProps:'transform'},'-=.3')
-       .from('.bio,.place,.actions a',{y:18,duration:.7,stagger:.07,clearProps:'transform'},'-=.5')
-       .from('.hall .hallFrame',{y:28*depth,duration:1,clearProps:'transform'},'-=.75')
-       .from('.hall .hallCaption',{y:16,duration:.65,stagger:.1,clearProps:'transform'},'-=.55')
-     // Bench stays grounded: no parallax tween on it, so it cannot jump,
-     // drift or disappear while scrolling.
-     // Section headers rise once, without hiding content before the trigger.
-     document.querySelectorAll('.roomWall header').forEach(header=>{
-       gsap.from(header,{y:28,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:header,start:'top 86%',once:true}})
-     })
-     const covers=gsap.utils.toArray('.featuredWork .mount .studio')
-     gsap.from(covers,{scale:1.14,transformOrigin:'50% 50%',duration:1.15,stagger:.11,ease:'power3.out',
-       clearProps:'transform',scrollTrigger:{trigger:'.featuredWork',start:'top 88%',once:true}})
-     gsap.from('.railCard .mount',{x:28,duration:.8,stagger:.045,ease:'power3.out',clearProps:'transform',
-       scrollTrigger:{trigger:'.rail',start:'top 93%',once:true}})
-     // Process cards are deliberately not tweened: Discover, Design, Build and
-     // Refine must render by default and survive scrolling up and down.
-     // About and Experience rise once as whole blocks, no clipped or faded layers.
-     gsap.from('.profile',{y:30,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.profile',start:'top 86%',once:true}})
-     document.querySelectorAll('.careerFeature,.careerRow').forEach((fig,i)=>{
-       gsap.from(fig,{y:28,duration:.8,delay:(i%3)*.07,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:fig,start:'top 92%',once:true}})
-     })
-     gsap.from('.closeout',{y:30,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.closeout',start:'top 88%',once:true}})
-     if(matchMedia('(pointer:fine)').matches){
-       document.querySelectorAll('.actions a,.pass a').forEach(link=>{
-         const xTo=gsap.quickTo(link,'x',{duration:.35,ease:'power3'}), yTo=gsap.quickTo(link,'y',{duration:.35,ease:'power3'})
-         link.addEventListener('pointermove',e=>{const r=link.getBoundingClientRect();xTo((e.clientX-r.left-r.width/2)*.16);yTo((e.clientY-r.top-r.height/2)*.22)})
-         link.addEventListener('pointerleave',()=>{xTo(0);yTo(0)})
-       })
-     }
-   })
-   const refreshOnce = () => ScrollTrigger.refresh()
-   if(document.fonts?.ready) document.fonts.ready.then(refreshOnce)
-   else refreshOnce()
+   media.addEventListener('change',sync)
+   sync()
    return ()=>{
-     anchors.forEach(a=>a.removeEventListener('click',onAnchor))
-     ctx.revert(); mm.revert()
-     gsap.ticker.remove(tick); lenis.destroy()
+     live=false;stop?.()
+     media.removeEventListener('change',sync)
      window.removeEventListener('scroll',current)
    }
  },[])
  const ref = useRef(null)
- const dismiss = () => {ref.current?.close();setSelected(null)}
+ const dismiss=()=>{
+   if(history.state?.gallery){history.back();return}
+   history.replaceState(null,'',home+'#works')
+   ref.current?.close()
+   show(null)
+   document.getElementById('works').scrollIntoView({behavior:'instant'})
+ }
  const stepProject=dir=>{
    setSelected(projects[(Number(selected.n)-1+dir+projects.length)%projects.length])
    ref.current.scrollTop=0
  }
- useEffect(() => {
+ useLayoutEffect(() => {
    if (!open) return
    const node = ref.current
    node.showModal()
@@ -187,6 +158,7 @@ export default function App(){
  const [edges,setEdges]=useState([true,false])
  const syncRail=useCallback(()=>{
    const rail=railRef.current
+   if(!rail)return
    const max=rail.scrollWidth-rail.clientWidth
    const left=rail.getBoundingClientRect().left
    const visible=Array.from(rail.children,el=>el.getBoundingClientRect())
@@ -253,68 +225,68 @@ export default function App(){
    }
  }
  const renderPrint=(p,className)=><button key={p.n} type="button" className={className}
-    aria-haspopup="dialog" draggable={false} onClick={()=>setSelected(p)}>
+    aria-haspopup="dialog" draggable={false} onClick={e=>setSelected(p,e.currentTarget)}>
    <span className="mount workPrint">{workArt(p.n)}</span>
    <span className="featuredCaption"><small>{p.n}&ensp;/&ensp;{p.meta}</small>
     <strong>{p.title}<i aria-hidden="true">↗</i></strong><span className="benefit">{p.value}</span></span>
  </button>
  const menuButton = useRef(null)
  return <main>
- <nav className="mast" aria-label="Main" onKeyDown={e=>{
+ <nav className="mast" aria-label={t('Main','Utama')} onKeyDown={e=>{
    if(e.key==='Escape'){setMenu(false);menuButton.current.focus()}
  }} onClick={e=>{if(e.target.closest('a'))setMenu(false)}}>
   <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
-  <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?'Close ×':'Menu ☰'}</button>
+  <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?t('Close ×','Tutup ×'):'Menu ☰'}</button>
   <div id="links" className={menu?'visible':''}>
-   <a href="#works">Work <sup>{projects.length}</sup></a>
-   <a href="#process">Process</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+   <a href="#works">{t('Work','Karya')} <sup>{projects.length}</sup></a>
+   <a href="#process">{t('Process','Proses')}</a><a href="#about">{t('About','Profil')}</a><a href="#experience">{t('Experience','Pengalaman')}</a><a href="#contact">{t('Contact','Kontak')}</a>
   </div>
-  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>Open to work</span><span className="availabilityPlace">Surabaya, ID</span></p>
+  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>{t('Open to work','Siap bekerja')}</span><a className="lang" href={(id?'/':'/id')+(room?'#'+room:'')} hrefLang={id?'en':'id'} lang={id?'en':'id'} aria-label={t('Bahasa Indonesia','English')}><b>EN</b> / <b>ID</b></a></p>
  </nav>
  <section id="top" className="entrance">
    <div className="intro">
      <p className="eyebrow"><span/>FRONTEND &amp; UI ENGINEER</p>
-     <div className="edition">Portfolio — 2027<br/>Selected works</div>
+     <div className="edition">{t('Portfolio','Portofolio')} — 2027<br/>{t('Selected works','Karya pilihan')}</div>
      <h1><span>Ardli</span> <span>Kafi</span> <span>Murobby</span></h1>
-     <p className="bio">I build web and mobile interfaces that help people make sense of live data and act on it.</p>
-     <p className="place">Based in Surabaya, Indonesia.</p>
-     <div className="actions"><a href="#works">View selected work <span>→</span></a><a href="#about">About me</a></div>
+     <p className="bio">{t('I build web and mobile interfaces that turn live data into decisions, from market feeds to field reports.','Saya membuat antarmuka web dan seluler untuk membaca data dan mengambil keputusan, dari pasar saham hingga proyek lapangan.')}</p>
+     <p className="place">{t('Based in Surabaya, Indonesia.','Berbasis di Surabaya, Indonesia.')}</p>
+     <div className="actions"><a href="#works">{t('View selected work','Lihat karya')} <span>→</span></a><a href="#about">{t('About me','Profil')}</a><a href={requestCV(t('EN','ID'))}>{t('Request CV','Minta CV')} ↗</a></div>
    </div>
-   <div className="hall" role="group" aria-label="Selected projects">
+   <div className="hall" role="group" aria-label={t('Selected projects','Proyek pilihan')}>
      <div className="lighting" aria-hidden="true">{[1,2,3].map(i=><span key={i}><i/></span>)}</div>
-     {projects.slice(0,3).map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
-       <span className="hallFrame">{i===0?<img src={projectPhotos[i].src} alt={projectPhotos[i].alt}/>:workArt(p.n,null,true)}</span>
+     {projects.slice(0,3).map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={e=>setSelected(p,e.currentTarget)}>
+       <span className="hallFrame">{i===0?<img src={projectPhotos[i].src} alt={t(projectPhotos[i].alt,'Grafik harga Calm Trading')}/>:workArt(p.n,null,true)}</span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
-     {lightHero && Motion && <Motion/>}
+
    </div>
-   <div className="hallIndex" aria-hidden="true"><span>Exhibition — No. 01</span><span>UI / Frontend / Interaction</span><span>Scroll ↓</span></div>
-   <div className="hallNote" aria-hidden="true">03 works on view — Hall A</div>
+   <div className="hallIndex" aria-hidden="true"><span>{t('Exhibition','Pameran')} — No. 01</span><span>UI / Frontend / Interaction</span><span>{t('Scroll','Gulir')} ↓</span></div>
+   <div className="hallNote" aria-hidden="true">{t('03 works on view — Hall A','03 karya pilihan — Ruang A')}</div>
    <div className="galleryFloor" aria-hidden="true">
-     {['left','seat','right'].map(part=><div key={part}><img src="/bench.webp" alt="" width="1536" height="1024" /></div>)}
+     <div/><div><img src="/bench.webp" alt="" width="1536" height="1024"/></div><div/>
    </div>
  </section>
  <section id="works" className="roomWall">
-  <header className="worksHeader" data-enter><small>01&ensp;/&ensp;Project gallery</small>
-   <h2><span>Selected</span> <span>Works</span></h2>
-   <p>Explore the decisions behind each build. Select a project for a short demo.</p>
+  <header className="worksHeader" data-enter><small>01&ensp;/&ensp;{t('Project gallery','Galeri proyek')}</small>
+   <h2><span>{t('Selected','Karya')}</span> <span>{t('Works','Pilihan')}</span></h2>
+   <p>{t('Open a case study and try the product flow in your browser. No installation needed.','Buka studi kasus dan coba alur produk di browser tanpa instalasi.')}</p>
   </header>
   <div ref={featureRef} className="featuredWork" aria-label="Featured projects">
    {featuredProjects.map(p=>renderPrint(p))}
   </div>
   <div className="collectionHead">
-   <h3>More projects</h3>
+   <h3>{t('More projects','Proyek lainnya')}</h3>
    <div className="railControls">
     <span className="railCounter" aria-live="polite">
       {range[0]===range[1]?range[0]:range.join('–')} / {collectionProjects.length}</span>
-    <button type="button" aria-label="Previous projects" onClick={()=>moveRail(-1)}
+    <button type="button" aria-label={t('Previous projects','Proyek sebelumnya')} onClick={()=>moveRail(-1)}
       disabled={edges[0]}>←</button>
-    <button type="button" aria-label="Next projects" onClick={()=>moveRail(1)}
+    <button type="button" aria-label={t('Next projects','Proyek berikutnya')} onClick={()=>moveRail(1)}
       disabled={edges[1]}>→</button>
    </div>
   </div>
   <div className="rail" ref={railRef} tabIndex={0} role="region"
-    aria-label="Project collection, scroll horizontally"
+    aria-label={t('Project collection, scroll horizontally','Koleksi proyek, geser ke samping')}
     onScroll={syncRail} onKeyDown={railKey}
     onPointerDown={railDown} onPointerMove={railMove}
     onPointerUp={railUp} onPointerCancel={railUp}
@@ -325,117 +297,101 @@ export default function App(){
    <span /></div>
   <button type="button" className="viewAll" aria-expanded={showAll}
     onClick={()=>setShowAll(v=>!v)}>
-    {showAll?'Hide project index':'View all projects'} <span aria-hidden="true">{showAll?'↑':'↓'}</span>
+    {showAll?t('Hide project index','Tutup indeks'):t('View all projects','Lihat semua proyek')} <span aria-hidden="true">{showAll?'↑':'↓'}</span>
   </button>
-  {showAll && <div className="allIndex" aria-label="All projects index">
+  {showAll && <div className="allIndex" aria-label={t('All projects index','Indeks proyek')}>
    {projects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
-     onClick={()=>setSelected(p)}>
+     onClick={e=>setSelected(p,e.currentTarget)}>
     <small>{p.n}</small><strong>{p.title}</strong><span className="indexMeta">{stackIcons(p.stack)}{p.meta}</span><i aria-hidden="true">↗</i>
    </button>)}
    <div>
     <small>+</small><strong>Puskesmas Reminder</strong>
-    <span className="indexMeta">{stackIcons('Node.js · Baileys · SQLite · cron')}WhatsApp automation · Private</span></div>
+    <span className="indexMeta">{stackIcons('Node.js · Baileys · SQLite · cron')}{t('WhatsApp automation · Private','Otomasi WhatsApp · Privat')}</span></div>
   </div>}
  </section>
  <section id="process" className="roomWall">
-  <header data-enter><small>02&ensp;/&ensp;Process</small>
-    <h2><span>How I</span> <span>Work</span></h2>
-    <p>Four decisions behind the screens in this collection.</p>
+  <header data-enter><small>02&ensp;/&ensp;{t('Process','Proses')}</small>
+    <h2>{t('How I Work','Cara Kerja')}</h2>
+    <p>{t('Four decisions behind the screens in this collection.','Empat langkah yang saya terapkan saat mengembangkan produk.')}</p>
   </header>
-  <div className="steps">{phases.map(([title,body,label],i)=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>Phase&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})}</div>
-  <div className="practice"><small>Tools &amp; disciplines</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
+  <div className="steps">{phases.map(([title,body,label],i)=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>{t('Phase','Tahap')}&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})}</div>
+  <Expertise open={setSelected}/>
+  <div className="practice"><small>{t('Tools & disciplines','Perangkat dan keahlian')}</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
  </section>
  <section id="about" className="roomWall">
-  <header data-enter><small>03&ensp;/&ensp;About</small><h2>Behind <em>the</em> Work</h2></header>
+  <header data-enter><small>03&ensp;/&ensp;{t('About','Profil')}</small><h2>{id?<>Di Balik <em>Karya</em></>:<>Behind <em>the</em> Work</>}</h2></header>
   <div className="profile" data-enter>
-   <figure><div className="mount">{signature()}</div><figcaption>AKM&ensp;/&ensp;Personal monogram</figcaption></figure>
+   <figure><div className="mount">{signature()}</div><figcaption>AKM&ensp;/&ensp;{t('Personal monogram','Monogram pribadi')}</figcaption></figure>
    <div className="identity">
     <h3>Ardli Kafi<br/>Murobby</h3>
     <p>Frontend &amp; UI Engineer<br/>Surabaya, Indonesia</p>
-    <a href="#contact">Get in touch&ensp;↘</a>
+    <a href="#contact">{t('Get in touch','Hubungi saya')}&ensp;↘</a><div className="resumeLinks"><a href={requestCV('ID')}>Minta CV ID ↗</a><a href={requestCV('EN')}>Request CV EN ↗</a></div>
    </div>
-   <div className="bioNote"><p>I design for the moment someone has to make a decision.</p>
-    <p>For Calm Trading, I kept prices updating while visitors read about mentorship. For StressSight, I turned a camera scan into a sequence people can follow, from the first signal to the result.</p>
-    <p>I work across React, TypeScript and Flutter, from sketching the first interaction to testing it on a phone.</p>
-    <div>{[projects[0],projects[2]].map(p=><button key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>{p.title} ↗</button>)}</div>
+   <div className="bioNote">
+    <p>{t('I stay with a problem from the first sketch to the last bug.','Saya mengawal produk dari sketsa awal sampai kendala terakhir teratasi.')}</p>
+    <p>{t('I work across web and mobile and learn what each product needs. For StressSight, that meant studying how a phone camera picks up a pulse, then building a Flutter interface that shows how the signals fit together.','Saya bekerja di web dan seluler, serta mempelajari hal baru sesuai kebutuhan produk. Untuk StressSight, saya mempelajari cara kamera ponsel menangkap denyut, lalu membangun antarmuka Flutter yang menjelaskan hubungan antarsinyal.')}</p>
+    <p>{t('I ask questions early, test the difficult parts first and follow through after launch. Feedback from people using the product shapes what I improve next.','Saya aktif bertanya, menguji bagian tersulit lebih dulu, dan tetap bertanggung jawab setelah peluncuran. Masukan pengguna membantu saya menentukan perbaikan berikutnya.')}</p>
+    <div>{[projects[0],projects[2]].map(p=><button key={p.n} aria-haspopup="dialog" onClick={e=>setSelected(p,e.currentTarget)}>{p.title} ↗</button>)}</div>
    </div>
   </div>
  </section>
  <section id="experience" className="roomWall">
-  <header data-enter><small>04&ensp;/&ensp;Roles &amp; contributions</small><h2>Experience</h2></header>
+  <header data-enter><small>04&ensp;/&ensp;{t('Roles & contributions','Peran dan kontribusi')}</small><h2>{t('Experience','Pengalaman')}</h2></header>
   <div className="careerFeature">
     <div className="awardPrint">
      <div className="awardPaper">
       <small>Google Skills Arcade <span>2026</span></small>
       <div className="rank"><em>#</em>1</div>
-      <strong>Facilitator</strong>
-      <small>Program leaderboard</small>
+      <strong>{t('Facilitator','Fasilitator')}</strong>
+      <small>{t('Program leaderboard','Peringkat program')}</small>
      </div>
     </div>
     <div className="careerStory">
-     <small>Jul – Sep 2026&ensp; / &ensp;Remote, Indonesia</small>
+     <small>Jul – Sep 2026&ensp; / &ensp;{t('Remote, Indonesia','Daring, Indonesia')}</small>
      <h3>Google Skills Arcade</h3>
-     <p>I helped learners across Indonesia get through their first cloud labs. When the same questions came up in our channel of over 10,000 members, I built a guide for lab steps, points and rewards.</p>
-     <dl>{[['5,400+','Registrants onboarded'],['480','Learners with 5+ badges'],['20,776','Skill badges completed']].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
-     <a href={projects[10].url} target="_blank" rel="noreferrer">Visit the guide ↗</a>
-     <details className="awardDetails"><summary>Program recognition</summary><p>I finished first on the facilitator leaderboard and received a MacBook as the top facilitator award.</p></details>
+     <p>{t('I helped learners across Indonesia get through their first cloud labs. When the same questions came up in our channel of over 10,000 members, I built a guide for lab steps, points and rewards.','Saya mendampingi peserta dari berbagai daerah saat memulai praktik cloud. Melihat pertanyaan yang berulang di kanal beranggotakan lebih dari 10.000 orang, saya membuat panduan praktik, poin, dan hadiah.')}</p>
+     <dl>{[[t('5,400+','5.400+'),t('Registrants onboarded','Pendaftar ikut orientasi')],['480',t('Learners with 5+ badges','Peserta dengan 5+ badge')],[t('20,776','20.776'),t('Skill badges completed','Skill badge diraih')]].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
+     <a href={projects[10].url} target="_blank" rel="noreferrer">{t('Visit the guide','Buka panduan')} ↗</a>
+     <details className="awardDetails"><summary>{t('Program recognition','Penghargaan')}</summary><p>{t('I finished first on the facilitator leaderboard and received a MacBook as the top facilitator award.','Saya menempati peringkat pertama dan menerima MacBook sebagai penghargaan fasilitator terbaik.')}</p></details>
     </div>
   </div>
   <div className="careerIndex">
-   {experience.slice(1).map(item=><details className="careerRow" key={item.n}>
+   {experience.slice(1).map((item,i)=><details className="careerRow" key={item.n}>
     <summary>
-     <time>{item.period==='Program completed'?item.year:item.period}</time>
+     <time>{id?rolesID[i][1]:item.period==='Program completed'?item.year:item.period}</time>
      <span className="careerOrg">{item.org}</span>
-     <span className="careerRole">{item.role}</span><i aria-hidden="true"/>
+     <span className="careerRole">{id?rolesID[i][0]:item.role}</span><i aria-hidden="true"/>
     </summary>
     <div className="careerBody">
      <div>{experienceLogos[item.logo]}</div>
-     <div><small>{item.place}</small><p>{item.did}</p><p>{item.achievement}</p></div>
+     <div><small>{id?rolesID[i][2]:item.place}</small><p>{id?rolesID[i][3]:item.did}</p><p>{id?rolesID[i][4]:item.achievement}</p></div>
     </div>
    </details>)}
   </div>
  </section>
  <section id="contact" className="roomWall">
-  <header data-enter><small>05&ensp;/&ensp;Contact</small></header>
+  <header data-enter><small>05&ensp;/&ensp;{t('Contact','Kontak')}</small></header>
   <div className="closeout" data-enter>
-   <div><h2><span>Let’s work</span> <span><em>together.</em></span></h2>
-    <p>Building a web product or mobile app? Send me your idea, who it’s for and your timeline. I’m also open to frontend roles.</p>
-    <a className="invite" href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer">Start a conversation ↗</a>
+   <div><h2><span>{t('Let’s work','Mari')}</span> <span><em>{t('together.','berkarya.')}</em></span></h2>
+    <p>{t('Building a web product or mobile app? Tell me who it’s for, what they need and when you want to launch. I’m also open to frontend roles.','Punya rencana membuat situs atau aplikasi? Ceritakan siapa penggunanya, kebutuhan mereka, dan target peluncurannya. Saya juga terbuka untuk posisi frontend.')}</p>
+    <a className="invite" href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer">{t('Start a conversation','Mulai percakapan')} ↗</a>
    </div>
-   <div className="pass">
-    <div><small>Ardli Kafi Murobby&ensp; / &ensp;Contact</small>
-    <a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true"/>LinkedIn <span>↗</span></a>
-    <a href="https://github.com/ardlikafi" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true"/>GitHub <span>↗</span></a>
-    <small>Frontend &amp; UI Engineer</small></div>
-    <aside aria-hidden="true">AKM<div/>01</aside>
-   </div>
+   <Ticket/>
   </div>
-  <footer><span>© 2027 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">Back to top&ensp;↑</a></footer>
+  <footer><span>© 2027 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">{t('Back to top','Ke atas')}&ensp;↑</a></footer>
  </section>
  {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name"
     onCancel={e=>{e.preventDefault();dismiss()}} onClick={e => {if(e.target === ref.current) dismiss()}}>
     <div data-lenis-prevent="">
      <div className="exhibitBar">
       <small>{selected.n} / {selected.meta}</small>
-      <button autoFocus onClick={dismiss}>Close ×</button>
+      <button autoFocus onClick={dismiss}>{t('Close','Tutup')} ×</button>
      </div>
-     <div className="exhibitBody" key={selected.n}>
-      <div className="cinema">
-       {workArt(selected.n)}
-       {Motion && <Motion project={selected.n}/>}
-      </div>
-      <div className="projectText">
-       <h2 id="exhibit-name">{selected.title}</h2>
-       <p className="valueLine">{selected.body}</p><p>{selected.detail}</p>
-       {stackLogos(selected.stack)}
-       {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.linkLabel} ↗</a>}
-       {selected.n==='04' && <a href="https://github.com/ardlikafi/predictive-lead-scoring-for-banking-sales-machine-learning" target="_blank" rel="noreferrer">Model ↗</a>}
-      </div>
-     </div>
+     <ProjectBody key={selected.n} project={selected} Motion={Motion}/>
      <div className="filmNav">
-      <button onClick={()=>stepProject(-1)}>← Previous</button>
+      <button onClick={()=>stepProject(-1)}>← {t('Previous','Sebelumnya')}</button>
       <span>{selected.n} / {projects.length}</span>
-      <button onClick={()=>stepProject(1)}>Next project →</button>
+      <button onClick={()=>stepProject(1)}>{t('Next project','Berikutnya')} →</button>
      </div>
     </div>
   </dialog>}

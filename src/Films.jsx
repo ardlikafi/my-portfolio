@@ -1,10 +1,23 @@
+import {t as tr,id as indo} from './language'
 import {workArt,ramp} from './WorkArt'
 import {stressPrint} from './StressFilm'
 import {FiArrowUpRight,FiCheck,FiCalendar,FiMail,FiCamera,FiLayers,FiMapPin,FiClock} from 'react-icons/fi'
 import {FaChessKnight} from 'react-icons/fa'
 import './sequences.css'
 
-const stories=[
+const stories=indo?[
+ ['Pantau pasar','Harga diperbarui otomatis','Lihat program','Baca sambil memantau','Buka program mentoring'],
+ ['Simpan peluang','Siapkan tindak lanjut','Atur jadwal','Buka di perangkat lain','Agenda tersinkron'],
+ null,
+ ['Sebelum menelepon','Hitung peluang deposito','Urutkan prospek','Periksa masukan model','Tanpa data pascapanggilan'],
+ ['Catat pengeluaran','Hitung ulang saldo','Lihat grafik kategori','Periksa rincian kategori','Temukan transaksi asal'],
+ ['Cari kelas','Tonton materi','Latih langkah kuda','Temukan acara','Dari kelas ke komunitas'],
+ ['Cari posisi','Saring hasil','Periksa lowongan','Cek lokasi dan gaji','Lihat perusahaan'],
+ ['Cari jurnal','Bandingkan biaya','Pilih jurnal','Hubungi editor','Periksa draf email'],
+ ['Analisis via OpenAI API','Buat metadata','Petakan ke formulir','Isi secara massal','Hentikan bila perlu'],
+ ['Buat laporan','Catat pekerja dan material','Cek keamanan dan foto','Tinjau kegiatan','Serahkan laporan'],
+ ['Ikuti panduan','Simak aturan poin','Lihat hadiah','Cari jawaban','Kembali ke praktik']
+]:[
  ['Track the market','Prices refresh in place','Explore the program','Read while prices update','A direct path to mentorship'],
  ['Save an opportunity','Prepare a follow-up','Schedule the review','Pick up on another screen','One plan, synced in real time'],
  null,
@@ -29,35 +42,35 @@ function detail(id,t){
  const a=ramp(t,.12,.48),b=ramp(t,.48,.72)
  switch(id){
  case '01':return <>
-  <span className="tape"><i/> IDX <svg viewBox="0 0 132 34"><path d="M1 30L14 20 25 24 37 16 51 19 66 10 87 21 103 12 114 16 130 3" pathLength="1" strokeDasharray="1" strokeDashoffset={1-a} fill="none" stroke="currentColor" strokeWidth="3"/></svg>{a===1?'Updated':'Refreshing'}</span>
-  <span className="pane program"><span>Calm Trading</span><strong>LCC Mentorship</strong><span className="actionLine" style={enter(t,.44)}>View program <FiArrowUpRight/></span></span>
+  <span className="tape"><i/> IDX <svg viewBox="0 0 132 34"><path d="M1 30L14 20 25 24 37 16 51 19 66 10 87 21 103 12 114 16 130 3" pathLength="1" strokeDasharray="1" strokeDashoffset={1-a} fill="none" stroke="currentColor" strokeWidth="3"/></svg>{a===1?tr('Updated','Terkini'):tr('Refreshing','Memuat')}</span>
+  <span className="pane program"><span>Calm Trading</span><strong>LCC Mentorship</strong><span className="actionLine" style={enter(t,.44)}>{tr('View program','Lihat program')} <FiArrowUpRight/></span></span>
  </>
- case '02':return <>{['Workspace','Planner'].map((title,j)=><span key={title} className={'pane sync sync'+j}>
-  <FiCalendar/> {title}<strong>Portfolio<br/>review</strong><span style={enter(t,j*.31+.08)}><FiClock/> 10:00</span>
- </span>)}<span className="seal" style={enter(t,.54)}><FiCheck/> Changes synced</span></>
- case '04':return <span className="pane inputs"><strong>Before outreach</strong>
-  {['Customer profile','Campaign history','Call duration'].map((label,i)=><span className="actionLine" key={label} style={enter(t,i*.15+.06)}>{label}<b className={i===2?'excluded':''}>{i===2?'Excluded':'Available'}</b></span>)}
+ case '02':return <>{[tr('Workspace','Ruang kerja'),tr('Planner','Agenda')].map((title,j)=><span key={title} className={'pane sync sync'+j}>
+  <FiCalendar/> {title}<strong>{tr('Portfolio','Tinjau')}<br/>{tr('review','portofolio')}</strong><span style={enter(t,j*.31+.08)}><FiClock/> 10:00</span>
+ </span>)}<span className="seal" style={enter(t,.54)}><FiCheck/> {tr('Changes synced','Tersinkron')}</span></>
+ case '04':return <span className="pane inputs"><strong>{tr('Before outreach','Sebelum menelepon')}</strong>
+  {[tr('Customer profile','Profil nasabah'),tr('Campaign history','Riwayat promosi'),tr('Call duration','Durasi telepon')].map((label,i)=><span className="actionLine" key={label} style={enter(t,i*.15+.06)}>{label}<b className={i===2?'excluded':''}>{i===2?tr('Excluded','Dihapus'):tr('Available','Ada')}</b></span>)}
  </span>
  case '05':return <span className="pane expenses">
    <span className="wheel" style={{background:'conic-gradient(#07624b '+a*100+'%,#188d6c33 0)'}}><b>Rp<br/>15.000</b></span>
-   <span><span>Today</span><strong>Transport</strong><span style={enter(t,.44)}>1 transaction</span></span>
+   <span><span>{tr('Today','Hari ini')}</span><strong>Transport</strong><span style={enter(t,.44)}>{tr('1 transaction','1 transaksi')}</span></span>
  </span>
- case '06':return <><span className="eventPiece"><FaChessKnight/></span><span className="pane event"><span>Community</span><strong>Chess events</strong>
- <span className="actionLine" style={enter(t,.41)}><FiCalendar/> Event details <FiArrowUpRight/></span></span></>
- case '07':return <span className="pane listing"><span>Job search</span><strong>UI Designer</strong><span className="where" style={enter(t,.1)}><FiMapPin/> Surabaya <b style={enter(t,.26)}>Salary filter ✓</b></span>
-  <span className="actionLine" style={enter(t,.5)}>Company profile <FiArrowUpRight/></span></span>
- case '08':return <span className="pane draft"><span><FiMail/> Email draft</span><strong>Publication inquiry</strong>
-  <span>To the editorial team,</span><span>{'Could you confirm the publication fee?'.slice(0,Math.round(38*ramp(t,.06,.61)))}<i/></span></span>
- case '09':return <span className="pane batch"><span>Adobe Stock Contributor</span><strong>{t<.61?'Filling metadata':'Batch stopped'}</strong>
+ case '06':return <><span className="eventPiece"><FaChessKnight/></span><span className="pane event"><span>{tr('Community','Komunitas')}</span><strong>{tr('Chess events','Acara catur')}</strong>
+ <span className="actionLine" style={enter(t,.41)}><FiCalendar/> {tr('Event details','Detail acara')} <FiArrowUpRight/></span></span></>
+ case '07':return <span className="pane listing"><span>{tr('Job search','Lowongan')}</span><strong>UI Designer</strong><span className="where" style={enter(t,.1)}><FiMapPin/> Surabaya <b style={enter(t,.26)}>{tr('Salary filter','Filter gaji')} ✓</b></span>
+  <span className="actionLine" style={enter(t,.5)}>{tr('Company profile','Profil perusahaan')} <FiArrowUpRight/></span></span>
+ case '08':return <span className="pane draft"><span><FiMail/> {tr('Email draft','Draf email')}</span><strong>{tr('Publication inquiry','Biaya publikasi')}</strong>
+  <span>{tr('To the editorial team,','Yth. Tim Editor,')}</span><span>{tr('Could you confirm the publication fee?','Berapa biaya publikasinya?').slice(0,Math.round(38*ramp(t,.06,.61)))}<i/></span></span>
+ case '09':return <span className="pane batch"><span>Adobe Stock Contributor</span><strong>{t<.61?tr('Filling metadata','Isi metadata'):tr('Batch stopped','Proses berhenti')}</strong>
   <span className="files">{['01','02','03','04'].map((key,i)=><span key={key}>{t>.12+i*.19&&i<3?<FiCheck/>:key}</span>)}</span>
-  <span className="betweenLine"><span>{Math.min(3,Math.max(0,1+Math.floor((t-.12)/.19)))} of 4 files</span><b>{t<.61?'Stop':'Stopped'}</b></span>
+  <span className="betweenLine"><span>{Math.min(3,Math.max(0,1+Math.floor((t-.12)/.19)))}{tr(' of 4 files',' dari 4 file')}</span><b>{t<.61?tr('Stop','Stop'):tr('Stopped','Berhenti')}</b></span>
  </span>
- case '10':return <><span className="pane record"><FiLayers/> Site diary<strong>Daily report</strong>
-  {['Crew & materials','Safety checks','Site photos'].map((label,i)=><span key={label} style={enter(t,.08+i*.16)}><FiCheck/> {label}</span>)}</span>
-  <span className="pane snapshot" style={enter(t,.42)}><FiCamera/>Site photos</span></>
- case '11':return <span className="pane guidePage"><span>Arcade / FAQ</span><strong>Where do I start?</strong>
-   <span className="answer" style={{clipPath:'inset(0 0 '+(1-a)*100+'% 0)'}}>Open the lab tutorial and follow the steps in order.</span>
-   <span className="actionLine" style={{opacity:b}}>Lab tutorials <FiArrowUpRight/></span></span>
+ case '10':return <><span className="pane record"><FiLayers/> {tr('Site diary','Jurnal proyek')}<strong>{tr('Daily report','Laporan harian')}</strong>
+  {[tr('Crew & materials','Pekerja & bahan'),tr('Safety checks','Keamanan'),tr('Site photos','Foto lokasi')].map((label,i)=><span key={label} style={enter(t,.08+i*.16)}><FiCheck/> {label}</span>)}</span>
+  <span className="pane snapshot" style={enter(t,.42)}><FiCamera/>{tr('Site photos','Foto lokasi')}</span></>
+ case '11':return <span className="pane guidePage"><span>Arcade / FAQ</span><strong>{tr('Where do I start?','Mulai dari mana?')}</strong>
+   <span className="answer" style={{clipPath:'inset(0 0 '+(1-a)*100+'% 0)'}}>{tr('Open the lab tutorial and follow the steps in order.','Buka panduan praktik dan ikuti langkahnya.')}</span>
+   <span className="actionLine" style={{opacity:b}}>{tr('Lab tutorials','Panduan praktik')} <FiArrowUpRight/></span></span>
  }
 }
 
