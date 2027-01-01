@@ -96,11 +96,11 @@
 .studio .tags b {font-size:1.1em}
 .studio .tags>span+span {display:flex;gap:1cqw;font-size:.9em;margin-top:2cqw}
 .tags>span+span span {background:#87320817;padding:1cqw 2cqw;border-radius:2cqw}
-.s10 {background:linear-gradient(140deg,#afcff7,#3977a7 56%,#10396d)}
-.studio .blueprint {position:absolute;inset:-40%;transform:rotate(-27deg);background:repeating-linear-gradient(#fff4 0 .2cqw,transparent .2cqw 7cqw),repeating-linear-gradient(90deg,#fff4 0 .2cqw,transparent .2cqw 7cqw)}
-.studio .report {top:9%;left:23%;width:56%;background-color:#f4fbffe0;transform:rotateY(-18deg) rotate(8deg);color:#123356}
+.s10 {background:#fff}
+.studio .blueprint {position:absolute;inset:0;background:linear-gradient(#1118270d 1px,transparent 1px),linear-gradient(90deg,#1118270d 1px,transparent 1px);background-size:7cqw 7cqw}
+.studio .report {top:8%;left:24%;width:52%;background:#fff;transform:rotateY(-10deg) rotate(3deg);color:#111;border:1px solid #e5e7eb;box-shadow:0 4cqw 10cqw #11182724}
 .report>span+span {margin-top:2.5cqw;padding-top:1.6cqw;border-top:1px solid #05396424}
-.report>span+span svg {margin-right:3cqw;color:#00896e}
+.report>span+span svg {margin-right:3cqw;color:#f97316}
 .s11 {background:radial-gradient(ellipse at 80% 32%,#ffec8d,#ffa4be 43%,#8c54e7 90%)}
 .studio .guide {left:12%;top:12%;width:62%;background-color:#2e145cce;color:white;transform:rotate(-6deg)}
 .guide b {font-size:7.5cqw}

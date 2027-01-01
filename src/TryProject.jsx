@@ -82,11 +82,32 @@ function Stock(){
  <p>{t('Sample output. No API call or upload.','Contoh hasil tanpa panggilan API atau unggahan.')}</p></>
 }
 function SiteReport(){
- const [items,save]=useState([])
- const labels=[t('Crew count','Jumlah pekerja'),t('Materials','Material'),t('Safety check','Cek keamanan'),t('Site photos','Foto lokasi')]
- return <><h3>{t('Daily handoff','Laporan harian')}</h3>
- {labels.map((v,i)=><label key={v}><input type="checkbox" checked={items.includes(i)} onChange={e=>save(e.target.checked?[...items,i]:items.filter(k=>k!==i))}/> {v}</label>)}
- <output>{items.length}/4 · {items.length===4?t('Ready for review','Siap ditinjau'):t('Items checked','Sudah diperiksa')}</output></>
+ const [screen,setScreen]=useState('today')
+ const [done,setDone]=useState([true,true,false,true])
+ const [tag,setTag]=useState('Crew')
+ const [photos,setPhotos]=useState(12)
+ const [note,setNote]=useState('Column C4 ready for pour.')
+ const [sent,setSent]=useState(false)
+ const modules=[[t('Crew','Pekerja'),'18/20'],[t('Materials','Material'),'6 '+t('records','catatan')],[t('Safety','Keamanan'),done[2]?t('Complete','Selesai'):'2 '+t('checks left','cek tersisa')],[t('Photos','Foto'),photos+' evidence']]
+ const pct=Math.round(done.filter(Boolean).length/4*100)
+ const toggle=i=>setDone(done.map((v,j)=>j===i?!v:v))
+ return <div className="constraaDemo">
+  <div className="constraaHead"><b>ConstrAAReports</b><span>{t('Redesign concept','Konsep redesign')}</span></div>
+  <div className="constraaTabs">{[['today',t('Today','Hari ini')],['capture','Capture'],['handoff','Handoff']].map(([id,label])=><button key={id} aria-pressed={screen===id} onClick={()=>setScreen(id)}>{label}</button>)}</div>
+  {screen==='today'&&<div className="constraaScreen"><span className="constraaMeta">Block A · North Wing · Level 02</span><h3>Block A</h3><div className="constraaProgress"><strong>{pct}%</strong><span>{t('complete','selesai')}</span><i><b style={{width:pct+'%'}}/></i></div>
+   {modules.map(([label,value],i)=><button className="constraaRow" key={label} onClick={()=>toggle(i)}><span><b>{label}</b><small>{done[i]?t('Complete','Selesai'):t('Needs review','Perlu dicek')}</small></span><strong>{value}</strong></button>)}
+   <button className="constraaCta" onClick={()=>setScreen('handoff')}>{t('Review handoff','Tinjau serah terima')} →</button></div>}
+  {screen==='capture'&&<div className="constraaScreen"><div className="constraaPhoto"><span>Block A · Grid B3</span><b>{photos} evidence</b></div>
+   <div className="constraaTags">{['Crew','Materials','Safety'].map(v=><button key={v} aria-pressed={tag===v} onClick={()=>setTag(v)}>{v}</button>)}</div>
+   <textarea aria-label={t('Capture note','Catatan foto')} value={note} onChange={e=>setNote(e.target.value)} rows="2"/>
+   <button className="constraaShutter" aria-label={t('Capture evidence','Ambil bukti foto')} onClick={()=>{setPhotos(photos+1);setDone(done.map((v,i)=>i===3?true:v))}}>●</button>
+   <output>{tag} · {note}</output></div>}
+  {screen==='handoff'&&<div className="constraaScreen"><span className="constraaMeta">Block A · {pct}%</span><h3>Handoff</h3>
+   {modules.map(([label,value],i)=><button className="constraaRow" key={label} onClick={()=>toggle(i)}><span><b>{label}</b><small>{value}</small></span><strong>{done[i]?'✓ Done':'Pending'}</strong></button>)}
+   <div className="constraaSign">M. Keller<span>Site supervisor</span></div>
+   <button className="constraaCta" disabled={pct<100||sent} onClick={()=>setSent(true)}>{sent?t('Sent to project manager','Terkirim ke manajer proyek'):pct<100?t('Complete safety first','Selesaikan keamanan dulu'):t('Sign and send','Tanda tangan dan kirim')}</button>
+   {sent&&<button onClick={()=>{setSent(false);setDone([true,true,false,true]);setPhotos(12);setScreen('today')}}>{t('Reset demo','Ulangi demo')}</button>}</div>}
+ </div>
 }
 function Guide(){
  const [topic,go]=useState(0)
