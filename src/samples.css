@@ -60,3 +60,13 @@
 .constraaSplash{min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border-radius:24px;color:#fff;background:linear-gradient(180deg,transparent 20%,#111827e6),linear-gradient(135deg,#93c5fd,#d6d3d1 48%,#57534e);position:relative;overflow:hidden}.constraaSplash:before{content:'';position:absolute;inset:18% 8% 42%;background:repeating-linear-gradient(90deg,#11182755 0 8px,transparent 8px 58px),repeating-linear-gradient(#f97316aa 0 6px,transparent 6px 44px)}.constraaSplash>*{position:relative;z-index:1}.constraaSplash span{font-size:12px;font-weight:900;letter-spacing:.16em}.constraaSplash h3{font-size:64px;line-height:.9;letter-spacing:-.06em;margin:12px 0}.constraaSplash p{max-width:420px;line-height:1.55}.exhibit .sample10 .constraaSplash button:not(.constraaCta){background:transparent;color:#fff;border:1px solid #ffffff66;margin-top:10px}
 .constraaForm label{display:block;font-weight:800;margin:14px 0}.constraaForm input,.constraaForm select{display:block;width:100%;margin-top:7px;border:1px solid #d1d5db;border-radius:14px;padding:14px;font:inherit;background:#fff;color:#111}
 @media(max-width:640px){.constraaTabs{grid-template-columns:repeat(3,1fr)}.constraaSplash h3{font-size:48px}}
+@keyframes constraaRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes constraaScan{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+@keyframes constraaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.constraaScreen,.constraaSplash{animation:constraaRise .55s cubic-bezier(.2,.8,.2,1) both}
+.constraaSplash h3{animation:constraaRise .8s .12s cubic-bezier(.2,.8,.2,1) both}
+.constraaSplash p{animation:constraaRise .8s .24s cubic-bezier(.2,.8,.2,1) both}
+.constraaSplash:after{content:'';position:absolute;top:0;bottom:0;width:34%;background:linear-gradient(90deg,transparent,#ffffff38,transparent);animation:constraaScan 3.8s ease-in-out infinite}
+.exhibit .sample10 .constraaCta{transition:transform .25s,box-shadow .25s}.exhibit .sample10 .constraaCta:hover{transform:translateY(-2px);box-shadow:0 14px 30px #f9731640}
+.exhibit .sample10 .constraaShutter{animation:constraaPulse 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.constraaScreen,.constraaSplash,.constraaSplash h3,.constraaSplash p,.constraaSplash:after,.exhibit .sample10 .constraaShutter{animation:none}}
