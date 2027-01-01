@@ -196,3 +196,5 @@ dialog.exhibit>div{max-height:92vh;max-height:92dvh;padding:0;display:flex;flex-
  .certificate .archiveMark{grid-row:1/3}
  .certificate .jobDate{text-align:left}
 }
+.jobContent p a{color:#b42318;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.jobContent p a:hover{color:#7a271a}

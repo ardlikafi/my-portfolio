@@ -57,6 +57,13 @@ const entries = [
       'Profil publik Google Skills saya mencatat 91 badge yang diraih dan 7.127 poin di Gold League. Jalur pembelajarannya mencakup infrastruktur, jaringan, dan keamanan Google Cloud, BigQuery dan analitik data, Gemini dan Document AI, multimodal vector search, aplikasi serverless dengan Cloud Run dan Firebase, deployment App Engine, pipeline CI/CD, Kubernetes, dan pengembangan website di Google Cloud. Profil ini adalah catatan yang lebih lengkap untuk praktik Google Cloud terbaru saya, terpisah dari badge Google Cloud lama yang terkumpul di Credly. Profil: skills.google/public_profiles/2d78ccef-3ccc-4cc6-aa0f-77c14c883bc0. Kredensial AWS, Google Cloud, dan Cisco terkait juga terverifikasi di Credly pada credly.com/users/ardli-kafi-murobby.')]
 ]
 
+function linkify(text){
+  const parts=text.split(/((?:learn\.microsoft\.com|skills\.google|credly\.com|pesantrenputrikhbasthomi\.com)[^\s]*)/g)
+  return parts.map((part,i)=>/^(learn\.microsoft\.com|skills\.google|credly\.com|pesantrenputrikhbasthomi\.com)/.test(part)
+    ? <a key={i} href={'https://'+part.replace(/[.]$/,'')} target="_blank" rel="noreferrer">{part.replace(/[.]$/,'')}</a>
+    : part)
+}
+
 export default function CareerIndex(){
   const [active,setActive] = useState(history.state?.view?.job ?? null)
   const outcomes = [t('In progress','Berlangsung'),null,t('Ranked 1st','Peringkat ke-1'),null,null,t('Ranked 7th','Peringkat ke-7'),null,null,t('Graduated in full','Lulus penuh'),t('Completed','Selesai'),t('Top 120','120 terbaik'),null,null]
@@ -82,7 +89,7 @@ export default function CareerIndex(){
         <div id={'detail-'+i} role="region" aria-labelledby={'job-'+i} aria-hidden={!expanded} className="jobPanel">
           <div><div className="jobContent">
             <div className="jobLocation"><small>{place}</small></div>
-            <p>{description}</p>
+            <p>{linkify(description)}</p>
           </div></div>
         </div>
       </div>
