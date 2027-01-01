@@ -1,6 +1,6 @@
 import {SiGreensock} from 'react-icons/si'
 import {FiPlay} from 'react-icons/fi'
-import { SiNodedotjs,SiSqlite,SiWhatsapp,SiGooglechrome,SiNextdotjs,SiTypescript,SiReact,SiSupabase,SiFlutter,SiDart,SiPython,SiScikitlearn,SiFirebase,SiHtml5,SiCss,SiJavascript,SiStreamlit,SiPandas } from 'react-icons/si'
+import { SiNodedotjs,SiSqlite,SiWhatsapp,SiGooglechrome,SiNextdotjs,SiTypescript,SiReact,SiSupabase,SiFlutter,SiDart,SiPython,SiScikitlearn,SiFirebase,SiHtml5,SiCss,SiJavascript,SiStreamlit,SiPandas,SiLaravel,SiVercel } from 'react-icons/si'
 import { TbClock,TbBrandFramerMotion,TbBrandOpenai,TbBinaryTree2,TbChartHistogram,TbHierarchy,TbCode } from 'react-icons/tb'
 import { FcGoogle } from 'react-icons/fc'
 
@@ -9,9 +9,9 @@ const marks={Remotion:[FiPlay,'#127ce6'],GSAP:[SiGreensock,'#357811'],
  'Next.js':[SiNextdotjs,'#121212'],TypeScript:[SiTypescript,'#2871c1'],
  'Framer Motion':[TbBrandFramerMotion,'#752dc8'],React:[SiReact,'#087ca2'],
  'Supabase Realtime':[SiSupabase,'#149d68'],Supabase:[SiSupabase,'#149d68'],
- Flutter:[SiFlutter,'#0086d8'],Dart:[SiDart,'#006fa6'],'ML Kit Face Mesh':[FcGoogle],
+ Flutter:[SiFlutter,'#0086d8'],Dart:[SiDart,'#006fa6'],'MediaPipe Face Mesh':[FcGoogle],
  Python:[SiPython,'#336997'],'scikit-learn':[SiScikitlearn,'#e88515'],
- 'Random Forest':[TbBinaryTree2,'#187856'],Firestore:[SiFirebase,'#ed6b05'],
+ 'Random Forest':[TbBinaryTree2,'#187856'],Firestore:[SiFirebase,'#ed6b05'],'Cloud Firestore':[SiFirebase,'#ed6b05'],'Laravel API':[SiLaravel,'#d32f2f'],'Vercel Serverless':[SiVercel,'#151514'],
  fl_chart:[TbChartHistogram,'#5746bf'],Firebase:[SiFirebase,'#ec6000'],Provider:[TbHierarchy,'#146bb1'],
  HTML:[SiHtml5,'#e44d26'],CSS:[SiCss,'#6332a9'],JavaScript:[SiJavascript,'#e8ae00'],
  Streamlit:[SiStreamlit,'#ec353a'],'Beautiful Soup':[TbCode,'#256b65'],pandas:[SiPandas,'#180d64'],
