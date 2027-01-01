@@ -2,7 +2,7 @@ import {capture,restore,switchLanguage,restorePage,roomURL} from './navigation'
 import {FiArrowUpRight,FiArrowDown,FiArrowUp,FiChevronLeft,FiChevronRight,FiChevronDown,FiFileText,FiMail,FiPlus,FiX,FiMenu} from 'react-icons/fi'
 import CareerIndex from './CareerIndex'
 import {projects,phasesID} from './locale'
-import {id,t,home,requestCV,email} from './language'
+import {id,t,home,downloadCV,email} from './language'
 import {Expertise,Ticket,ProjectBody} from './Extras'
 import {flushSync} from 'react-dom'
 import { useLayoutEffect, useCallback, useEffect, useRef, useState } from 'react'
@@ -349,7 +349,7 @@ export default function App(){
    <div className="identity">
     <h3>Ardli Kafi<br/>Murobby</h3>
     <p>Web &amp; Mobile Developer<br/>Surabaya, Indonesia</p>
-    <a href={requestCV(id?'ID':'EN')}><FiFileText aria-hidden="true"/> {t('Request CV (EN)','Minta CV (ID)')}</a>
+    <a href={downloadCV(id?'ID':'EN')} download><FiFileText aria-hidden="true"/> {t('Download CV (EN)','Unduh CV (ID)')}</a>
    </div>
    <div className="bioNote">
     <p>{t('I test the riskiest part of a project first.','Saya menguji bagian yang paling berisiko sejak awal.')}</p>

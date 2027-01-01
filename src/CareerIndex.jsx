@@ -3,7 +3,7 @@ import {FiChevronDown} from 'react-icons/fi'
 import {t} from './language'
 
 const entries = [
-  ['Beasiswa Pemula Pijak 2027', t('Facilitator','Fasilitator'), t('Late 2026 – Jan 2027','Akhir 2026 – Jan 2027'), 'PJ',
+  ['Beasiswa Pemula Pijak 2027', t('Facilitator','Fasilitator'), t('Late 2026 – Jan 2027','Akhir 2026 – Jan 2027'), 'pijak.svg',
     t('Study Group 2 · 10 Dec 2026','Study Group 2 · 10 Des 2026'),
     t('I support mentees as they work through lessons and assignments. On 10 December 2026, I moderated Pijak Study Group 2. Mentees who completed all activities are awaiting the January 2027 announcement about the next stage.',
       'Saya mendampingi mentee selama proses belajar dan penyelesaian tugas. Pada 10 Desember 2026, saya memoderatori Study Group Pijak nomor 2. Mentee yang menyelesaikan seluruh rangkaian menunggu pengumuman tahap berikutnya pada Januari 2027.')],
@@ -11,7 +11,7 @@ const entries = [
     t('On site · Sidoarjo','Di kantor · Sidoarjo'),
     t('I maintained features in the internal system that staff used for daily operations and helped resolve issues they ran into.',
       'Saya memelihara fitur pada sistem operasional internal dan membantu staf mengatasi kendala saat menggunakannya sehari-hari.')],
-  ['Google Cloud Arcade', t('Facilitator','Fasilitator'), 'Jul–Sep 2025', 'googlecloud.svg',
+  ['Google Cloud Arcade', t('Facilitator','Fasilitator'), 'Jul–Sep 2025', 'google-cloud-arcade-facilitator.svg',
     t('Remote · Indonesia','Daring · Indonesia'),
     t('I guided learners through hands-on Google Cloud labs remotely and helped them troubleshoot exercises. I placed seventh on the facilitator leaderboard and returned in 2026, when I placed first.',
       'Saya memandu peserta saat praktik Google Cloud secara daring dan membantu mereka mengatasi kendala latihan. Saya menempati peringkat ketujuh di klasemen fasilitator sebelum kembali dan meraih peringkat pertama pada 2026.')],
@@ -19,7 +19,7 @@ const entries = [
     t('Hybrid · Surabaya','Hibrida · Surabaya'),
     t('I managed digital content and adapted pages for two university sites, one for the study program and one for its academic journal.',
       'Saya mengelola konten digital dan menyesuaikan halaman di dua situs kampus untuk kebutuhan program studi dan penerbitan jurnal ilmiah.')],
-  ['1st ICASVI', t('Moderator Assistant','Asisten Moderator'),t('Aug 2024','Agu 2024'),'IC',
+  ['1st ICASVI', t('Moderator Assistant','Asisten Moderator'),t('Aug 2024','Agu 2024'),'icasvi.svg',
     t('On site · Surabaya','Di lokasi · Surabaya'),
     t('I helped moderators coordinate parallel sessions at the first ICASVI conference for participants attending in person and online.',
       'Saya membantu moderator mengatur jalannya sesi paralel pada konferensi ICASVI pertama bagi peserta luring dan daring.')],
