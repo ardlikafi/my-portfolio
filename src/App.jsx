@@ -1,3 +1,4 @@
+import {capture,restore,switchLanguage,restorePage,roomURL} from './navigation'
 import {FiArrowUpRight,FiArrowDown,FiArrowUp,FiChevronLeft,FiChevronRight,FiChevronDown,FiFileText,FiMail,FiPlus,FiX,FiMenu} from 'react-icons/fi'
 import CareerIndex from './CareerIndex'
 import {projects,phasesID} from './locale'
@@ -7,9 +8,8 @@ import {flushSync} from 'react-dom'
 import { useLayoutEffect, useCallback, useEffect, useRef, useState } from 'react'
 import { workArt } from './WorkArt'
 import { signature } from './Prints'
-import { projectPhotos } from './projectPhotos'
 import { FaReact, FaAws } from 'react-icons/fa'
-import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiThreedotjs, SiLaravel, SiPhp, SiMysql, SiGit } from 'react-icons/si'
+import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiScikitlearn, SiPandas, SiDart, SiSupabase, SiTailwindcss, SiVite, SiGreensock, SiGit } from 'react-icons/si'
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
 import './studio.css'
@@ -48,15 +48,26 @@ const tools=[
  ['React',FaReact,'#149eca'],['Flutter',SiFlutter,'#02569b'],['UI Design',FiPenTool,'#cd2119'],['Motion',FiPlay,'#594e44'],
  ['JavaScript',SiJavascript,'#b7a600'],['TypeScript',SiTypescript,'#3178c6'],['Python',SiPython,'#3776ab'],['Machine Learning',FiCpu,'#7c3aed'],
  ['scikit-learn',SiScikitlearn,'#f7931e'],['pandas',SiPandas,'#150458'],['Dart',SiDart,'#0175c2'],['Supabase',SiSupabase,'#3ecf8e'],
- ['Tailwind CSS',SiTailwindcss,'#06b6d4'],['Vite',SiVite,'#646cff'],['GSAP',SiGreensock,'#88ce02'],['Three.js',SiThreedotjs,'#111111'],
- ['Laravel',SiLaravel,'#ff2d20'],['PHP',SiPhp,'#777bb4'],['MySQL',SiMysql,'#4479a1'],['Git',SiGit,'#f05032'],
+ ['Tailwind CSS',SiTailwindcss,'#06b6d4'],['Vite',SiVite,'#646cff'],['GSAP',SiGreensock,'#88ce02'],
+ ['Git',SiGit,'#f05032'],
  ['Google Cloud',SiGooglecloud,'#4285f4'],['AWS',FaAws,'#ff9900']
 ]
 export default function App(){
  const readPath=()=>projects.find(p=>p.path===location.pathname.replace(/\/$/,''))||null
  const [selected,show]=useState(readPath)
  const [room,setRoom]=useState('')
+ const [tryIt,setTry]=useState(!!history.state?.demo)
+ const origin=useRef(history.state?.view)
+ const ref=useRef(null)
+ useLayoutEffect(restorePage,[])
  const setSelected=(p,source)=>{
+   if(!selected){
+     const view=capture(source || document.activeElement)
+     origin.current=view
+     history.replaceState({view},'',roomURL(view))
+     history.pushState({view,from:home},'',p.path)
+   }else history.replaceState({...history.state,demo:false,panelTop:0},'',p.path)
+   setTry(false)
    const frame=(source||document.activeElement)?.querySelector('.mount,.hallFrame')
    if(!selected&&frame&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
      frame.style.viewTransitionName='artwork'
@@ -66,11 +77,17 @@ export default function App(){
      })
      transition.ready.catch(()=>{})
    }else show(p)
-   if(!selected)history.pushState({gallery:true},'',p.path)
-   else history.replaceState(history.state,'',p.path)
  }
  useEffect(()=>{
-   const sync=()=>show(readPath())
+   history.scrollRestoration='manual'
+   const sync=()=>{
+     const project=readPath()
+     const closing=!!ref.current?.open&&!project
+     const view=history.state?.view
+     flushSync(()=>{show(project);setTry(!!history.state?.demo)})
+     if(closing)restore(origin.current,true)
+     else if(view)restore(view)
+   }
    window.addEventListener('popstate',sync)
    return ()=>window.removeEventListener('popstate',sync)
  },[])
@@ -108,28 +125,55 @@ export default function App(){
      window.removeEventListener('scroll',current)
    }
  },[])
- const ref = useRef(null)
  const dismiss=()=>{
-   if(history.state?.gallery){history.back();return}
-   history.replaceState(null,'',home+'#works')
-   ref.current?.close()
-   show(null)
-   document.getElementById('works').scrollIntoView({behavior:'instant'})
+   if(history.state?.from===home){history.back();return}
+   const view=origin.current
+   history.replaceState({view},'',view?roomURL(view):home+'#works')
+   flushSync(()=>show(null))
+   if(view)restore(view,true)
+   else{
+     document.getElementById('works').scrollIntoView({behavior:'instant'})
+     document.querySelector('.featuredWork button').focus({preventScroll:true})
+   }
  }
- const stepProject=dir=>{
-   setSelected(projects[(Number(selected.n)-1+dir+projects.length)%projects.length])
-   ref.current.scrollTop=0
- }
- useLayoutEffect(() => {
-   if (!open) return
-   const node = ref.current
+ const stepProject=dir=>setSelected(projects[(Number(selected.n)-1+dir+projects.length)%projects.length])
+ useLayoutEffect(()=>{
+   if(!open)return
+   const node=ref.current
    node.showModal()
-   return () => node.close()
- }, [open])
+   node.querySelector('.exhibitBar button').focus({preventScroll:true})
+   return ()=>node.close()
+ },[open])
+ useLayoutEffect(()=>{
+   if(!selected)return
+   const panel=ref.current.querySelector('.study')
+   const y=history.state?.panelTop || 0
+   panel.scrollTop=y
+   if(!y || !tryIt || panel.querySelector('.sample'))return
+   const observer=new MutationObserver(()=>{
+     if(panel.querySelector('.sample')){panel.scrollTop=y;observer.disconnect()}
+   })
+   observer.observe(panel,{subtree:true,childList:true})
+   return ()=>observer.disconnect()
+ },[selected,tryIt])
+ const chooseTab=value=>{
+   history.replaceState({...history.state,demo:value,panelTop:0},'')
+   setTry(value)
+   ref.current.querySelector('.study').scrollTop=0
+ }
+ const trap=e=>{
+   if(e.key!=='Tab')return
+   const stops=[...e.currentTarget.querySelectorAll('a[href],button:enabled,input:enabled,[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.closest('[inert]'))
+   const edge=e.shiftKey?stops[0]:stops.at(-1)
+   if(document.activeElement===edge){
+     e.preventDefault()
+     ;(e.shiftKey?stops.at(-1):stops[0]).focus()
+   }
+ }
  const [menu, setMenu] = useState(false)
  const featuredProjects=projects.slice(0,3)
  const collectionProjects=projects.slice(3)
- const [showAll,setShowAll]=useState(false)
+ const [showAll,setShowAll]=useState(!!history.state?.view?.index)
  const featureRef=useRef(null)
  const [range,setRange]=useState([1,3])
  const railRef=useRef(null)
@@ -211,16 +255,17 @@ export default function App(){
  </button>
  const menuButton = useRef(null)
  return <main>
+ <a className="skip" href="#works">{t('Skip to projects','Langsung ke proyek')}</a>
  <nav className="mast" aria-label={t('Main','Utama')} onKeyDown={e=>{
    if(e.key==='Escape'){setMenu(false);menuButton.current.focus()}
  }} onClick={e=>{if(e.target.closest('a'))setMenu(false)}}>
-  <a className="logo" href="#top" aria-label="Ardli Kafi Murobby">AKM<span>.</span></a>
+  <a className="logo" href="#top" aria-label="AKM. Ardli Kafi Murobby">AKM<span>.</span></a>
   <button ref={menuButton} aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}>{menu?<>{t('Close','Tutup')} <FiX aria-hidden="true"/></>:<>Menu <FiMenu aria-hidden="true"/></>}</button>
   <div id="links" className={menu?'visible':''}>
    <a href="#works">{t('Work','Karya')}</a>
    <a href="#process">{t('Process','Proses')}</a><a href="#about">{t('About','Profil')}</a><a href="#experience">{t('Experience','Pengalaman')}</a><a href="#contact">{t('Contact','Kontak')}</a>
   </div>
-  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>{t('Open to work','Siap bekerja')}</span><a className="lang" href={(id?'/':'/id')+(room?'#'+room:'')} hrefLang={id?'en':'id'} lang={id?'en':'id'} aria-label={t('Bahasa Indonesia','English')}><b>EN</b> / <b>ID</b></a></p>
+  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>{t('Open to work','Siap bekerja')}</span><a className="lang" onClick={switchLanguage} href={(id?'/':'/id')+(room?'#'+room:'')} hrefLang={id?'en':'id'} lang={id?'en':'id'} aria-label={t('EN / ID — Bahasa Indonesia','EN / ID — English')}><b>EN</b> / <b>ID</b></a></p>
  </nav>
  <section id="top" className="entrance">
    <div className="intro">
@@ -235,7 +280,7 @@ export default function App(){
    <div className="hall" role="group" aria-label={t('Selected projects','Proyek pilihan')}>
      <div className="lighting" aria-hidden="true">{[1,2,3].map(i=><span key={i}><i/></span>)}</div>
      {projects.slice(0,3).map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={e=>setSelected(p,e.currentTarget)}>
-       <span className="hallFrame">{i===0?<img src={projectPhotos[i].src} alt={t(projectPhotos[i].alt,'Grafik harga Calm Trading')}/>:workArt(p.n,null,true)}</span>
+       <span className="hallFrame">{i===0?<img src="/calm.webp" alt={t('Calm Trading market chart','Grafik harga Calm Trading')}/>:workArt(p.n,null,true)}</span>
        <span className="hallCaption"><b>{p.title}</b><em>{p.meta}</em></span>
      </button>)}
 
@@ -244,10 +289,10 @@ export default function App(){
      <div/><div><img src="/bench.webp" alt="" width="1536" height="1024"/></div><div/>
    </div>
  </section>
- <section id="works" className="roomWall">
+ <section id="works" tabIndex={-1} className="roomWall">
   <header className="worksHeader" data-enter><small>01&ensp;/&ensp;{t('Project gallery','Galeri proyek')}</small>
    <h2><span>{t('Selected','Karya')}</span> <span>{t('Works','Pilihan')}</span></h2>
-   <p>{t('Each project includes an interactive demo.','Setiap proyek dilengkapi demo interaktif.')}</p>
+   <p>{t('11 case studies with interactive demos.','11 studi kasus dengan demo interaktif.')}</p>
   </header>
   <div ref={featureRef} className="featuredWork" aria-label="Featured projects">
    {featuredProjects.map(p=>renderPrint(p))}
@@ -277,15 +322,17 @@ export default function App(){
     onClick={()=>setShowAll(v=>!v)}>
     {showAll?t('Hide project index','Tutup indeks'):t('View all projects','Lihat semua proyek')} <FiChevronDown aria-hidden="true"/>
   </button>
-  {showAll && <div className="allIndex" aria-label={t('All projects index','Indeks proyek')}>
+  {showAll && <><div className="allIndex" aria-label={t('All projects index','Indeks proyek')}>
    {projects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
      onClick={e=>setSelected(p,e.currentTarget)}>
     <small>{p.n}</small><strong>{p.title}</strong><span className="indexMeta">{stackIcons(p.stack)}{p.meta}</span><i aria-hidden="true"><FiPlus/></i>
    </button>)}
-   <div>
-    <small>+</small><strong>Puskesmas Reminder</strong>
-    <span className="indexMeta">{stackIcons('Node.js · Baileys · SQLite · cron')}{t('WhatsApp automation · Private','Otomasi WhatsApp · Privat')}</span></div>
-  </div>}
+  </div>
+  <aside className="privateWork">
+    <small>{t('Additional private work','Proyek privat tambahan')}</small>
+    <strong>Puskesmas Reminder</strong>
+    <span className="indexMeta">{stackIcons('Node.js · Baileys · SQLite · cron')}{t('WhatsApp automation · No public demo','Otomasi WhatsApp · Tanpa demo publik')}</span>
+  </aside></>}
  </section>
  <section id="process" className="roomWall">
   <header data-enter><small>02&ensp;/&ensp;{t('Process','Proses')}</small>
@@ -302,7 +349,7 @@ export default function App(){
    <div className="identity">
     <h3>Ardli Kafi<br/>Murobby</h3>
     <p>Web &amp; Mobile Developer<br/>Surabaya, Indonesia</p>
-    <a href={requestCV(t('EN','ID'))}><FiFileText aria-hidden="true"/> {t('Request CV by email','Minta CV lewat email')}</a>
+    <a href={requestCV(id?'ID':'EN')}><FiFileText aria-hidden="true"/> {t('Request CV (EN)','Minta CV (ID)')}</a>
    </div>
    <div className="bioNote">
     <p>{t('I test the riskiest part of a project first.','Saya menguji bagian yang paling berisiko sejak awal.')}</p>
@@ -324,10 +371,10 @@ export default function App(){
     </div>
     <div className="careerStory">
      <small>Jul – Sep 2026&ensp; / &ensp;{t('Remote, Indonesia','Daring, Indonesia')}</small>
-     <h3>Google Skills Arcade</h3>
-     <p className="recognition">{t('I ranked first on the program’s facilitator leaderboard.','Saya meraih peringkat pertama di klasemen fasilitator program ini.')}</p>
+     <h3><span className="archiveMark"><img src="/organizations/google.svg" alt="" width="60" height="60" loading="lazy"/></span>Google Skills Arcade</h3>
+     <p className="recognition">{t('I ranked first among facilitators after guiding more than 5,400 learners through Google Cloud labs.','Saya meraih peringkat pertama di klasemen fasilitator setelah mendampingi lebih dari 5.400 peserta dalam praktik Google Cloud.')}</p>
      <p>{t('In a community of over 10,000 members, learners often got stuck on the same lab steps. I turned those questions into a web guide covering lab instructions, points and rewards.','Di komunitas dengan lebih dari 10.000 anggota, peserta sering menemui kendala yang sama saat praktik. Saya menyusun panduan web berisi langkah praktik, aturan poin, dan jawaban atas pertanyaan yang sering muncul.')}</p>
-     <dl>{[[t('5,400+','5.400+'),t('Registrants onboarded','Pendaftar yang saya pandu')],['480',t('Learners with 5+ badges','Peserta dengan 5+ badge')],[t('20,776','20.776'),t('Badges earned by learners','Badge yang diraih peserta')]].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
+     <dl>{[[t('5,400+','5.400+'),t('Learners supported','Peserta yang didampingi')],['480',t('Verified learners with 5+ badges','Peserta terverifikasi dengan 5+ badge')],[t('20,776','20.776'),t('Badges earned by learners','Badge yang diraih peserta')]].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
      <a href={projects[10].url} target="_blank" rel="noreferrer">{t('View the lab guide','Lihat panduan praktik')} <FiArrowUpRight aria-hidden="true"/></a>
     </div>
   </div>
@@ -344,14 +391,19 @@ export default function App(){
   </div>
   <footer><span>© 2027 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">{t('Back to top','Ke atas')} <FiArrowUp aria-hidden="true"/></a></footer>
  </section>
- {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name"
+ {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name" onKeyDown={trap}
     onCancel={e=>{e.preventDefault();dismiss()}} onClick={e => {if(e.target === ref.current) dismiss()}}>
     <div data-lenis-prevent="">
      <div className="exhibitBar">
       <small>{selected.n} / {selected.meta}</small>
-      <button autoFocus onClick={dismiss}>{t('Close','Tutup')} <FiX aria-hidden="true"/></button>
+      <a className="studyLang" onClick={switchLanguage} href={(id?'':'/id')+'/work/'+selected.slug} hrefLang={id?'en':'id'} aria-label={t('ID — Bahasa Indonesia','EN — English')}>{t('ID','EN')}</a>
+      <button onClick={dismiss}>{t('Close','Tutup')} <FiX aria-hidden="true"/></button>
      </div>
-     <ProjectBody key={selected.n} project={selected} Motion={Motion}/>
+     <div className="switcher" role="group" aria-label={t('Preview mode','Mode pratinjau')}>
+      <button aria-pressed={!tryIt} onClick={()=>chooseTab(false)}>{t('Overview','Ringkasan')}</button>
+      <button aria-pressed={tryIt} onClick={()=>chooseTab(true)}>{t('Try demo','Coba demo')}</button>
+     </div>
+     <ProjectBody tryIt={tryIt} key={selected.n} project={selected} Motion={Motion}/>
      <div className="filmNav">
       <button onClick={()=>stepProject(-1)}><FiChevronLeft aria-hidden="true"/> {t('Previous','Sebelumnya')}</button>
       <span>{selected.n} / {projects.length}</span>

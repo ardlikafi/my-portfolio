@@ -117,3 +117,82 @@ html.lenis{scroll-behavior:auto}
 .jobToggle:focus-visible{outline:none}
 .jobToggle:focus-visible i{outline:3px solid #ab2015;outline-offset:4px}
 .jobToggle:focus-visible .careerOrg{text-decoration:underline;text-underline-offset:.18em}
+
+/* The archive marks keep a fixed safe area regardless of the logo proportions. */
+.archiveMark{width:clamp(60px,5vw,80px);aspect-ratio:1;display:grid;place-items:center;flex:none;padding:9px;background:#fffefa;border-radius:12px;border:1px solid #4d3b2424;box-shadow:0 2px 3px #39280d0c;font:600 24px Georgia,serif;letter-spacing:-.06em;color:#792219}
+.archiveMark img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+#experience .careerStory h3{display:flex;align-items:center;gap:.38em}
+.jobToggle,.jobContent{grid-template-columns:clamp(60px,5vw,80px) minmax(0,1.23fr) minmax(0,1fr) minmax(130px,.68fr) 38px}
+.jobToggle{padding-block:clamp(16px,1.3vw,30px)}
+.jobDate{font:450 clamp(13px,1.03vw,20px)/1.45 Inter,Arial,sans-serif;color:#514c44;text-align:right}
+.careerRole{line-height:1.4}
+.careerRole strong{display:block;color:#93281b;font-size:.94em;font-weight:600;margin-top:.24em}
+.careerOrg{font-size:clamp(20px,1.86vw,40px);letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+.jobContent{align-items:start}
+.jobContent .jobLocation{padding-top:4px}
+.jobContent p{grid-column:3/5}
+#experience .jobLocation small{color:#5a5045;font-weight:520}
+@media(max-width:850px){
+ .jobToggle{grid-template-columns:54px minmax(0,1fr) 36px;gap:5px 14px}
+ .jobToggle .archiveMark{grid-row:1/4;align-self:start}
+ .archiveMark{width:54px;padding:7px}
+ .jobToggle i{grid-column:3;grid-row:1/4;width:34px;height:34px}
+ .jobToggle .careerRole,.jobToggle .jobDate,.jobToggle .careerOrg{grid-column:2;text-align:left}
+ .jobDate{font-size:12px}
+ .jobContent{display:block;padding-left:68px}
+ .jobLocation{margin:0 0 8px}
+}
+@media(max-width:480px){
+ .jobContent{padding-left:0}
+ #experience .careerStory h3{font-size:clamp(21px,6.6vw,32px)}
+ .careerOrg{font-size:clamp(18px,5vw,22px)}
+ .jobToggle{gap:5px 10px}
+}
+.privateWork{border-block:var(--rule);margin-top:2em;padding:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;color:#534a40}
+.privateWork small{flex-basis:100%;font-weight:580}
+.privateWork strong{font-size:1.15em;color:#25211d}
+.privateWork .indexMeta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px}
+
+/* Keep the dialog chrome outside the only vertical scroller. */
+dialog.exhibit{overflow:hidden;max-height:92vh;max-height:92dvh;max-width:96vw}
+dialog.exhibit>div{max-height:92vh;max-height:92dvh;padding:0;display:flex;flex-direction:column;--pad:clamp(16px,3vw,42px)}
+.exhibit .exhibitBar,.exhibit .switcher,.exhibit .filmNav{margin:0;padding:4px var(--pad);flex:none}
+.exhibit .exhibitBar{gap:8px;padding-bottom:0}
+.exhibit .exhibitBar small{line-height:1.25}
+.exhibit .studyLang{margin:0 0 0 auto;display:grid;place-items:center;min-width:44px;height:44px;font-size:14px;font-weight:600}
+.exhibit .exhibitBar button{white-space:nowrap}
+.exhibit .switcher{padding-block:0}
+.exhibit .study{overscroll-behavior:contain;overflow:auto;min-height:0;padding:20px var(--pad);scroll-padding-block:20px}
+.exhibit .study:focus-visible{outline-offset:-3px}
+.exhibit .filmNav button,.exhibit .switcher button,.exhibit .copyBtn,.pass .copyBtn,.skillList button,.skillSample button{min-height:44px}
+.exhibit .study a{padding-block:11px;min-height:44px;margin:0 12px 0 0}
+.exhibit .study a:hover{color:#962015}
+.exhibit .switcher button[aria-pressed=true]{border-color:#a22315;color:#982116}
+.exhibit .caseText{margin-bottom:0}
+.mast a.lang,.mast #links a{display:inline-flex;align-items:center;min-height:44px}
+.mast a.lang{gap:5px}
+.mast button{min-height:44px}
+.skip{position:fixed;top:6px;left:6px;z-index:60;padding:12px;background:white;color:#171512;transform:translateY(-160%)}
+.skip:focus{transform:none}
+#works:focus{outline:none}
+:where(main) :is(a,button,input){scroll-margin-block:72px 15px}
+#works button[aria-haspopup=dialog]:focus-visible .mount{outline:3px solid #962218;outline-offset:3px}
+@media(max-width:480px){
+ .exhibit .exhibitBar small{font-size:11px;max-width:47%}
+ .exhibit .study{padding-top:14px}
+ .mast a.lang{gap:2px}
+}
+@media(max-height:460px){
+ dialog.exhibit,dialog.exhibit>div{max-height:97dvh}
+ .exhibit .exhibitBar,.exhibit .filmNav{padding-block:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *::after,*::before{animation:none!important;transition:none!important}
+}
+
+.certificate{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:1.8vw;padding:clamp(16px,1.3vw,30px) 0;border-bottom:var(--rule)}
+@media(max-width:800px){
+ .certificate{grid-template-columns:auto 1fr;gap:5px 14px}
+ .certificate .archiveMark{grid-row:1/3}
+ .certificate .jobDate{text-align:left}
+}

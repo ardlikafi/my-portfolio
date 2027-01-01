@@ -48,7 +48,7 @@ function Ledger(){
  <div className="ledgerMeter"><i style={{width:sum/1000+'%'}}/></div>
  {[[15000,'Transport'],[25000,t('Lunch','Makan siang')]].map(([cost,label])=><div key={cost} className="sampleRow">
  <span>{label} × {entries.filter(v=>v===cost).length}</span>
- <button disabled={sum+cost>100000} onClick={()=>log([...entries,cost])}><FiPlus/>{rp(cost)}</button></div>)}
+ <button aria-label={t("Add ","Tambah ")+label+" "+rp(cost)} disabled={sum+cost>100000} onClick={()=>log([...entries,cost])}><FiPlus/>{rp(cost)}</button></div>)}
  <output>{t('Spent','Total')} {rp(sum)}</output>
  <button disabled={!sum} onClick={()=>log([])}>{t('Reset','Atur ulang')}</button></>
 }
@@ -70,7 +70,7 @@ function Jobs(){
 function Journal(){
  const [journal,select]=useState(null)
  return <><h3>{t('Journal shortlist','Pilihan jurnal')}</h3>
- {['Data Science','Informatics'].map((name,i)=><div className="sampleRow" key={name}><span>{name}<br/>{i?'Rp 500.000':'Rp 750.000'}</span><button aria-pressed={name===journal} onClick={()=>select(name)}>{t('Draft','Draf')} <FiArrowUpRight/></button></div>)}
+ {['Data Science','Informatics'].map((name,i)=><div className="sampleRow" key={name}><span>{name}<br/>{i?'Rp 500.000':'Rp 750.000'}</span><button aria-label={t("Draft for ","Draf untuk ")+name} aria-pressed={name===journal} onClick={()=>select(name)}>{t('Draft','Draf')} <FiArrowUpRight/></button></div>)}
  {journal&&<output>{t('Dear editor, could you confirm the publication fee for','Yth. Editor, berapa biaya publikasi di')} {journal}?</output>}</>
 }
 function Stock(){
@@ -98,7 +98,7 @@ const samples=[Markets,Planner,Research,Leads,Ledger,Knight,Jobs,Journal,Stock,S
 export default function TryProject({number}){
  const Sample=samples[Number(number)-1]
  return <div className={'sample sample'+number}>
-  <div className="sampleGlass"><small>{t('Interactive example · Sample data','Simulasi interaktif · Data contoh')}</small><Sample/></div>
+  <div className="sampleGlass"><small>{t('Interactive example · Sample data','Simulasi interaktif · Data contoh')}</small><div className="sampleBody"><Sample/></div></div>
  </div>
 }
 TryProject.propTypes={number:()=>null}

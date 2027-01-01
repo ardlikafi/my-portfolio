@@ -14,7 +14,7 @@
 .sampleGlass input {width:18px;height:18px;accent-color:#19614d}
 .sampleChoices {display:flex;gap:7px;flex-wrap:wrap;padding-bottom:8px}
 .exhibit .sample button {background:#172328;color:white;padding:10px 14px;border-radius:14px;font:550 14px/1.4 Inter,Arial,sans-serif;min-height:42px}
-.exhibit .sample button:is(:hover,:focus-visible,[aria-pressed=true]) {background:#fff;color:#132824;box-shadow:inset 0 0 0 1px #142e25}
+.exhibit .sample button:not([aria-pressed]):not(:disabled):is(:hover,:focus-visible) {background:#fff;color:#132824;box-shadow:inset 0 0 0 1px #142e25}
 .exhibit .sample button:disabled {opacity:.55;cursor:default}
 .sample button svg {vertical-align:middle}
 .lineDemo {width:100%;color:#076245;margin:5px 0 14px}
@@ -33,3 +33,15 @@
 .exhibit .miniBoard button:nth-child(even) {background:#fff6df;color:#322035}
 .exhibit .miniBoard button:disabled {opacity:1}
 .exhibit .miniBoard button:enabled:hover {background:#d6b4ff;color:#221330}
+.sampleGlass>small{display:block;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #122d3438}
+.sample05 .sampleBody>span{display:block}
+.exhibit .sample button[aria-pressed]{background:#fff;color:#152822;border:1px solid #455858;min-height:44px}
+.exhibit .sample button[aria-pressed=false]:hover{background:#e6efed}
+.exhibit .sample button[aria-pressed=true]{color:white;background:#132728;border-color:#132728;box-shadow:0 2px 4px #17232725}
+.exhibit .sample button[aria-pressed=true]:before{content:"";display:inline-block;width:8px;height:4px;border-left:2px solid;border-bottom:2px solid;rotate:-45deg;margin:0 7px 3px 0}
+.exhibit .sample button[aria-pressed=false]:before{content:"";display:inline-block;width:10px;margin-right:7px}
+.exhibit .sample :focus-visible{outline:3px solid #861d16;outline-offset:2px}
+.exhibit .sample button:not(.miniBoard button){min-height:44px}
+.sampleGlass label{min-height:44px}
+.exhibit .miniBoard button:enabled:is(:hover,:focus-visible){background:#dfc4ff;color:#241635}
+.sampleGlass,.sampleBody{overflow-wrap:anywhere}

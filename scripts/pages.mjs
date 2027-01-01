@@ -1,6 +1,6 @@
 // Static metadata so previews work for crawlers that don't execute React.
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
-import {email} from '../src/language.js'
+import {requestCV} from '../src/language.js'
 import {catalog} from '../src/projects.js'
 const origin='https://ardli-kafi-murobby.vercel.app'
 const template=readFileSync('dist/index.html','utf8')
@@ -13,7 +13,7 @@ for(const id of [false,true]){
  for(const p of [null,...list]){
   const path=p?.path||home,url=origin+path
   const title=p?p.title+' — Ardli Kafi Murobby':'Ardli Kafi Murobby — Web & Mobile Developer'
-  const desc=p?p.value+' '+p.stack:(id?'Portofolio Ardli Kafi Murobby, pengembang web dan aplikasi seluler di Surabaya. Coba 11 demo interaktif, pelajari keputusan teknis, dan minta CV.':'Ardli Kafi Murobby, web and mobile developer in Surabaya. Try 11 interactive demos, explore engineering decisions and request a CV.')
+  const desc=p?p.value+' '+p.stack:(id?'Portofolio Ardli Kafi Murobby, pengembang web dan aplikasi seluler di Surabaya. Coba 11 demo interaktif, pelajari keputusan teknis, dan minta CV lewat email.':'Ardli Kafi Murobby, web and mobile developer in Surabaya. Try 11 interactive demos, explore engineering decisions and request a CV by email.')
   const image=origin+'/social/'+(p?.slug||'gallery')+'.jpg'
   const en=p?'/work/'+p.slug:'/',indo=p?'/id'+en:'/id'
   const author={'@type':'Person',name:'Ardli Kafi Murobby',jobTitle:'Web & Mobile Developer',url:origin+home,sameAs:['https://github.com/ardlikafi','https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b']}
@@ -38,7 +38,7 @@ for(const id of [false,true]){
 <script type="application/ld+json">${JSON.stringify(json)}</script>`
   const info=p?[p.challenge,p.detail,p.result].map(text=>'<p>'+esc(text)+'</p>').join('')+'<a href="'+home+'">Ardli Kafi Murobby</a>':list.map(item=>'<p><a href="'+item.path+'">'+item.title+'</a> — '+esc(item.value)+'</p>').join('')
   const html=template.replace('lang="en"','lang="'+lang+'"').replace('</head>',tags+'</head>')
-   .replace('<body>','<body><noscript><main style="padding:5vw"><h1>'+esc(title)+'</h1>'+info+'<p><a href="mailto:'+email+'?subject=CV">CV</a></p></main></noscript>')
+   .replace('<body>','<body><noscript><main style="padding:5vw"><h1>'+esc(title)+'</h1>'+info+'<p><a href="'+requestCV(id?'ID':'EN')+'">'+(id?'Minta CV lewat email':'Request CV by email')+'</a></p></main></noscript>')
   writeFileSync('dist'+(path===home?(id?'/id/index':'/index'):path)+'.html',html)
   urls.push(url)
  }

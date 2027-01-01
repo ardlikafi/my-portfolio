@@ -1,5 +1,5 @@
 import {useState,lazy,Suspense} from 'react'
-import {id,t,email} from './language'
+import {t,email} from './language'
 import {projects} from './locale'
 import {stackIcons,stackLogos} from './Stack'
 import {workArt} from './WorkArt'
@@ -46,7 +46,7 @@ const disciplines=[
  [FiFilm,t('Motion design','Animasi UI'),2,'Remotion · React · GSAP','#6b2531',t('For this portfolio, I choreographed a 3D scan, two signal traces and a 3 × 3 matrix into a 20-second explanation.','Untuk portofolio ini, saya merangkai pemindaian 3D, dua grafik sinyal, dan matriks 3 × 3 dalam animasi 20 detik.')]
 ]
 export function Expertise({open}){
- const [active,select]=useState(0)
+ const [active,select]=useState(history.state?.view?.skill ?? 0)
  const [Icon,name,index,stack,accent,copy]=disciplines[active],p=projects[index]
  return <div className="skillsRoom" id="skills">
   <h3>{t('Beyond the','Di Balik')} <em>{t('Interface','Antarmuka')}</em></h3>
@@ -56,7 +56,7 @@ export function Expertise({open}){
     <div className="skillSample" key={active} aria-live="polite">
      <div className="glassModel" aria-hidden="true"><i/><i/><i><Icon/></i></div>
      <div><small>0{active+1} / {name}</small>{stackIcons(stack)}<p>{copy}</p>
-      <button aria-haspopup="dialog" onClick={()=>open(p)}>{p.title} <FiPlus aria-hidden="true"/></button></div>
+      <button aria-haspopup="dialog" onClick={e=>open(p,e.currentTarget)}>{p.title} <FiPlus aria-hidden="true"/></button></div>
     </div>
    </div>
   </div>
@@ -64,16 +64,10 @@ export function Expertise({open}){
 }
 Expertise.propTypes={open:()=>null}
 
-export function ProjectBody({project:p,Motion}){
- const [tryIt,setTry]=useState(false)
- const other=(id?'':'/id')+'/work/'+p.slug
- return <div className="study">
+export function ProjectBody({project:p,Motion,tryIt}){
+ return <div className="study" tabIndex={0} role="region" aria-label={t('Project details','Detail proyek')}>
    <div className="exhibitBody">
     <div className="demoCol">
-     <div className="switcher" role="group" aria-label={t('Preview mode','Mode pratinjau')}>
-      <button aria-pressed={!tryIt} onClick={()=>setTry(false)}>{t('Overview','Ringkasan')}</button>
-      <button aria-pressed={tryIt} onClick={()=>setTry(true)}>{t('Try demo','Coba demo')}</button>
-     </div>
      {tryIt?<Suspense fallback={<p>{t('Loading demo…','Memuat demo…')}</p>}><TryProject number={p.n}/></Suspense>:<div className="cinema">
        {workArt(p.n)}{Motion&&<Motion project={p.n}/>}
      </div>}
@@ -89,7 +83,7 @@ export function ProjectBody({project:p,Motion}){
    <div className="caseText">
     {[[t('Challenge','Tantangan'),p.challenge],[t('What I built','Kontribusi saya'),p.detail],[t('Outcome','Hasil'),p.result]].map(([k,v],i)=><div key={k}><h3><span>0{i+1}</span>{k}</h3><p>{v}</p></div>)}
    </div>
-   <div className="shareStudy"><Copy value={location.origin+p.path} label={t('Copy project link','Salin tautan proyek')}/><a href={other} hrefLang={id?'en':'id'}>{t('Bahasa Indonesia','English')}</a></div>
+   <div className="shareStudy"><Copy value={location.origin+p.path} label={t('Copy project link','Salin tautan proyek')}/></div>
  </div>
 }
-ProjectBody.propTypes={project:()=>null,Motion:()=>null}
+ProjectBody.propTypes={tryIt:()=>null,project:()=>null,Motion:()=>null}

@@ -15,10 +15,12 @@ export function startMotion(){
     const target = document.querySelector(hash)
     if(!target)return
     e.preventDefault()
+    history.replaceState(null,'',hash)
     lenis.scrollTo(target,{onComplete(){
+      const hadIndex=target.hasAttribute('tabindex')
       target.setAttribute('tabindex','-1')
       target.focus({preventScroll:true})
-      target.removeAttribute('tabindex')
+      if(!hadIndex)target.removeAttribute('tabindex')
     }})
   }
   anchors.forEach(a=>a.addEventListener('click',onAnchor))
