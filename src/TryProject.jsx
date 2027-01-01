@@ -82,7 +82,10 @@ function Stock(){
  <p>{t('Sample output. No API call or upload.','Contoh hasil tanpa panggilan API atau unggahan.')}</p></>
 }
 function SiteReport(){
- const [screen,setScreen]=useState('today')
+ const [screen,setScreen]=useState('splash')
+ const [name,setName]=useState('')
+ const [email,setEmail]=useState('')
+ const [role,setRole]=useState('Supervisor')
  const [done,setDone]=useState([true,true,false,true])
  const [tag,setTag]=useState('Crew')
  const [photos,setPhotos]=useState(12)
@@ -93,7 +96,14 @@ function SiteReport(){
  const toggle=i=>setDone(done.map((v,j)=>j===i?!v:v))
  return <div className="constraaDemo">
   <div className="constraaHead"><b>ConstrAAReports</b><span>{t('Redesign concept','Konsep redesign')}</span></div>
-  <div className="constraaTabs">{[['today',t('Today','Hari ini')],['capture','Capture'],['handoff','Handoff']].map(([id,label])=><button key={id} aria-pressed={screen===id} onClick={()=>setScreen(id)}>{label}</button>)}</div>
+  <div className="constraaTabs">{[['splash','Splash'],['signup','Sign up'],['today',t('Today','Hari ini')],['capture','Capture'],['handoff','Handoff']].map(([id,label])=><button key={id} aria-pressed={screen===id} onClick={()=>setScreen(id)}>{label}</button>)}</div>
+  {screen==='splash'&&<div className="constraaSplash"><span>CONSTRAA REPORTS</span><h3>Built<br/>on site.</h3><p>{t('Daily reporting for supervisors. Clear status, verified evidence, ready to hand off.','Laporan harian untuk supervisor. Status jelas, bukti terverifikasi, siap serah terima.')}</p><button className="constraaCta" onClick={()=>setScreen('signup')}>{t('Get started','Mulai')} →</button><button onClick={()=>setScreen('today')}>{t('I already have an account','Saya sudah punya akun')}</button></div>}
+  {screen==='signup'&&<form className="constraaScreen constraaForm" onSubmit={e=>{e.preventDefault();if(name.trim()&&email.includes('@'))setScreen('today')}}><span className="constraaMeta">{t('Create supervisor account','Buat akun supervisor')}</span><h3>Sign up</h3>
+   <label>{t('Full name','Nama lengkap')}<input value={name} onChange={e=>setName(e.target.value)} placeholder="M. Keller" autoComplete="name"/></label>
+   <label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="supervisor@company.com" autoComplete="email"/></label>
+   <label>{t('Role','Peran')}<select value={role} onChange={e=>setRole(e.target.value)}><option>Supervisor</option><option>Project Manager</option><option>Safety Officer</option></select></label>
+   <button className="constraaCta" disabled={!name.trim()||!email.includes('@')}>{t('Create account','Buat akun')} →</button>
+   <output>{name&&email?role+' · '+name:t('Fill name and valid email to continue','Isi nama dan email valid untuk lanjut')}</output></form>}
   {screen==='today'&&<div className="constraaScreen"><span className="constraaMeta">Block A · North Wing · Level 02</span><h3>Block A</h3><div className="constraaProgress"><strong>{pct}%</strong><span>{t('complete','selesai')}</span><i><b style={{width:pct+'%'}}/></i></div>
    {modules.map(([label,value],i)=><button className="constraaRow" key={label} onClick={()=>toggle(i)}><span><b>{label}</b><small>{done[i]?t('Complete','Selesai'):t('Needs review','Perlu dicek')}</small></span><strong>{value}</strong></button>)}
    <button className="constraaCta" onClick={()=>setScreen('handoff')}>{t('Review handoff','Tinjau serah terima')} →</button></div>}
@@ -106,7 +116,7 @@ function SiteReport(){
    {modules.map(([label,value],i)=><button className="constraaRow" key={label} onClick={()=>toggle(i)}><span><b>{label}</b><small>{value}</small></span><strong>{done[i]?'✓ Done':'Pending'}</strong></button>)}
    <div className="constraaSign">M. Keller<span>Site supervisor</span></div>
    <button className="constraaCta" disabled={pct<100||sent} onClick={()=>setSent(true)}>{sent?t('Sent to project manager','Terkirim ke manajer proyek'):pct<100?t('Complete safety first','Selesaikan keamanan dulu'):t('Sign and send','Tanda tangan dan kirim')}</button>
-   {sent&&<button onClick={()=>{setSent(false);setDone([true,true,false,true]);setPhotos(12);setScreen('today')}}>{t('Reset demo','Ulangi demo')}</button>}</div>}
+   {sent&&<button onClick={()=>{setSent(false);setDone([true,true,false,true]);setPhotos(12);setScreen('splash')}}>{t('Reset demo','Ulangi demo')}</button>}</div>}
  </div>
 }
 function Guide(){
