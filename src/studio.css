@@ -160,13 +160,7 @@
 #top .hall {margin:0;gap:2.6vw;padding:12.4vw 0 0;align-self:stretch;align-content:end}
 #top .hall:before {left:7%;right:-10%;top:0;height:.34vw;min-height:4px;box-shadow:0 1.1vw 1.5vw #1a140e30}
 #top .hall button {position:static;justify-content:end;align-self:stretch;transition:none;transform:none}
-#top .hall button:before {left:var(--x);transform:none;translate:-50% 0;top:.18vw;bottom:auto;width:1.05vw;height:2.2vw;border-radius:35% 35% 14% 14%;box-shadow:0 .16vw .23vw #fff7eb,0 -.17vw 0 -.07vw black}
-#top .hall button:nth-child(1){--x:calc(16.667% - .867vw)}
-#top .hall button:nth-child(2){--x:50%}
-#top .hall button:nth-child(3){--x:calc(83.333% + .867vw)}
-#top .hall button:after {content:"";display:block;z-index:-1;opacity:1;top:1.7vw;left:var(--x);translate:-50% 0;width:22vw;height:24vw;pointer-events:none;
- background:radial-gradient(ellipse closest-side,#fff9eb 3%,#fff7ebb8 45%,transparent);filter:blur(.6vw)}
-#top .hall button:nth-child(2) .hallFrame {aspect-ratio: .661}
+#top .hall button:nth-of-type(2) .hallFrame {aspect-ratio: .661}
 #top .hallFrame {display:block;position:relative;inset:auto;width:100%;aspect-ratio:.697;border:clamp(2px,.27vw,6px) solid #151411;
  padding:1.01vw;background:#f4efe7;box-shadow:inset .2vw .2vw .5vw #40322140,1px 3px 4px #17140950,.48vw .65vw 1vw #331d0a4a;transition:translate .5s}
 #top .hallFrame .poster {inset:1.01vw}
@@ -201,8 +195,6 @@
  #top :is(.bio,.place,.actions){font-size:14px}
  #top .place {margin-top:7px}
  #top .hall {margin-top:26px;padding-top:14vw}
- #top .hall button:before {width:2vw;height:4vw}
- #top .hall button:after {width:35vw;height:42vw}
  #top .hall:before {left:0;right:0}
  #top .hallCaption {margin-top:9px;min-height:3em}
  #top .hallCaption b {font-size:clamp(11px,3vw,17px)}

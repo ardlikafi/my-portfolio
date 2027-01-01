@@ -1,7 +1,9 @@
 import {Scan} from './Scan'
 import {pulse,ramp} from './WorkArt'
 
-export function stressPrint(f){
+export function stressPrint(frame){
+ const f=Math.min(359,frame*.75)
+ const summary=ramp(frame,443,476),reset=ramp(frame,573,599)
  const shift=ramp(f,51,80),swap=ramp(f,167,195),result=ramp(f,255,282)
  return <span className="scanFilm">
   <span className="scanHeader">StressSight <span>RESEARCH DEMO</span></span>
@@ -17,7 +19,7 @@ export function stressPrint(f){
     <b style={{opacity:ramp(f,126,143)}}>16 blinks/min</b>
    </span>
   </span>}
-  {swap>0&&<span className="scanAct" style={{opacity:swap,translate:(1-swap)*75+'px 0'}}>
+  {swap>0&&<span className="scanAct" style={{opacity:swap*(1-summary),translate:(1-swap)*75+'px 0'}}>
    <span className="matrix">
     {['','O1','O2','O3','C1','','','','C2','','','','C3','','',''].map((v,i)=>
      <span key={i} className={v||!i?'legend':i===9&&f>235?'hit':((Math.floor(i/4)===2&&f>199)||(i%4===1&&f>217))?'lit':''}>{i===9&&f>235?'✓':v}</span>)}
@@ -30,6 +32,19 @@ export function stressPrint(f){
     <b className="output" style={{opacity:result}}>Stress 15%<br/>Readiness 95%</b>
    </span>
   </span>}
-  <span className="scanFoot">{f<72?'Frame the face':f<175?'One camera, two signals':f<255?'Match pulse and eye activity':'Simulated result · Research only'}</span>
+  {summary>0&&<span className="scanResult" style={{opacity:summary*(1-reset),translate:'0 '+(1-summary)*22+'px'}}>
+    {['Stress','Readiness'].map((label,i)=>{
+      const score=[15,95][i]*ramp(frame,462+i*12,511+i*12)
+      return <span className="gauge" key={label}>
+       <svg viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="64" stroke="#dfffef20"/>
+        <circle cx="75" cy="75" r="64" pathLength="100" strokeDasharray="100" strokeDashoffset={100-score} strokeLinecap="round" stroke={i?'#7dffe2':'#fff2c6'}/>
+       </svg>
+       <strong>{Math.round(score)}%</strong>{label}
+      </span>
+    })}
+  </span>}
+  {reset>0&&<span className="scanAct" style={{opacity:reset}}><span className="model"><Scan frame={0}/></span></span>}
+  <span className="scanFoot">{reset>.5?'Frame the face':f<72?'Frame the face':f<175?'One camera, two signals':f<255?'Match pulse and eye activity':'Simulated result · Research only'}</span>
  </span>
 }

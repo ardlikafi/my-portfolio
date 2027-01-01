@@ -84,7 +84,7 @@ function cash(f){
 }
 function course(f){
  return <>
-  <span className="board"><FaChessKnight/></span>
+  <span className="board"><FaChessKnight style={{translate:(-38+38*ramp(f,112,155))+'% '+(80-80*ramp(f,112,155))+'%'}}/></span>
   <span className="glaze lesson"><FiPlay/><b>Chess lessons</b><span className="timebar"><span style={{width:100*ramp(f,0,200)+'%'}}/></span></span>
  </>
 }

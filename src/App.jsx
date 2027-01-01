@@ -11,6 +11,9 @@ import { SiGooglecloud, SiFlutter, SiJavascript, SiTypescript, SiPython, SiSciki
 import { FiPenTool, FiPlay, FiSearch, FiCode, FiRefreshCw, FiCpu } from 'react-icons/fi'
 import './gallery.css'
 import './studio.css'
+import './finishing.css'
+import { stackLogos, stackIcons } from './Stack'
+import { FaLinkedin, FaGithub } from 'react-icons/fa'
 
 // Keep the static gallery intact if the optional player cannot load.
 function useMotionLayer(projectOpen){
@@ -66,24 +69,19 @@ const experience=[
  {n:'04',role:'Digital Content & Web Support Volunteer',org:'UNESA',year:'2024',badge:'',period:'Feb–Oct 2024',place:'Hybrid · Surabaya',logo:'unesa',desc:'Digital content management and web platform customization for the study program and academic journal.',did:'Managed digital content and supported customization of the study program and academic journal web platforms.',achievement:'Supported university digital publishing across a nine-month volunteer period.'},
  {n:'05',role:'Moderator Assistant',org:'ICASVI',year:'2024',badge:'',period:'Aug 2024',place:'On-site · Surabaya',logo:'icasvi',desc:'Assisted hybrid parallel sessions at the 1st ICASVI.',did:'Helped run hybrid parallel conference sessions, supporting moderators and session flow for on-site and remote participants.',achievement:'Contributed to delivery of the 1st ICASVI hybrid program.'},
  {n:'06',role:'AWS Certified AI Practitioner',org:'Amazon Web Services',year:'2026',badge:'Score 703',period:'Nov 2026',place:'Certification',logo:'aws',desc:'Industry certification covering AI, machine learning, and generative AI concepts and responsible use on AWS.',did:'Studied AI and ML fundamentals, generative AI use cases, AWS AI services, and responsible AI practices for the certification exam.',achievement:'Passed AWS Certified AI Practitioner in November 2026 with a score of 703.'},
- {n:'07',role:'Machine Learning Participant',org:'Asah led by Dicoding',year:'2026',badge:'Completed',period:'Program completed',place:'Dicoding · Online',logo:'asah',desc:'Completed Asah led by Dicoding with machine learning and deep learning classes.',did:'Studied machine learning and deep learning fundamentals through Dicoding classes, building familiarity with model concepts and practical workflows.',achievement:'Completed the program and Dicoding ML/deep learning classes, with foundational familiarity rather than expert-level claims.'}
+ {n:'07',role:'Machine Learning Participant',org:'Asah led by Dicoding',year:'2026',badge:'Completed',period:'Program completed',place:'Dicoding · Online',logo:'asah',desc:'Completed Asah led by Dicoding with machine learning and deep learning classes.',did:'Studied machine learning and deep learning fundamentals through Dicoding classes, building familiarity with model concepts and practical workflows.',achievement:'Completed the machine learning and deep learning courses in the Asah program.'}
 ]
 const experienceLogos={
- google:<span className="orgLogo logoImg logo-arcade" aria-label="THE ARCADE Facilitator Program logo"><img src="https://cdn.qwiklabs.com/gOE6tYpISO10qhRcXzNEB9NoUlvIWvJgPrYhLj%2BtlBU%3D" alt="Google Cloud THE ARCADE Facilitator Program badge" loading="lazy"/></span>,
- cloud:<span className="orgLogo logoImg logo-arcade" aria-label="THE ARCADE Facilitator Program logo"><img src="https://cdn.qwiklabs.com/gOE6tYpISO10qhRcXzNEB9NoUlvIWvJgPrYhLj%2BtlBU%3D" alt="Google Cloud THE ARCADE Facilitator Program badge" loading="lazy"/></span>,
- aws:<span className="orgLogo logoImg logo-aws" aria-label="Amazon Web Services logo"><img src="https://images.ctfassets.net/ct0aopd36mqt/wp-thumbnail-cd6bca3e0ea12bce10d34b5c73117202/e7dcb00f209227795370c8effc01051d/aws-eyecatch.png?w=640&fm=webp" alt="AWS logo, black lowercase letters with orange arrow" loading="lazy"/></span>,
- mm:<span className="orgLogo logoImg logo-mm" aria-label="MM Galleri logo"><img src="https://glints-dashboard.oss-ap-southeast-1.aliyuncs.com/profile-picture/7f13fea160d3ddd5835264291344130d.png" alt="MM Galleri logo, black MM with orange triangles" loading="lazy"/></span>,
- unesa:<span className="orgLogo logoImg logo-unesa" aria-label="UNESA logo"><img src="https://ap2tpi.id/wp-content/uploads/2025/02/member-unesa.png" alt="UNESA Universitas Negeri Surabaya gold emblem" loading="lazy"/></span>,
+ google:<span className="orgLogo logoImg logo-arcade" aria-label="THE ARCADE Facilitator Program logo"><img src="https://cdn.qwiklabs.com/gOE6tYpISO10qhRcXzNEB9NoUlvIWvJgPrYhLj%2BtlBU%3D" alt="Google Cloud THE ARCADE Facilitator Program badge" loading="lazy" onError={hideMissingLogo}/></span>,
+ cloud:<span className="orgLogo logoImg logo-arcade" aria-label="THE ARCADE Facilitator Program logo"><img src="https://cdn.qwiklabs.com/gOE6tYpISO10qhRcXzNEB9NoUlvIWvJgPrYhLj%2BtlBU%3D" alt="Google Cloud THE ARCADE Facilitator Program badge" loading="lazy" onError={hideMissingLogo}/></span>,
+ aws:<span className="orgLogo logoImg logo-aws" aria-label="Amazon Web Services logo"><img src="https://images.ctfassets.net/ct0aopd36mqt/wp-thumbnail-cd6bca3e0ea12bce10d34b5c73117202/e7dcb00f209227795370c8effc01051d/aws-eyecatch.png?w=640&fm=webp" alt="AWS logo, black lowercase letters with orange arrow" loading="lazy" onError={hideMissingLogo}/></span>,
+ mm:<span className="orgLogo logoImg logo-mm" aria-label="MM Galleri logo"><img src="https://glints-dashboard.oss-ap-southeast-1.aliyuncs.com/profile-picture/7f13fea160d3ddd5835264291344130d.png" alt="MM Galleri logo, black MM with orange triangles" loading="lazy" onError={hideMissingLogo}/></span>,
+ unesa:<span className="orgLogo logoImg logo-unesa" aria-label="UNESA logo"><img src="https://ap2tpi.id/wp-content/uploads/2025/02/member-unesa.png" alt="UNESA Universitas Negeri Surabaya gold emblem" loading="lazy" onError={hideMissingLogo}/></span>,
  icasvi:<span className="orgLogo wordmark-icasvi" aria-label="iCASVi logo">iCAS<span>V</span>i</span>,
- asah:<span className="orgLogo logoImg logo-asah" aria-label="Asah led by Dicoding logo"><img src="https://assets.cdn.dicoding.com/original/commons/logo-asah.png" alt="Asah led by Dicoding logo" loading="lazy"/></span>
+ asah:<span className="orgLogo logoImg logo-asah" aria-label="Asah led by Dicoding logo"><img src="https://assets.cdn.dicoding.com/original/commons/logo-asah.png" alt="Asah led by Dicoding logo" loading="lazy" onError={hideMissingLogo}/></span>
 }
-function renderRoleMeta(period,place,year){
- const months=period.replace(new RegExp('\\s*'+year+'$'),'')
- const details=place.split('·').map(part=>part.trim()).filter(Boolean)
- return <p className="roleMeta" aria-label={period+', '+place}>
-  <strong className="roleMonths">{months}</strong>
-  <span className="roleCapsules">{details.map(detail=><span className="roleCapsule" key={detail}>{detail}</span>)}</span>
- </p>
+function hideMissingLogo(event){
+ event.currentTarget.closest('.orgLogo').hidden=true
 }
 export default function App(){
  const [selected,setSelected]=useState(null)
@@ -144,7 +142,7 @@ export default function App(){
      // Refine must render by default and survive scrolling up and down.
      // About and Experience rise once as whole blocks, no clipped or faded layers.
      gsap.from('.profile',{y:30,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.profile',start:'top 86%',once:true}})
-     document.querySelectorAll('.roles figure').forEach((fig,i)=>{
+     document.querySelectorAll('.careerFeature,.careerRow').forEach((fig,i)=>{
        gsap.from(fig,{y:28,duration:.8,delay:(i%3)*.07,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:fig,start:'top 92%',once:true}})
      })
      gsap.from('.closeout',{y:30,duration:.85,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.closeout',start:'top 88%',once:true}})
@@ -276,13 +274,14 @@ export default function App(){
  <section id="top" className="entrance">
    <div className="intro">
      <p className="eyebrow"><span/>FRONTEND &amp; UI ENGINEER</p>
-     <div className="edition">Portfolio — 2026<br/>Selected works</div>
+     <div className="edition">Portfolio — 2027<br/>Selected works</div>
      <h1><span>Ardli</span> <span>Kafi</span> <span>Murobby</span></h1>
-     <p className="bio">I build web and mobile interfaces for tracking markets, managing work and measuring signals.</p>
+     <p className="bio">I build web and mobile interfaces that help people make sense of live data and act on it.</p>
      <p className="place">Based in Surabaya, Indonesia.</p>
      <div className="actions"><a href="#works">View selected work <span>→</span></a><a href="#about">About me</a></div>
    </div>
    <div className="hall" role="group" aria-label="Selected projects">
+     <div className="lighting" aria-hidden="true">{[1,2,3].map(i=><span key={i}><i/></span>)}</div>
      {projects.slice(0,3).map((p,i)=><button data-enter key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>
        <span className="hallFrame">{i===0?<img src={projectPhotos[i].src} alt={projectPhotos[i].alt}/>:workArt(p.n,null,true)}</span>
        <span className="hallCaption"><small>{p.n}</small><b>{p.title}</b><em>{p.meta}</em></span>
@@ -331,11 +330,11 @@ export default function App(){
   {showAll && <div className="allIndex" aria-label="All projects index">
    {projects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
      onClick={()=>setSelected(p)}>
-    <small>{p.n}</small><strong>{p.title}</strong><span>{p.meta}</span><i aria-hidden="true">↗</i>
+    <small>{p.n}</small><strong>{p.title}</strong><span className="indexMeta">{stackIcons(p.stack)}{p.meta}</span><i aria-hidden="true">↗</i>
    </button>)}
    <div>
     <small>+</small><strong>Puskesmas Reminder</strong>
-    <span>WhatsApp automation · Node.js, Baileys, SQLite, cron · Private project</span></div>
+    <span className="indexMeta">{stackIcons('Node.js · Baileys · SQLite · cron')}WhatsApp automation · Private</span></div>
   </div>}
  </section>
  <section id="process" className="roomWall">
@@ -347,51 +346,71 @@ export default function App(){
   <div className="practice"><small>Tools &amp; disciplines</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
  </section>
  <section id="about" className="roomWall">
-  <header data-enter><small>03&ensp;/&ensp;About</small><h2><span>Behind</span> <span><em>the</em> Work</span></h2></header>
+  <header data-enter><small>03&ensp;/&ensp;About</small><h2>Behind <em>the</em> Work</h2></header>
   <div className="profile" data-enter>
-   <div><h3>Ardli Kafi<br/>Murobby</h3><p>Frontend &amp; UI Engineer<br/>Surabaya, Indonesia</p><a href="#contact">Get in touch&ensp;↗</a></div>
    <figure><div className="mount">{signature()}</div><figcaption>AKM&ensp;/&ensp;Personal monogram</figcaption></figure>
-   <div><p>I move between client work, tools I use every day and mobile research. Each one changes how I think about the next screen.</p>
-   <p>On Calm Trading, market information changes every minute. In StressSight, the user needs to hold still while the camera collects a signal. In both cases, I want people to know what’s happening and when to act.</p>
-   <a href="#experience">Explore my experience&ensp;↓</a></div>
+   <div className="identity">
+    <h3>Ardli Kafi<br/>Murobby</h3>
+    <p>Frontend &amp; UI Engineer<br/>Surabaya, Indonesia</p>
+    <a href="#contact">Get in touch&ensp;↘</a>
+   </div>
+   <div className="bioNote"><p>I design for the moment someone has to make a decision.</p>
+    <p>For Calm Trading, I kept prices updating while visitors read about mentorship. For StressSight, I turned a camera scan into a sequence people can follow, from the first signal to the result.</p>
+    <p>I work across React, TypeScript and Flutter, from sketching the first interaction to testing it on a phone.</p>
+    <div>{[projects[0],projects[2]].map(p=><button key={p.n} aria-haspopup="dialog" onClick={()=>setSelected(p)}>{p.title} ↗</button>)}</div>
+   </div>
   </div>
  </section>
  <section id="experience" className="roomWall">
-  <header data-enter><small>04&ensp;/&ensp;Roles &amp; contributions</small><h2><span>Experience</span></h2></header>
-  <div className="roles">
-   {experience.map(item=><figure data-enter key={item.org}>
-    <div className="print"><small>Nº {item.n} <time>{item.year}</time></small><div className="orgMark">{experienceLogos[item.logo]}</div><strong>{item.org}</strong></div>
-    <figcaption><span className="roleTitle">{item.role}</span><span className="roleYearCapsule">{item.year}</span>{item.badge && <span className="roleBadge">{item.badge}</span>}</figcaption>
-    {renderRoleMeta(item.period,item.place,item.year)}
-    <p className="roleDesc">{item.desc}</p>
-    <p className="roleDetail"><b>What I did</b>{item.did}</p>
-    <p className="roleDetail achievement"><b>Achievement</b>{item.achievement}</p>
-    {item.n==='01' && <aside className="facilitatorStats" aria-label="Facilitator programme statistics">
-     <small>Programme record&ensp;/&ensp;2026</small>
-     <div>
-      <p><strong>20,776</strong><span>Skill badge completions</span></p>
-      <p><strong>5,400+</strong><span>Registrants onboarded</span></p>
-      <p><strong>10,000+</strong><span>Channel members supported</span></p>
-      <p><strong>480</strong><span>Verified participants to milestone</span></p>
+  <header data-enter><small>04&ensp;/&ensp;Roles &amp; contributions</small><h2>Experience</h2></header>
+  <div className="careerFeature">
+    <div className="awardPrint">
+     <div className="awardPaper">
+      <small>Google Skills Arcade <span>2026</span></small>
+      <div className="rank"><em>#</em>1</div>
+      <strong>Facilitator</strong>
+      <small>Program leaderboard</small>
      </div>
-     <a href="https://web-arcade-fasil-ardli.vercel.app" target="_blank" rel="noreferrer">Facilitator guide portal&ensp;↗</a>
-    </aside>}
-   </figure>)}
+    </div>
+    <div className="careerStory">
+     <small>Jul – Sep 2026&ensp; / &ensp;Remote, Indonesia</small>
+     <h3>Google Skills Arcade</h3>
+     <p>I helped learners across Indonesia get through their first cloud labs. When the same questions came up in our channel of over 10,000 members, I built a guide for lab steps, points and rewards.</p>
+     <dl>{[['5,400+','Registrants onboarded'],['480','Learners with 5+ badges'],['20,776','Skill badges completed']].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
+     <a href={projects[10].url} target="_blank" rel="noreferrer">Visit the guide ↗</a>
+     <details className="awardDetails"><summary>Program recognition</summary><p>I finished first on the facilitator leaderboard and received a MacBook as the top facilitator award.</p></details>
+    </div>
+  </div>
+  <div className="careerIndex">
+   {experience.slice(1).map(item=><details className="careerRow" key={item.n}>
+    <summary>
+     <time>{item.period==='Program completed'?item.year:item.period}</time>
+     <span className="careerOrg">{item.org}</span>
+     <span className="careerRole">{item.role}</span><i aria-hidden="true"/>
+    </summary>
+    <div className="careerBody">
+     <div>{experienceLogos[item.logo]}</div>
+     <div><small>{item.place}</small><p>{item.did}</p><p>{item.achievement}</p></div>
+    </div>
+   </details>)}
   </div>
  </section>
  <section id="contact" className="roomWall">
-  <header data-enter><small>05&ensp;/&ensp;Contact</small><h2><span>Let’s Work</span> <span><em>Together</em></span></h2></header>
+  <header data-enter><small>05&ensp;/&ensp;Contact</small></header>
   <div className="closeout" data-enter>
-   <div><h3>Ardli Kafi Murobby</h3><p>Have a web or mobile project in mind? Send me a message on LinkedIn with your scope and timeline.</p></div>
+   <div><h2><span>Let’s work</span> <span><em>together.</em></span></h2>
+    <p>Building a web product or mobile app? Send me your idea, who it’s for and your timeline. I’m also open to frontend roles.</p>
+    <a className="invite" href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer">Start a conversation ↗</a>
+   </div>
    <div className="pass">
-    <div><small>Exhibition ticket&ensp;/&ensp;Admit one</small>
-    <a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-    <a href="https://github.com/ardlikafi" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <div><small>Ardli Kafi Murobby&ensp; / &ensp;Contact</small>
+    <a href="https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b" target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true"/>LinkedIn <span>↗</span></a>
+    <a href="https://github.com/ardlikafi" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true"/>GitHub <span>↗</span></a>
     <small>Frontend &amp; UI Engineer</small></div>
     <aside aria-hidden="true">AKM<div/>01</aside>
    </div>
   </div>
-  <footer><span>© 2026 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">Back to top&ensp;↑</a></footer>
+  <footer><span>© 2027 Ardli Kafi Murobby</span><span>Surabaya, Indonesia</span><a href="#top">Back to top&ensp;↑</a></footer>
  </section>
  {selected && <dialog className="exhibit" ref={ref} aria-labelledby="exhibit-name"
     onCancel={e=>{e.preventDefault();dismiss()}} onClick={e => {if(e.target === ref.current) dismiss()}}>
@@ -408,7 +427,7 @@ export default function App(){
       <div className="projectText">
        <h2 id="exhibit-name">{selected.title}</h2>
        <p className="valueLine">{selected.body}</p><p>{selected.detail}</p>
-       <small>{selected.stack}</small>
+       {stackLogos(selected.stack)}
        {selected.url && <a href={selected.url} target="_blank" rel="noreferrer">{selected.linkLabel} ↗</a>}
        {selected.n==='04' && <a href="https://github.com/ardlikafi/predictive-lead-scoring-for-banking-sales-machine-learning" target="_blank" rel="noreferrer">Model ↗</a>}
       </div>

@@ -32,7 +32,7 @@ export const projects=[
   'Flutter · Supabase · Next.js',github+'Redirect-Page-ConstrAAReport','View redirect code'],
  ['Web Arcade Fasil','Facilitator portal',"Connect lab instructions with points and rewards.","Participants can follow a lab, check how points work and explore rewards from past seasons.",
   "As a facilitator, I turned recurring questions into a self-service guide for the Google Cloud Arcade × Dicoding program. The site pairs tutorials with program rules and FAQs.",
-  'Lab tutorials · Points guide · Q&A','https://web-arcade-fasil-ardli.vercel.app/']
+  'HTML · CSS · JavaScript','https://web-arcade-fasil-ardli.vercel.app/']
 ].map(([title,meta,value,body,detail,stack,url,linkLabel],index)=>({
  n:String(index+1).padStart(2,'0'),title,meta,value,body,detail,stack,url,
  linkLabel:linkLabel||(url?.includes('github.com')?'View repository':'Visit live website')
