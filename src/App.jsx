@@ -352,9 +352,10 @@ export default function App(){
     <a href={downloadCV(id?'ID':'EN')} download><FiFileText aria-hidden="true"/> {t('Download CV (EN)','Unduh CV (ID)')}</a>
    </div>
    <div className="bioNote">
-    <p>{t('I often build tools for problems I run into myself.','Banyak ide proyek saya berawal dari hal yang saya alami sendiri.')}</p>
-    <p>{t('I used to save promising opportunities and forget to follow up. That’s why I built King Ardli Room. Now I can save a link, jot down a note and put it on my calendar in one place.','Dulu saya sering menyimpan tautan lowongan, lalu lupa menindaklanjutinya. Dari situ saya membuat King Ardli Room. Sekarang saya bisa menyimpan tautan, menulis catatan, dan langsung menjadwalkan kapan saya akan melamar.')}</p>
-    <p>{t('For my thesis, I wanted to know what a phone camera could pick up about stress. I learned how to estimate pulse from subtle changes in skin color and track blinks in the same video. That experiment became StressSight.','Saat mengerjakan skripsi, saya penasaran apakah kamera ponsel bisa membantu memperkirakan tingkat stres. Saya belajar membaca perubahan warna kulit untuk memperkirakan denyut nadi dan menghitung kedipan mata dari video yang sama. Hasilnya saya kembangkan menjadi StressSight.')}</p>
+    <p>{t('I’m at my best when there’s something new to figure out.','Saya suka tantangan yang membuat saya belajar hal baru.')}</p>
+    <p>{t('I’m a web and mobile developer based in Surabaya, currently finishing my undergraduate thesis. I work mainly with React, Next.js and Flutter. I’ve also built automation tools and worked on machine learning projects.','Sambil menyelesaikan skripsi, saya mengembangkan website dan aplikasi mobile dengan React, Next.js, dan Flutter. Saya juga mengerjakan proyek otomasi dan machine learning.')}</p>
+    <p>{t('I built Calm Trading for a client who runs a stock trading community. For my thesis, I developed StressSight, an app that estimates pulse using a phone camera. I enjoy learning what each project requires and seeing it through.','Saya membangun situs komunitas saham Calm Trading untuk klien. Untuk proyek skripsi saya, StressSight, saya belajar cara memperkirakan denyut nadi dari perubahan warna kulit yang terekam kamera ponsel.')}</p>
+    <p>{t('As a Google Skills Arcade facilitator, I helped learners work through cloud labs and wrote a guide they could use on their own.','Sebagai fasilitator Google Skills Arcade, saya membantu peserta menyelesaikan latihan cloud dan membuat panduan agar mereka bisa belajar mandiri.')}</p>
    </div>
   </div>
  </section>
