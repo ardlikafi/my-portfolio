@@ -5,68 +5,111 @@ import {t} from './language'
 const entries = [
   ['Beasiswa Pemula Pijak 2027', t('Facilitator','Fasilitator'), t('Late 2026 – Jan 2027','Akhir 2026 – Jan 2027'), 'pijak.svg',
     t('Study Group 2 · 10 Dec 2026','Study Group 2 · 10 Des 2026'),
-    t('I facilitate mentees in the Pijak beginner scholarship program, helping them understand lesson material, follow program instructions and complete assignments on schedule. I also monitor participation, respond to questions and encourage mentees who fall behind so they can finish the full learning sequence. On 10 December 2026, I moderated Pijak Study Group 2 and guided the discussion between the speaker and participants. Mentees who completed all activities are now awaiting the January 2027 announcement about the next stage.',
-      'Saya mendampingi mentee dalam program Beasiswa Pemula Pijak, membantu mereka memahami materi, mengikuti arahan program, dan menyelesaikan tugas sesuai jadwal. Saya juga memantau partisipasi, menjawab pertanyaan, serta menyemangati mentee yang tertinggal agar dapat menuntaskan seluruh rangkaian pembelajaran. Pada 10 Desember 2026, saya memoderatori Study Group Pijak nomor 2 dan memandu diskusi antara narasumber dan peserta. Mentee yang menyelesaikan seluruh rangkaian kini menunggu pengumuman tahap berikutnya pada Januari 2027.')],
-  ['MM Galleri', t('Software Engineering Intern','Magang Software Engineering'), t('Feb–May 2026','Feb–Mei 2026'), 'mm.webp',
+    [
+      t('Help participants work through lessons, interpret assignment instructions and plan around deadlines.','Mendampingi peserta memahami materi, membahas petunjuk tugas, dan menyusun jadwal pengerjaan.'),
+      t('Track participation, answer questions and follow up with learners who fall behind.','Memantau keaktifan peserta, menjawab pertanyaan, dan menghubungi peserta yang tertinggal.'),
+      t('Moderated Pijak Study Group 2 on 10 December 2026, guiding the discussion between the speaker and participants.','Memandu diskusi dan tanya jawab antara pemateri dan peserta pada Study Group 2 Pijak, 10 Desember 2026.'),
+    ]],
+  ['MM Galleri', t('Software Engineering Intern','Magang Pengembangan Perangkat Lunak'), t('Feb–May 2026','Feb–Mei 2026'), 'mm.webp',
     t('On site · Sidoarjo','Di kantor · Sidoarjo'),
-    t('I contributed to the maintenance and support of an internal operational system used in a corporate enterprise environment. I worked with legacy C++ code based on the C++03 standard, assisted with debugging and routine software maintenance, and verified system workflows against day-to-day operational needs. The role required me to understand existing business processes and a large established codebase before making changes, then collaborate with the technical team to resolve issues without disrupting daily operations.',
-      'Saya berkontribusi dalam pemeliharaan dan dukungan sistem operasional internal di lingkungan perusahaan. Saya bekerja dengan kode C++ lama berbasis standar C++03, membantu debugging dan pemeliharaan rutin, serta memverifikasi alur sistem terhadap kebutuhan operasional harian. Peran ini menuntut saya memahami proses bisnis dan struktur kode lama yang sudah besar sebelum melakukan perubahan, lalu berkolaborasi dengan tim teknis untuk menyelesaikan kendala tanpa mengganggu operasional harian.')],
+    [
+      t('Helped maintain the C++03 system that staff used for daily operations.','Membantu merawat sistem internal berbasis C++03 yang digunakan staf sehari-hari.'),
+      t('Traced how staff used each workflow and followed the corresponding code paths before making changes.','Mempelajari alur kerja staf dan menelusuri bagian kode yang terkait sebelum melakukan perubahan.'),
+      t('Investigated bugs with the engineering team and checked fixes against the tasks staff needed to complete.','Menelusuri penyebab bug bersama tim teknis dan menguji perbaikan berdasarkan pekerjaan rutin staf.'),
+    ]],
   ['Google Skills Arcade 2026', t('Facilitator','Fasilitator'), t('Jul–Sep 2026','Jul–Sep 2026'), 'google-cloud-arcade-facilitator.svg',
     t('Remote · Indonesia','Daring · Indonesia'),
-    t('I facilitated Google Skills Arcade 2026 for around three months, starting participant outreach before official registration opened and preparing learners to activate their GEAR and Google Skills accounts. I managed more than a dozen WhatsApp groups, answered questions at high volume and built a self-service guide website so participants could find lab instructions and program information independently. The program onboarded more than 5,400 registrants, supported a community channel of over 10,000 members and recorded 20,776 skill-badge completions. I finished first on the facilitator leaderboard, with 480 participants verified as reaching the program target of at least five badges.',
-      'Saya menjadi fasilitator Google Skills Arcade 2026 selama kurang lebih tiga bulan, memulai promosi sebelum pendaftaran resmi dibuka dan membantu peserta menyiapkan akun GEAR serta Google Skills. Saya mengelola belasan grup WhatsApp, menjawab pertanyaan dalam volume tinggi, dan membuat website panduan mandiri agar peserta dapat menemukan instruksi lab serta informasi program secara independen. Program ini menjangkau lebih dari 5.400 pendaftar, mendukung kanal komunitas berisi lebih dari 10.000 anggota, dan mencatat 20.776 penyelesaian skill badge peserta. Saya menempati peringkat pertama klasemen fasilitator, dengan 480 peserta terverifikasi mencapai target program minimal lima badge.')],
+    [
+      t('Started outreach before registration opened and helped participants activate their GEAR and Google Skills accounts.','Mengenalkan program sebelum pendaftaran dibuka dan membantu peserta mengaktifkan akun GEAR serta Google Skills.'),
+      t('Managed more than a dozen WhatsApp groups and built a guide to answer recurring questions about labs, points and rewards.','Mengelola lebih dari 12 grup WhatsApp dan membuat situs panduan untuk menjawab pertanyaan yang sering muncul seputar lab, poin, dan hadiah.'),
+      t('The program drew over 5,400 registrations. Our community channel had more than 10,000 members.','Program ini menarik lebih dari 5.400 pendaftar. Kanal komunitas kami memiliki lebih dari 10.000 anggota.'),
+      t('Ranked first among facilitators. Participants earned 20,776 skill badges in total, and 480 met the verified target of at least five badges each.','Meraih peringkat pertama di antara para fasilitator. Peserta memperoleh total 20.776 skill badge. Sebanyak 480 peserta terverifikasi meraih sedikitnya lima badge per orang.'),
+    ]],
   ['Pondok Pesantren Putri KH. Ahmad Basthomi', t('Full-Stack Web Developer · Community Service','Full-Stack Web Developer · Pengabdian Masyarakat'), t('Feb–Oct 2025','Feb–Okt 2025'), 'unesa.webp',
     t('UNESA community service · Nganjuk','Pengabdian masyarakat UNESA · Nganjuk'),
-    t('I joined a UNESA faculty community-service team led by lecturers to build a web-based admission system for Pondok Pesantren Putri KH. Ahmad Basthomi in Loceret, Nganjuk. I worked collaboratively with a teammate, taking turns across the Laravel frontend and backend rather than owning either layer alone. Together, we built the experience and supporting system logic for prospective students, guardians and administrative staff. The system supports structured online registration, digital document submission, data validation and registration monitoring, replacing a manual process that was slow and vulnerable to recording errors. The live system is available at pesantrenputrikhbasthomi.com and was designed to improve administrative efficiency, transparency and access for applicants outside the area.',
-      'Saya bergabung dalam tim pengabdian masyarakat Fakultas Vokasi UNESA yang dipimpin dosen untuk membangun sistem pendaftaran santri baru berbasis web bagi Pondok Pesantren Putri KH. Ahmad Basthomi di Loceret, Nganjuk. Saya bekerja kolaboratif bersama seorang teman dengan bergantian menangani frontend dan backend Laravel, bukan mengerjakan salah satu lapisan sendirian. Bersama-sama, kami membangun pengalaman pengguna dan logika sistem pendukungnya untuk calon santri, wali santri, dan staf administrasi. Sistem ini mendukung pendaftaran daring yang terstruktur, pengunggahan dokumen digital, validasi data, dan pemantauan pendaftaran untuk menggantikan proses manual yang lambat serta rentan kesalahan pencatatan. Sistemnya dapat diakses di pesantrenputrikhbasthomi.com dan dirancang untuk meningkatkan efisiensi administrasi, transparansi, serta akses bagi pendaftar dari luar daerah.')],
-  ['Basaraga Gym · UNESA Science Center', t('Backend Laravel Developer','Backend Developer Laravel'), '2025', 'unesa.webp',
+    [
+      t('Joined a faculty-led community project at UNESA to move admissions online for a boarding school in Loceret, Nganjuk.','Bergabung dalam tim pengabdian masyarakat Fakultas Vokasi UNESA yang dipimpin dosen untuk membantu pesantren di Loceret, Nganjuk, membuka pendaftaran santri secara daring.'),
+      t('Shared frontend and backend development in Laravel with one teammate.','Bergantian menangani frontend dan backend Laravel bersama satu rekan tim.'),
+      t('Built forms so applicants and guardians could register and upload documents from outside the area.','Membuat formulir agar calon santri dan wali dari luar daerah bisa mendaftar dan mengunggah berkas dari rumah.'),
+      t('Gave staff a way to validate submissions and track each application in one place, replacing manual records.','Menyediakan fitur bagi staf untuk memeriksa berkas dan memantau status setiap pendaftar sebagai pengganti pencatatan manual.'),
+      t('pesantrenputrikhbasthomi.com','pesantrenputrikhbasthomi.com'),
+    ]],
+  ['Basaraga Gym · UNESA Science Center', t('Backend Laravel Developer','Pengembang Backend Laravel'), '2025', 'unesa.webp',
     t('Laravel API · Flutter mobile app','API Laravel · Aplikasi seluler Flutter'),
-    t('I developed Laravel backend features for Basaraga Gym, a fitness application connected to the UNESA Science Center environment. My work included master data and API functionality for coaches, exercise programs and exercise details, supporting both the Laravel dashboard and the Flutter mobile application. I structured the backend so mobile clients could consume consistent exercise and coaching data through APIs, while administrators could manage the underlying content from the dashboard. The work was tracked through Trello cards with Laravel labels and completed as part of the application development workflow.',
-      'Saya mengembangkan fitur backend Laravel untuk Basaraga Gym, aplikasi kebugaran yang terhubung dengan lingkungan Science Center UNESA. Pekerjaan saya mencakup data master dan fungsi API untuk coach, program exercise, dan detail exercise, yang mendukung dashboard Laravel serta aplikasi seluler Flutter. Saya menyusun backend agar aplikasi mobile dapat mengambil data exercise dan coaching secara konsisten melalui API, sementara pengelola dapat mengatur kontennya dari dashboard. Pekerjaan ini dikelola melalui kartu Trello berlabel Laravel dan diselesaikan sebagai bagian dari alur pengembangan aplikasi.')],
+    [
+      t('Built Laravel APIs for coach profiles, training programs and individual exercises.','Membuat API Laravel untuk profil pelatih, program latihan, dan rincian setiap gerakan.'),
+      t('Connected the Flutter app to the same data that administrators manage through the Laravel dashboard.','Menghubungkan aplikasi Flutter dengan data yang dikelola admin melalui dasbor Laravel.'),
+      t('Tracked backend tasks on the team’s Trello board.','Mencatat perkembangan pekerjaan backend di Trello bersama tim.'),
+    ]],
   ['Google Cloud Arcade 2025', t('Facilitator','Fasilitator'), 'Jul–Sep 2025', 'google-cloud-arcade-facilitator.svg',
     t('Remote · Indonesia','Daring · Indonesia'),
-    t('I guided learners through hands-on Google Cloud labs remotely, explained program requirements and helped participants troubleshoot exercises when they were blocked. I answered recurring questions, directed participants to the right resources and kept them moving toward badge and milestone targets. This was my first season as a facilitator after previously joining as a participant, and I finished seventh on the facilitator leaderboard. The experience shaped the more proactive community and self-service approach I used when I returned in 2026.',
-      'Saya memandu peserta menyelesaikan praktik Google Cloud secara daring, menjelaskan ketentuan program, dan membantu mereka mengatasi kendala latihan. Saya menjawab pertanyaan yang berulang, mengarahkan peserta ke sumber yang tepat, dan menjaga progres mereka menuju target badge serta milestone. Ini adalah musim pertama saya sebagai fasilitator setelah sebelumnya mengikuti program sebagai peserta, dan saya menempati peringkat ketujuh klasemen fasilitator. Pengalaman tersebut membentuk pendekatan komunitas dan layanan mandiri yang lebih proaktif saat saya kembali pada 2026.')],
+    [
+      t('Returned as a first-time facilitator after taking part as a learner. Ranked seventh on the facilitator leaderboard.','Setelah mengikuti program sebagai peserta, saya kembali sebagai fasilitator dan meraih peringkat ketujuh pada kesempatan pertama.'),
+      t('Explained badge requirements and helped participants troubleshoot Google Cloud labs remotely.','Menjelaskan syarat perolehan badge dan membantu peserta mengatasi kendala saat mengerjakan lab Google Cloud secara daring.'),
+      t('Recurring questions from this season helped me decide what to cover in the guide I built in 2026.','Pertanyaan yang sering muncul selama periode ini menjadi dasar panduan yang saya buat pada 2026.'),
+    ]],
   ['Universitas Negeri Surabaya', t('Digital Content & Web Support Volunteer','Relawan Konten Digital dan Web'),t('Feb–Oct 2024','Feb–Okt 2024'),'unesa.webp',
-    t('Hybrid · Surabaya','Hibrida · Surabaya'),
-    t('I provided digital content management and web platform support for the D4 Informatics Management study program and its academic journal. I updated and published articles and announcements on the official study-program website, then customized and maintained the layout of Jurnal Manajemen Informatika using Open Journal Systems (OJS). I coordinated with faculty administrators to ensure academic publications and public information were displayed correctly, remained accessible and followed the needs of each platform.',
-      'Saya mengelola konten digital dan mendukung platform web Program Studi D4 Manajemen Informatika beserta jurnal akademiknya. Saya memperbarui dan menerbitkan artikel serta pengumuman di website resmi program studi, lalu menyesuaikan dan memelihara tampilan Jurnal Manajemen Informatika menggunakan Open Journal Systems (OJS). Saya berkoordinasi dengan pengelola fakultas agar publikasi akademik dan informasi publik tampil dengan benar, mudah diakses, dan sesuai kebutuhan masing-masing platform.')],
+    t('Hybrid · Surabaya','Daring dan luring · Surabaya'),
+    [
+      t('Published articles and announcements on the website for UNESA’s D4 Informatics Management program.','Memperbarui dan menerbitkan artikel serta pengumuman di situs Prodi D4 Manajemen Informatika UNESA.'),
+      t('Maintained the layout of Jurnal Manajemen Informatika in Open Journal Systems (OJS).','Menata dan merawat tampilan Jurnal Manajemen Informatika di Open Journal Systems (OJS).'),
+      t('Worked with faculty administrators to check that readers could access articles and announcements on both sites.','Bersama pengelola fakultas, memeriksa tampilan dan akses pembaca ke publikasi di kedua situs.'),
+    ]],
   ['1st ICASVI', t('Moderator Assistant','Asisten Moderator'),t('Aug 2024','Agu 2024'),'icasvi.svg',
     t('On site · Surabaya','Di lokasi · Surabaya'),
-    t('I served as a moderator assistant for hybrid parallel sessions at the first International Conference on Aligning Sustainability with Vocational Innovations. I assisted faculty reviewers and session chairs during participant research presentations, managed presentation timing as timekeeper, and recorded important notes and scores during question-and-answer sessions. I also helped operate the hybrid room, coordinate onsite presenters and manage presentation video playback for virtual participants so both audiences could follow the session smoothly.',
-      'Saya menjadi asisten moderator pada sesi paralel hibrida International Conference on Aligning Sustainability with Vocational Innovations pertama. Saya membantu reviewer fakultas dan ketua sesi selama presentasi riset peserta, mengatur waktu presentasi sebagai timekeeper, serta mencatat poin penting dan nilai selama sesi tanya jawab. Saya juga membantu mengoperasikan ruang hibrida, mengoordinasikan presenter luring, dan mengelola pemutaran video presentasi bagi peserta virtual agar kedua audiens dapat mengikuti sesi dengan lancar.')],
+    [
+      t('Assisted session chairs and faculty reviewers during hybrid research presentations at the first International Conference on Aligning Sustainability with Vocational Innovations.','Mendampingi ketua sesi dan penelaah dalam sesi paralel pada International Conference on Aligning Sustainability with Vocational Innovations pertama.'),
+      t('Kept presentations on schedule and recorded scores and key points during the Q&A.','Mengatur waktu presentasi serta mencatat nilai dan poin penting selama sesi tanya jawab.'),
+      t('Coordinated speakers in the room and played recorded presentations for remote participants.','Mengoordinasikan pemateri di lokasi dan memutar rekaman presentasi untuk peserta daring.'),
+    ]],
   ['Asah led by Dicoding',t('Machine Learning Track','Jalur Machine Learning'),t('Aug 2025 – Jan 2026','Agu 2025 – Jan 2026'),'asah.webp',
     t('Coursework · Online','Pelatihan · Daring'),
-    t('I completed the Asah led by Dicoding Machine Learning track in association with Accenture and graduated in full. The 924-hour program covered Python, artificial intelligence fundamentals, machine learning, deep learning, building machine-learning systems, soft skills and a 250-hour capstone. I finished with an average score of 90.58, an A in every component, 100% required-session attendance and a capstone score of 94. In team A25-CS083, I worked as a machine-learning engineer on Predictive Lead Scoring for banking sales, including leakage-aware feature selection and ROC AUC evaluation.',
-      'Saya menyelesaikan jalur Machine Learning Asah led by Dicoding bersama Accenture dan dinyatakan lulus penuh. Program 924 jam ini mencakup Python, dasar artificial intelligence, machine learning, deep learning, membangun sistem machine learning, soft skills, dan capstone 250 jam. Saya lulus dengan nilai rata-rata 90,58, nilai A pada seluruh komponen, kehadiran sesi wajib 100%, dan nilai capstone 94. Di tim A25-CS083, saya berperan sebagai machine learning engineer untuk Predictive Lead Scoring penjualan perbankan, termasuk pemilihan fitur yang sadar kebocoran data dan evaluasi ROC AUC.')],
+    [
+      t('Completed 924 hours of training with Dicoding and Accenture, including Python, AI, deep learning, ML systems and professional skills.','Menuntaskan pelatihan 924 jam bersama Dicoding dan Accenture yang mencakup Python, dasar AI, deep learning, pengembangan sistem machine learning, dan keterampilan profesional.'),
+      t('Earned an A in every component, averaged 90.58 and attended every required session.','Meraih nilai A di setiap komponen dengan rata-rata 90,58 dan mengikuti seluruh sesi wajib.'),
+      t('Worked as the machine learning engineer on team A25-CS083 for a 250-hour banking project that scored 94.','Bertugas sebagai machine learning engineer di tim A25-CS083. Proyek akhir selama 250 jam di bidang perbankan ini mendapat nilai 94.'),
+      t('Excluded call duration from the model because it is unknown when sales teams rank prospects. Evaluated the model using ROC AUC.','Mengeluarkan durasi telepon dari data pelatihan karena tim penjualan harus menentukan prioritas sebelum menelepon. Saya mengevaluasi model dengan ROC AUC.'),
+    ]],
   ['IDCamp 2023',t('Machine Learning Developer · Intermediate','Machine Learning Developer · Menengah'),'2023–2024','idcamp.svg',
     t('Indosat Ooredoo Hutchison · Dicoding','Indosat Ooredoo Hutchison · Dicoding'),
-    t('I completed the Intermediate level of the Machine Learning Developer learning path in IDCamp 2023, the digital scholarship program by Indosat Ooredoo Hutchison delivered with Dicoding. I finished the intermediate classes on schedule and received the program certificate in March 2024. This was an early foundation for my later work in data preparation, model training and evaluation, before I continued into Asah and applied machine learning in a banking capstone.',
-      'Saya menyelesaikan level Menengah pada alur Machine Learning Developer IDCamp 2023, program beasiswa digital Indosat Ooredoo Hutchison bersama Dicoding. Saya menuntaskan kelas menengah tepat waktu dan menerima sertifikat program pada Maret 2024. Pengalaman ini menjadi fondasi awal untuk pekerjaan saya berikutnya dalam penyiapan data, pelatihan model, dan evaluasi, sebelum melanjutkan ke Asah dan menerapkan machine learning pada capstone perbankan.')],
+    [
+      t('Completed the intermediate Machine Learning Developer track on schedule through the Indosat Ooredoo Hutchison scholarship with Dicoding.','Menuntaskan kelas Machine Learning Developer tingkat menengah tepat waktu melalui beasiswa Indosat Ooredoo Hutchison bersama Dicoding.'),
+      t('Received my certificate in March 2024. I later applied the data preparation, training and evaluation skills to a banking project at Asah.','Menerima sertifikat pada Maret 2024. Teknik menyiapkan data, melatih model, dan mengevaluasi hasilnya kemudian saya gunakan dalam proyek perbankan di Asah.'),
+    ]],
   ['IDCamp 2024 · Cisco Networking Academy',t('Cybersecurity Essentials · Intermediate','Cybersecurity Essentials · Menengah'),'2024','cisco.svg',
     t('Selected among the top 120 candidates','Terpilih di antara 120 kandidat terbaik'),
-    t('I was selected from hundreds of applicants as one of the top 120 candidates for the intermediate Cybersecurity Essentials class in IDCamp 2024 with Cisco Networking Academy, as part of preparation for prospective cybersecurity facilitators. I continued into Cisco learning covering cybersecurity fundamentals, networking basics, network devices and initial configuration, and the Junior Cybersecurity Analyst career path. I was not selected for the Expert level, so this entry represents intermediate training and verified Cisco badges rather than a facilitator appointment.',
-      'Saya terpilih dari ratusan pendaftar sebagai salah satu dari 120 kandidat terbaik untuk kelas menengah Cybersecurity Essentials IDCamp 2024 bersama Cisco Networking Academy, sebagai persiapan calon fasilitator cyber security. Saya melanjutkan pembelajaran Cisco yang mencakup dasar cyber security, networking basics, perangkat jaringan dan konfigurasi awal, serta jalur Junior Cybersecurity Analyst. Saya tidak terpilih ke level Expert, jadi entri ini menunjukkan pelatihan menengah dan badge Cisco terverifikasi, bukan penunjukan sebagai fasilitator.')],
-  ['Microsoft Learn',t('Verified learning profile','Profil pembelajaran terverifikasi'),'2024–2026','microsoft.svg',
+    [
+      t('Selected from hundreds of applicants for intermediate Cybersecurity Essentials training for prospective facilitators.','Terpilih dari ratusan pendaftar untuk mengikuti pelatihan Cybersecurity Essentials tingkat menengah bagi calon fasilitator.'),
+      t('Studied network fundamentals, device configuration and security through Cisco Networking Academy.','Mempelajari dasar jaringan, konfigurasi perangkat, dan keamanan siber di Cisco Networking Academy.'),
+      t('Continued along the Junior Cybersecurity Analyst learning path and earned verified Cisco badges.','Melanjutkan pelatihan di jalur Junior Cybersecurity Analyst dan memperoleh badge resmi Cisco.'),
+    ]],
+  ['Microsoft Learn',t('Verified learning profile','Profil Microsoft Learn'),'2024–2026','microsoft.svg',
     t('133 badges · 32 trophies · Level 11','133 badge · 32 trofi · Level 11'),
-    t('My Microsoft Learn profile records 133 badges, 32 trophies and Level 11 progress across cloud, artificial intelligence, data and developer learning paths. I use the profile as a public record of structured self-learning alongside Dicoding, IDCamp, Cisco and Google Cloud training. The profile is available at learn.microsoft.com/en-gb/users/ARDLIKAFIMUROBBY-4441.',
-      'Profil Microsoft Learn saya mencatat 133 badge, 32 trofi, dan progres Level 11 pada jalur pembelajaran cloud, artificial intelligence, data, dan pengembangan perangkat lunak. Saya memakai profil ini sebagai catatan publik pembelajaran mandiri terstruktur yang melengkapi pelatihan Dicoding, IDCamp, Cisco, dan Google Cloud. Profilnya dapat dibuka di learn.microsoft.com/en-gb/users/ARDLIKAFIMUROBBY-4441.')],
+    [
+      t('Studied cloud computing, AI, data and software development through self-paced modules.','Mempelajari komputasi awan, AI, pengolahan data, dan pengembangan perangkat lunak secara mandiri melalui modul Microsoft Learn.'),
+      t('learn.microsoft.com/en-gb/users/ARDLIKAFIMUROBBY-4441','learn.microsoft.com/en-gb/users/ARDLIKAFIMUROBBY-4441'),
+    ]],
   ['Google Skills',t('Google Cloud learning profile','Profil pembelajaran Google Cloud'),'2025–2026','google-cloud.svg',
     t('91 badges · 7,127 points · Gold League','91 badge · 7.127 poin · Gold League'),
-    t('My public Google Skills profile records 91 earned badges and 7,127 points in Gold League. The learning path covers Google Cloud infrastructure, networking and security, BigQuery and data analytics, Gemini and Document AI, multimodal vector search, serverless applications with Cloud Run and Firebase, App Engine deployment, CI/CD pipelines, Kubernetes and website development on Google Cloud. This profile is the fuller record of my recent hands-on Google Cloud practice, separate from the older Google Cloud badges collected on Credly. Profile: skills.google/public_profiles/2d78ccef-3ccc-4cc6-aa0f-77c14c883bc0. Related AWS, Google Cloud and Cisco credentials are also verified on Credly at credly.com/users/ardli-kafi-murobby.',
-      'Profil publik Google Skills saya mencatat 91 badge yang diraih dan 7.127 poin di Gold League. Jalur pembelajarannya mencakup infrastruktur, jaringan, dan keamanan Google Cloud, BigQuery dan analitik data, Gemini dan Document AI, multimodal vector search, aplikasi serverless dengan Cloud Run dan Firebase, deployment App Engine, pipeline CI/CD, Kubernetes, dan pengembangan website di Google Cloud. Profil ini adalah catatan yang lebih lengkap untuk praktik Google Cloud terbaru saya, terpisah dari badge Google Cloud lama yang terkumpul di Credly. Profil: skills.google/public_profiles/2d78ccef-3ccc-4cc6-aa0f-77c14c883bc0. Kredensial AWS, Google Cloud, dan Cisco terkait juga terverifikasi di Credly pada credly.com/users/ardli-kafi-murobby.')]
+    [
+      t('Practiced configuring Google Cloud infrastructure, networking and security.','Berlatih menyiapkan infrastruktur, jaringan, dan keamanan di Google Cloud.'),
+      t('Explored data analysis with BigQuery, document processing with Document AI, Gemini and multimodal vector search.','Mempelajari analisis data dengan BigQuery, pengolahan dokumen dengan Document AI, penggunaan Gemini, serta pencarian vektor multimodal.'),
+      t('Worked through labs on web development, Cloud Run, Firebase, App Engine, CI/CD and Kubernetes.','Mengerjakan lab pengembangan web, Cloud Run, Firebase, App Engine, CI/CD, dan Kubernetes.'),
+      t('skills.google/public_profiles/2d78ccef-3ccc-4cc6-aa0f-77c14c883bc0','skills.google/public_profiles/2d78ccef-3ccc-4cc6-aa0f-77c14c883bc0'),
+      t('credly.com/users/ardli-kafi-murobby','credly.com/users/ardli-kafi-murobby'),
+    ]],
 ]
 
-function linkify(text){
-  const parts=text.split(/((?:learn\.microsoft\.com|skills\.google|credly\.com|pesantrenputrikhbasthomi\.com)[^\s]*)/g)
-  return parts.map((part,i)=>/^(learn\.microsoft\.com|skills\.google|credly\.com|pesantrenputrikhbasthomi\.com)/.test(part)
-    ? <a key={i} href={'https://'+part.replace(/[.]$/,'')} target="_blank" rel="noreferrer">{part.replace(/[.]$/,'')}</a>
-    : part)
+const sources = {
+  'pesantrenputrikhbasthomi.com': t('Admissions website','Situs pendaftaran santri'),
+  'learn.microsoft.com': t('Microsoft Learn profile','Profil Microsoft Learn'),
+  'skills.google': t('Google Skills profile','Profil Google Skills'),
+  'credly.com': t('AWS, Google Cloud and Cisco credentials','Sertifikat AWS, Google Cloud, dan Cisco')
 }
 
 export default function CareerIndex(){
   const [active,setActive] = useState(history.state?.view?.job ?? null)
-  const outcomes = [t('In progress','Berlangsung'),null,t('Ranked 1st','Peringkat ke-1'),null,null,t('Ranked 7th','Peringkat ke-7'),null,null,t('Graduated in full','Lulus penuh'),t('Completed','Selesai'),t('Top 120','120 terbaik'),null,null]
+  const outcomes = [t('In progress','Berlangsung'),null,t('Ranked 1st','Peringkat ke-1'),null,null,t('Ranked 7th','Peringkat ke-7'),null,null,t('Graduated','Lulus'),t('Completed','Selesai'),t('Top 120','120 terbaik'),null,null]
   return <div className="careerIndex">
     {entries.map(([org,role,date,logo,place,description],i)=>{
       const expanded = active===i
@@ -89,7 +132,14 @@ export default function CareerIndex(){
         <div id={'detail-'+i} role="region" aria-labelledby={'job-'+i} aria-hidden={!expanded} className="jobPanel">
           <div><div className="jobContent">
             <div className="jobLocation"><small>{place}</small></div>
-            <p>{linkify(description)}</p>
+            <ul className="careerPoints">
+              {description.map(point=>{
+                const label=sources[point.split('/')[0]]
+                return <li key={point}>{label
+                  ? <a href={'https://'+point} tabIndex={expanded?0:-1} target="_blank" rel="noreferrer">{label}</a>
+                  : point}</li>
+              })}
+            </ul>
           </div></div>
         </div>
       </div>

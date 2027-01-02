@@ -2,8 +2,8 @@ import {id} from './language'
 import {catalog} from './projects'
 export const projects=catalog(id)
 export const phasesID=[
- ['Pahami','Apa yang perlu dilakukan orang pada kunjungan pertama? Di Calm Trading, mereka ingin melihat harga pasar dan memahami program mentoring.','Riset / cakupan'],
- ['Rancang','Saya merancang layar pertama beserta langkah selanjutnya. Untuk pemindaian, saya mulai dari cara memosisikan wajah hingga cara membaca hasil.','Tata letak / interaksi'],
- ['Bangun','Saya menghubungkan tampilan dengan data. Di King Ardli Room, Supabase menyinkronkan perubahan di setiap sesi yang terbuka.','Kode / integrasi'],
- ['Uji','Saya menguji layar kecil, navigasi keyboard, dan kondisi tanpa data. Riwayat kosong perlu memberi petunjuk cara memulai pemindaian.','Uji / aksesibilitas']
+ ['Pahami', 'Untuk Calm Trading, saya mulai dari dua pertanyaan. Harga saham apa yang ingin dilihat pengunjung? Bagaimana mereka bisa mendaftar mentoring?', 'Kebutuhan pengguna'],
+ ['Eksplorasi', 'Untuk StressSight, saya mencari cara mengukur denyut nadi dan menghitung kedipan mata dari satu rekaman kamera ponsel.', 'Uji coba awal'],
+ ['Bangun', 'Di King Ardli Room, saya memakai Supabase agar catatan yang saya ubah di laptop langsung diperbarui di ponsel.', 'Pengembangan'],
+ ['Uji', 'Saya mencoba navigasi dengan keyboard dan memeriksa tampilan di layar kecil. Saat riwayat masih kosong, apakah pengguna tahu cara memulai pemindaian?', 'Pengujian dan aksesibilitas'],
 ]

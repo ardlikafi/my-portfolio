@@ -38,10 +38,10 @@ function useMotionLayer(projectOpen){
 }
 
 const phases = id?phasesID:[
- ['Discover','What should someone be able to do on their first visit? For Calm Trading, that means finding the market view and understanding the mentorship offer.','Research / scope'],
- ['Design','I sketch the first screen and the next action together. For a camera scan, positioning the face comes before reading the results.','Layout / interaction'],
- ['Build','I connect each view to its data. In King Ardli Room, Supabase keeps the workspace in sync as records change.','Frontend / integration'],
- ['Refine','I check narrow screens, keyboard navigation and missing data. A blank scan history needs a clear way to start.','Testing / accessibility']
+ ['Understand', 'For Calm Trading, I started with two questions. What prices do visitors want to check, and how do they sign up for mentoring?', 'Research & scope'],
+ ['Explore', 'For StressSight, I explored how to measure pulse and track blinks from a single video recorded on a phone.', 'Prototyping'],
+ ['Build', 'I built King Ardli Room so I could edit a note on one device and see the change on another without refreshing the page.', 'Development'],
+ ['Test', 'I try the keyboard, check smaller screens and look for dead ends. Can a first-time user start a scan when their history is still empty?', 'Accessibility & testing'],
 ]
 const phaseIcons=[FiSearch,FiPenTool,FiCode,FiRefreshCw]
 const tools=[
@@ -265,13 +265,13 @@ export default function App(){
    <a href="#works">{t('Work','Karya')}</a>
    <a href="#process">{t('Process','Proses')}</a><a href="#about">{t('About','Profil')}</a><a href="#experience">{t('Experience','Pengalaman')}</a><a href="#contact">{t('Contact','Kontak')}</a>
   </div>
-  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>{t('Open to work','Siap bekerja')}</span><a className="lang" onClick={switchLanguage} href={(id?'/':'/id')+(room?'#'+room:'')} hrefLang={id?'en':'id'} lang={id?'en':'id'} aria-label={t('EN / ID — Bahasa Indonesia','EN / ID — English')}><b>EN</b> / <b>ID</b></a></p>
+  <p className="availability"><span className="availabilityCapsule"><i className="dot" aria-hidden="true"/>{t('Open to projects','Terbuka untuk proyek')}</span><a className="lang" onClick={switchLanguage} href={(id?'/':'/id')+(room?'#'+room:'')} hrefLang={id?'en':'id'} lang={id?'en':'id'} aria-label={t('EN / ID — Bahasa Indonesia','EN / ID — English')}><b>EN</b> / <b>ID</b></a></p>
  </nav>
  <section id="top" className="entrance">
    <div className="intro">
      <p className="eyebrow"><span/>Web &amp; Mobile Developer</p>
      <h1><span>Ardli</span> <span>Kafi</span> <span>Murobby</span></h1>
-     <p className="bio">{t('I build websites and mobile apps, from live market feeds to camera-based research tools.','Saya membuat situs dan aplikasi seluler, dari pemantau pasar saham hingga alat riset berbasis kamera.')}</p>
+     <p className="bio">{t('I build websites and mobile apps, including a site for stock traders and a research app that uses a phone camera.','Saya membuat website dan aplikasi mobile, termasuk situs komunitas saham dan aplikasi riset yang memakai kamera ponsel.')}</p>
      <div className="actions">
       <a href="#works">{t('Explore projects','Lihat proyek')} <FiArrowDown aria-hidden="true"/></a>
       <a href="#contact">{t('Get in touch','Hubungi saya')}</a>
@@ -320,7 +320,7 @@ export default function App(){
    <span /></div>
   <button type="button" className="viewAll" aria-expanded={showAll}
     onClick={()=>setShowAll(v=>!v)}>
-    {showAll?t('Hide project index','Tutup indeks'):t('View all projects','Lihat semua proyek')} <FiChevronDown aria-hidden="true"/>
+    {showAll?t('Show fewer projects','Tampilkan lebih sedikit'):t('View all projects','Lihat semua proyek')} <FiChevronDown aria-hidden="true"/>
   </button>
   {showAll && <><div className="allIndex" aria-label={t('All projects index','Indeks proyek')}>
    {projects.map(p=><button key={p.n} type="button" aria-haspopup="dialog"
@@ -329,7 +329,7 @@ export default function App(){
    </button>)}
   </div>
   <aside className="privateWork">
-    <small>{t('Additional private work','Proyek privat tambahan')}</small>
+    <small>{t('Internal project','Proyek internal')}</small>
     <strong>Puskesmas Reminder</strong>
     <span className="indexMeta">{stackIcons('Node.js · Baileys · SQLite · cron')}{t('WhatsApp automation · No public demo','Otomasi WhatsApp · Tanpa demo publik')}</span>
   </aside></>}
@@ -340,7 +340,7 @@ export default function App(){
   </header>
   <div className="steps">{phases.map(([title,body,label],i)=>{const PhaseIcon=phaseIcons[i];return <article data-enter key={title}><small>{t('Phase','Tahap')}&ensp;/&ensp;0{i+1}</small><span className="phaseIcon"><PhaseIcon aria-hidden="true"/></span><em>0{i+1}</em><h3>{title}</h3><p>{body}</p><span className="phaseRule" aria-hidden="true"/><small>{label}</small></article>})}</div>
   <Expertise open={setSelected}/>
-  <div className="practice"><small>{t('Tools & disciplines','Perangkat dan keahlian')}</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
+  <div className="practice"><small>{t('Tools I use','Teknologi yang saya gunakan')}</small><div className="toolViewport"><div className="toolTrack">{[...tools,...tools].map(([t,Icon,color],i)=><strong className="tool" key={t+i} aria-hidden={i>=tools.length || undefined} style={{'--tool':color}}><Icon aria-hidden="true"/><span>{t}</span></strong>)}</div></div></div>
  </section>
  <section id="about" className="roomWall">
   <header data-enter><small>03&ensp;/&ensp;{t('About','Profil')}</small><h2>{id?<>Di Balik <em>Karya</em></>:<>Behind <em>the</em> Work</>}</h2></header>
@@ -352,9 +352,9 @@ export default function App(){
     <a href={downloadCV(id?'ID':'EN')} download><FiFileText aria-hidden="true"/> {t('Download CV (EN)','Unduh CV (ID)')}</a>
    </div>
    <div className="bioNote">
-    <p>{t('I test the riskiest part of a project first.','Saya menguji bagian yang paling berisiko sejak awal.')}</p>
-    <p>{t('For StressSight, I learned to estimate a pulse from changes in skin color. I then combined that signal with blink measurements in a Flutter research app.','Saat membuat StressSight, saya belajar memperkirakan denyut nadi dari perubahan warna kulit. Lalu saya menggabungkan sinyal itu dengan data kedipan mata dalam aplikasi riset berbasis Flutter.')}</p>
-    <p>{t('For Calm Trading, the challenge was keeping prices current without interrupting readers. I made the market feed update independently of the rest of the page.','Di Calm Trading, tantangannya adalah menjaga harga saham tetap terkini tanpa mengganggu pembaca. Saya membuat data pasar diperbarui secara terpisah dari isi halaman lainnya.')}</p>
+    <p>{t('I often build tools for problems I run into myself.','Banyak ide proyek saya berawal dari hal yang saya alami sendiri.')}</p>
+    <p>{t('I used to save promising opportunities and forget to follow up. That’s why I built King Ardli Room. Now I can save a link, jot down a note and put it on my calendar in one place.','Dulu saya sering menyimpan tautan lowongan, lalu lupa menindaklanjutinya. Dari situ saya membuat King Ardli Room. Sekarang saya bisa menyimpan tautan, menulis catatan, dan langsung menjadwalkan kapan saya akan melamar.')}</p>
+    <p>{t('For my thesis, I wanted to know what a phone camera could pick up about stress. I learned how to estimate pulse from subtle changes in skin color and track blinks in the same video. That experiment became StressSight.','Saat mengerjakan skripsi, saya penasaran apakah kamera ponsel bisa membantu memperkirakan tingkat stres. Saya belajar membaca perubahan warna kulit untuk memperkirakan denyut nadi dan menghitung kedipan mata dari video yang sama. Hasilnya saya kembangkan menjadi StressSight.')}</p>
    </div>
   </div>
  </section>
@@ -372,10 +372,10 @@ export default function App(){
     <div className="careerStory">
      <small>Jul – Sep 2026&ensp; / &ensp;{t('Remote, Indonesia','Daring, Indonesia')}</small>
      <h3><span className="archiveMark"><img src="/organizations/google.svg" alt="" width="60" height="60" loading="lazy"/></span>Google Skills Arcade</h3>
-     <p className="recognition">{t('I ranked first among facilitators after guiding more than 5,400 learners through Google Cloud labs.','Saya meraih peringkat pertama di klasemen fasilitator setelah mendampingi lebih dari 5.400 peserta dalam praktik Google Cloud.')}</p>
-     <p>{t('In a community of over 10,000 members, learners often got stuck on the same lab steps. I turned those questions into a web guide covering lab instructions, points and rewards.','Di komunitas dengan lebih dari 10.000 anggota, peserta sering menemui kendala yang sama saat praktik. Saya menyusun panduan web berisi langkah praktik, aturan poin, dan jawaban atas pertanyaan yang sering muncul.')}</p>
-     <dl>{[[t('5,400+','5.400+'),t('Learners supported','Peserta yang didampingi')],['480',t('Verified learners with 5+ badges','Peserta terverifikasi dengan 5+ badge')],[t('20,776','20.776'),t('Badges earned by learners','Badge yang diraih peserta')]].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
-     <a href={projects[10].url} target="_blank" rel="noreferrer">{t('View the lab guide','Lihat panduan praktik')} <FiArrowUpRight aria-hidden="true"/></a>
+     <p className="recognition">{t('I ranked first on the Google Skills Arcade facilitator leaderboard in 2026.','Saya meraih peringkat pertama sebagai fasilitator Google Skills Arcade 2026.')}</p>
+     <p>{t('The same questions kept coming up across the WhatsApp groups I managed. I built a guide so learners could find the next lab step or check how points counted toward rewards while I was helping someone else.','Di belasan grup WhatsApp yang saya kelola, peserta sering menanyakan langkah lab yang sama. Saya membuat situs panduan agar mereka bisa langsung melanjutkan latihan atau mengecek aturan poin dan hadiah tanpa menunggu balasan saya.')}</p>
+     <dl>{[[t('5,400+','5.400+'),t('Program registrations','Pendaftar program')],['480',t('Learners with 5+ verified badges','Peserta dengan minimal 5 badge')],[t('20,776','20.776'),t('Badges earned by learners','Total badge peserta')]].map(([n,title])=><div key={n}><dt>{title}</dt><dd>{n}</dd></div>)}</dl>
+     <a href={projects[10].url} target="_blank" rel="noreferrer">{t('Open the lab guide','Buka panduan lab')} <FiArrowUpRight aria-hidden="true"/></a>
     </div>
   </div>
   <CareerIndex/>
@@ -383,8 +383,8 @@ export default function App(){
  <section id="contact" className="roomWall">
   <header data-enter><small>05&ensp;/&ensp;{t('Contact','Kontak')}</small></header>
   <div className="closeout" data-enter>
-   <div><h2><span>{t('Let’s work','Mari')}</span> <span><em>{t('together.','berkarya.')}</em></span></h2>
-    <p>{t('I’m open to web and mobile development roles and freelance projects. What are you building?','Saya terbuka untuk posisi pengembang web dan aplikasi seluler serta proyek lepas. Apa yang ingin Anda bangun?')}</p>
+   <div><h2><span>{t('Let’s work','Mari')}</span> <span><em>{t('together.','berdiskusi.')}</em></span></h2>
+    <p>{t('I’m taking on freelance web and mobile projects while I finish my thesis. Tell me what you need and when you’d like to launch.','Sambil menyelesaikan skripsi, saya menerima proyek freelance untuk website dan aplikasi mobile. Ceritakan kebutuhan dan target waktu proyek Anda lewat email.')}</p>
     <a className="invite" href={'mailto:'+email}><FiMail aria-hidden="true"/> {t('Email me','Kirim email')}</a>
    </div>
    <Ticket/>

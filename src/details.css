@@ -51,10 +51,10 @@
 .jobContent{padding:4px 0 clamp(27px,2.6vw,44px)}
 .jobLocation{grid-column:2;display:flex;align-items:center;gap:14px}
 .jobLocation svg{font-size:clamp(23px,2vw,42px);color:#963a27;flex:none}
-.jobContent p{grid-column:3/-1;color:#443d36;max-width:54ch;margin:0;text-wrap:pretty}
+.jobContent .careerPoints{grid-column:3/-1;color:#443d36;max-width:54ch;margin:0;text-wrap:pretty}
 .jobContent>*{opacity:0;translate:0 12px;transition:opacity .14s,translate .26s}
 .jobPanel[aria-hidden=false] .jobContent>*{opacity:1;translate:0;transition:opacity .32s .06s,translate .49s cubic-bezier(.15,.68,.2,1) .06s}
-.jobPanel[aria-hidden=false] p{transition-delay:.11s}
+.jobPanel[aria-hidden=false] .careerPoints{transition-delay:.11s}
 @media(max-width:760px){
  .jobToggle{grid-template-columns:1fr auto;gap:5px 12px}
  .jobToggle i{grid-column:2;grid-row:1/4}
@@ -130,7 +130,7 @@ html.lenis{scroll-behavior:auto}
 .careerOrg{font-size:clamp(20px,1.86vw,40px);letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
 .jobContent{align-items:start}
 .jobContent .jobLocation{padding-top:4px}
-.jobContent p{grid-column:3/5}
+.jobContent .careerPoints{grid-column:3/5}
 #experience .jobLocation small{color:#5a5045;font-weight:520}
 @media(max-width:850px){
  .jobToggle{grid-template-columns:54px minmax(0,1fr) 36px;gap:5px 14px}
@@ -196,5 +196,10 @@ dialog.exhibit>div{max-height:92vh;max-height:92dvh;padding:0;display:flex;flex-
  .certificate .archiveMark{grid-row:1/3}
  .certificate .jobDate{text-align:left}
 }
-.jobContent p a{color:#b42318;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.jobContent p a:hover{color:#7a271a}
+.jobContent .careerPoints a{color:#b42318;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.jobContent .careerPoints a:hover{color:#7a271a}
+
+.careerPoints{list-style:disc;padding-inline-start:1.2em;line-height:1.55;overflow-wrap:anywhere}
+.careerPoints li{padding-inline-start:.25em}
+.careerPoints li+li{margin-top:.65em}
+.careerPoints li::marker{color:#b42318;font-size:.85em}

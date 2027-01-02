@@ -2,7 +2,7 @@
 import {mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {downloadCV} from '../src/language.js'
 import {catalog} from '../src/projects.js'
-const origin='https://ardli-kafi-murobby.vercel.app'
+const origin='https://ardlikafi.my.id'
 const template=readFileSync('dist/index.html','utf8')
  .replace(/<title>.*?<\/title>/,'').replace(/<meta name="description".*?>/,'')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
@@ -13,7 +13,7 @@ for(const id of [false,true]){
  for(const p of [null,...list]){
   const path=p?.path||home,url=origin+path
   const title=p?p.title+' — Ardli Kafi Murobby':'Ardli Kafi Murobby — Web & Mobile Developer'
-  const desc=p?p.value+' '+p.stack:(id?'Portofolio Ardli Kafi Murobby, pengembang web dan aplikasi seluler di Surabaya. Coba 11 demo interaktif, pelajari keputusan teknis, dan unduh CV.':'Ardli Kafi Murobby, web and mobile developer in Surabaya. Try 11 interactive demos, explore engineering decisions and download the CV.')
+  const desc=p?p.value+' '+p.stack:(id?'Saya Ardli Kafi Murobby, pengembang web dan aplikasi mobile di Surabaya. Jelajahi 11 proyek saya, coba demonya, atau unduh CV saya.':'Ardli Kafi Murobby, web and mobile developer in Surabaya. Explore 11 projects, try the demos or download my CV.')
   const image=origin+'/social/'+(p?.slug||'gallery')+'.jpg'
   const en=p?'/work/'+p.slug:'/',indo=p?'/id'+en:'/id'
   const author={'@type':'Person',name:'Ardli Kafi Murobby',jobTitle:'Web & Mobile Developer',url:origin+home,sameAs:['https://github.com/ardlikafi','https://www.linkedin.com/in/ardli-kafi-murobby-a89a8a19b']}
