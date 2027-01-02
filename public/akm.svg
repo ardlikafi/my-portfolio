@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
- <rect width="64" height="64" rx="13" fill="#161513"/>
- <path fill="#fffaf3" fill-rule="evenodd" d="M4 51 20 12H32L47 51H35L32 43H18L15 51ZM21 34H29L25 22Z"/>
- <circle cx="54" cy="46" r="6" fill="#ff4135"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AKM">
+  <defs><clipPath id="tile"><rect width="64" height="64" rx="12"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#ef3a28"/>
+    <g fill="none" stroke="#260f0a" stroke-width=".74" opacity=".75"><path d="M-7 65 15 5 37 65M23 65 45 6 68 65" transform="translate(-2 0)"/><path d="M-7 65 15 5 37 65M23 65 45 6 68 65" transform="translate(0 0)"/><path d="M-7 65 15 5 37 65M23 65 45 6 68 65" transform="translate(2 0)"/><path d="M-7 65 15 5 37 65M23 65 45 6 68 65" transform="translate(4 0)"/></g>
+    <g fill="#fff9ee" stroke="#fff9ee" stroke-width="42" stroke-linejoin="round"><path d="M49 0 558 1490H958L1480 0H1141L902 719Q859 858 814.5 1023.5Q770 1189 721 1385H788Q740 1188 698.5 1021.5Q657 855 616 719L386 0ZM367 346V585H1162V346Z" transform="matrix(0.011751 0 0 -0.017450 4.4242 45.0000)"/><path d="M360 337V615Q406 698 450.0 768.0Q494 838 547.0 908.5Q600 979 668 1062L1033 1490H1406L777 762L752 771ZM135 0V1490H440V1083L435 703L440 554V0ZM1061 0 619 672 812 900 1422 0Z" transform="matrix(0.011751 0 0 -0.017450 21.6296 45.0000)"/><path d="M135 0V1490H603L845 806Q860 758 879.5 682.0Q899 606 919.0 518.0Q939 430 956.5 347.0Q974 264 985 203H926Q937 263 954.5 345.5Q972 428 992.0 516.0Q1012 604 1031.5 681.0Q1051 758 1066 806L1304 1490H1774V0H1467V702Q1467 751 1468.5 824.0Q1470 897 1472.5 981.5Q1475 1066 1477.0 1151.5Q1479 1237 1480 1313H1499Q1480 1230 1457.0 1141.5Q1434 1053 1410.5 970.0Q1387 887 1366.0 817.5Q1345 748 1330 702L1083 0H826L575 702Q560 748 539.0 816.5Q518 885 494.5 968.0Q471 1051 447.0 1139.5Q423 1228 402 1313H425Q426 1241 428.0 1156.0Q430 1071 432.5 985.5Q435 900 436.5 826.5Q438 753 438 702V0Z" transform="matrix(0.011751 0 0 -0.017450 38.1534 45.0000)"/></g>
+  </g>
 </svg>
